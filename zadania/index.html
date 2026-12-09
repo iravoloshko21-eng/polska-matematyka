@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zadania według tematów · Voloshko Iryna</title>
+<meta name="description" content="Zadania z matematyki według tematów: egzamin ósmoklasisty, matura podstawowa i rozszerzona. Prawdziwe zadania CKE z odpowiedziami. Voloshko Iryna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* «Zadania według tematów» (Ірина, 2026-12-09, макет A): один пункт меню замість «Egzamin ósmoklasisty» і «Matura».
+   Три великі вкладки рівнів (E8 / podstawowa / rozszerzona), під ними теми плитками за розділами з прогресом учня (localStorage e8-wyniki).
+   Плитки й вкладки генерує build.py (zadania_strona), тема веде на ../e8/#t=… або ../matura/#t=….
+   Базові стилі нижче — з «Konspekty».
+   Компактна головна (Ірина, 2026-11-02): лише вибір розділу великими картками, решта — на окремих сторінках.
+   Стиль Ірини «styl-2» (motyw.css дописує build.py): кремовий фон, чорні рамки, жорсткі тіні, синій/лайм/корал.
+   Zadanie dnia прибрано, Arkusz miesiąca — на сторінці arkusze/. */
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px) }
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5 }
+a { color: inherit }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px }
+header.site .logo span { color: var(--blue) }
+
+main.wybor { max-width: 640px; margin: 0 auto; padding: 44px 16px 60px }
+.kicker { display: inline-block; background: var(--ink); color: var(--cream); font-size: 12px; font-weight: 700; border-radius: 999px; padding: 4px 12px }
+main.wybor h1 { font-size: clamp(32px, 6vw, 56px); line-height: .98; margin: 14px 0 10px }
+main.wybor h1 span { color: var(--blue) }
+.lead { margin: 0 0 30px; color: var(--muted); font-size: 16px; max-width: 46ch }
+
+.lista { display: grid; gap: 14px }
+.karta { display: flex; align-items: center; gap: 18px; text-decoration: none; color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); border-radius: 20px; padding: 16px 18px; box-shadow: 5px 5px 0 var(--ink); transition: transform .15s, box-shadow .15s }
+a.karta:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink) }
+.ic { flex: none; width: 58px; height: 58px; border-radius: 14px; border: 1.5px solid var(--ink); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 22px }
+.t { flex: 1; min-width: 0 }
+.t b { display: block; font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -.01em; line-height: 1.2 }
+.t small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 4px }
+.ar { font-family: var(--display); font-weight: 800; font-size: 20px }
+.i-blue { background: var(--blue); color: #fff } .i-coral { background: var(--coral) } .i-lime { background: var(--lime) } .i-ink { background: var(--ink); color: var(--cream) }
+.badge { font-size: 11.5px; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 10px; white-space: nowrap }
+
+.sep { display: flex; align-items: center; gap: 14px; font-family: var(--display); font-weight: 700; font-size: 13px; margin: 34px 0 14px; letter-spacing: .04em; text-transform: uppercase }
+.sep::before, .sep::after { content: ""; flex: 1; height: 1.5px; background: var(--ink) }
+a.karta.test { background: var(--lime); margin-bottom: 26px }
+.karta.test .badge { background: var(--card) }
+.wkrotce .karta { box-shadow: none; border-style: dashed; background: transparent }
+.wkrotce .ic { border-style: dashed }
+
+.cta { margin-top: 40px; background: var(--ink); color: var(--cream); border-radius: 20px; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap }
+.cta b { font-family: var(--display); font-size: 18px }
+.cta-b { display: flex; gap: 8px; flex-wrap: wrap }
+.cta a.jasny { background: transparent; color: var(--cream); border: 1.5px solid var(--cream) }
+.cta a { background: var(--cream); color: var(--ink); font-weight: 700; font-size: 14px; text-decoration: none; border-radius: 999px; padding: 11px 20px }
+footer { border-top: 1.5px solid var(--ink) }
+footer .in2 { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 16px max(24px, env(safe-area-inset-left, 0px)) 34px; font-size: 12.5px }
+
+@media (max-width: 600px) {
+  main.wybor { padding-top: 32px }
+  .karta { gap: 14px; padding: 14px }
+  .ic { width: 50px; height: 50px; font-size: 19px }
+  .t b { font-size: 16px }
+  footer .in2 { padding-inline: 16px }
+}
+@media (prefers-reduced-motion: reduce) { .karta { transition: none } a.karta:hover { transform: none } }
+
+/* Вкладки рівнів і плитки тем (2026-12-09) */
+main.wybor.zt { max-width: 1080px }
+.poziomy { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 8px }
+.poziomy button { text-align: left; font: inherit; color: var(--ink); background: var(--card, #fff); border: 1.5px solid var(--line); border-radius: 18px; padding: 16px 18px; cursor: pointer }
+.poziomy button b { display: block; font-family: var(--display); font-weight: 800; font-size: 18px; line-height: 1.2 }
+.poziomy button small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 4px }
+.poziomy button[aria-selected="true"] { background: var(--navy, var(--ink)); border-color: var(--navy, var(--ink)); color: #fff }
+.poziomy button[aria-selected="true"] small { color: rgba(255, 255, 255, .78) }
+.poziomy button[data-pusty] { background: transparent; border-style: dashed; color: var(--muted) }
+.zt-panel[hidden] { display: none }
+.zt-opis { margin: 18px 0 0; color: var(--muted); max-width: 70ch }
+.zt-opis a { font-weight: 700 }
+.dz { font-family: var(--display); font-weight: 800; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 28px 0 10px }
+.tm-siatka { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px }
+a.tm { display: block; text-decoration: none; color: var(--ink); background: var(--card, #fff); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px; transition: border-color .15s, transform .15s }
+a.tm:hover { border-color: var(--navy, var(--ink)); transform: translateY(-2px) }
+a.tm b { display: block; font-weight: 800; font-size: 15.5px; line-height: 1.3 }
+a.tm b span { color: var(--muted); font-weight: 700; margin-right: 4px }
+a.tm small { display: block; color: var(--muted); font-size: 13px; margin-top: 4px }
+.pas { height: 6px; background: var(--blue-soft, #eef0f5); border-radius: 4px; margin-top: 10px; overflow: hidden }
+.pas i { display: block; height: 100%; width: var(--p, 0%); background: var(--yellow, #f2c94c); border-radius: 4px }
+.zt-pusto { border: 1.5px dashed var(--line); border-radius: 18px; padding: 22px; color: var(--muted); margin-top: 22px }
+.zt-linki { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px }
+.zt-linki a { font-weight: 700; font-size: 14px; text-decoration: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 10px 16px; background: var(--card, #fff) }
+.poziomy button[data-pusty][aria-selected="true"] { background: transparent; border-color: var(--navy, var(--ink)); color: var(--ink) }
+.poziomy button[data-pusty][aria-selected="true"] small { color: var(--muted) }
+@media (max-width: 700px) { .poziomy { gap: 6px } .poziomy button { padding: 10px; border-radius: 14px } .poziomy button b { font-size: 13.5px } .poziomy button small { font-size: 11.5px } }
+@media (prefers-reduced-motion: reduce) { a.tm { transition: none } a.tm:hover { transform: none } }
+</style>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in"><a class="logo" href="../">VOLOSHKO<span>/</span>MATH</a><nav class="pills" aria-label="Strona"><a href="../zadania/" aria-current="page">Zadania według tematów</a><a href="../kurs-e8/">Kurs E8</a><a href="../konspekty/">Konspekty</a><a href="../arkusze/">Arkusze</a><a href="../trenazery/">Trenażery</a><a href="../konto/">Mój gabinet</a><a href="../o-mnie/">O mnie</a></nav><a class="join" href="../konto/">Załóż konto</a></div></header><nav class="tabbar" aria-label="Menu"><a href="../zadania/" aria-current="page"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span>Zadania</span></a><a href="../kurs-e8/"><b>K</b><span>Kurs E8</span></a><a href="../konspekty/"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg><span>Konspekty</span></a><a href="../trenazery/"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><span>Trenażery</span></a><a href="../arkusze/" data-u hidden><b>A</b><span>Arkusze</span></a><a href="../konto/"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Gabinet</span></a></nav><style>a[hidden]{display:none!important}
+/* Motyw «Wołoszko/Math» (обрала Ірина 2026-10-31): широкий гротеск Unbounded, чорні рамки, кольорові блоки, жорсткі тіні.
+   build.py дописує цей файл у кінець стилів кожної сторінки, тож він перекриває старі значення. */
+:root {
+  --cream: #f4efe4; --card: #fffdf8; --ink: #1c1712; --muted: #5f5850;
+  --blue: #5157d6; --blue-soft: #e3e4fa; --sage: #cdd38a; --lime: #cdd38a; --coral: #f0a78c;
+  --display: "Unbounded", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --shadow: 5px 5px 0 var(--ink);
+  /* легкий фон із формулами (x², √, π…) — ледь видно, картки його перекривають */
+  --doodles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440' viewBox='0 0 440 440'%3E%3Cg fill='%231c1712' fill-opacity='.06' font-family='Georgia,serif' font-style='italic'%3E%3Ctext x='24' y='52' font-size='30'%3Ex%C2%B2%3C/text%3E%3Ctext x='170' y='38' font-size='22' transform='rotate(-8 170 38)'%3Ea%C2%B2%2Bb%C2%B2=c%C2%B2%3C/text%3E%3Ctext x='352' y='70' font-size='34'%3E%CF%80%3C/text%3E%3Ctext x='60' y='150' font-size='26' transform='rotate(6 60 150)'%3E%E2%88%9A2%3C/text%3E%3Ctext x='250' y='132' font-size='20'%3Ey=ax%2Bb%3C/text%3E%3Ctext x='388' y='190' font-size='28'%3E%E2%88%9E%3C/text%3E%3Ctext x='20' y='262' font-size='22' transform='rotate(-6 20 262)'%3E2%E2%81%BF%3C/text%3E%3Ctext x='150' y='236' font-size='34'%3E%E2%88%91%3C/text%3E%3Ctext x='270' y='290' font-size='20' transform='rotate(5 270 290)'%3Esin %CE%B1%3C/text%3E%3Ctext x='96' y='340' font-size='24'%3E%C2%B3%E2%88%9A8=2%3C/text%3E%3Ctext x='300' y='384' font-size='26'%3E%C2%BD%3C/text%3E%3Ctext x='30' y='420' font-size='22' transform='rotate(-4 30 420)'%3E%CE%94=b%C2%B2%E2%88%924ac%3C/text%3E%3Ctext x='236' y='428' font-size='24'%3E%25%3C/text%3E%3Ctext x='380' y='308' font-size='24'%3E%C3%B7%3C/text%3E%3C/g%3E%3Cg fill='none' stroke='%231c1712' stroke-opacity='.06' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M330 222 l40 0 l-20 -34 z'/%3E%3Cpath d='M196 174 v60 M186 224 h80'/%3E%3Cpath d='M200 228 q24 -60 50 -10'/%3E%3Ccircle cx='120' cy='206' r='14'/%3E%3Cpath d='M106 206 h28'/%3E%3Cpath d='M360 400 l22 -22 l22 22'/%3E%3C/g%3E%3C/svg%3E");
+}
+body { background: var(--cream) var(--doodles) repeat; background-size: 440px }
+@media (max-width: 760px) { body { background-size: 330px } }
+h1 { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; line-height: .95; font-size: clamp(30px, 6.4vw, 68px) }
+h2, h3 { font-family: var(--display); letter-spacing: -.02em }
+
+/* спільне меню: логотип, пігулки, вхід */
+header.site { border-bottom: 1.5px solid var(--ink); background: var(--cream) }
+header.site .in { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 8px; padding: 14px max(18px, env(safe-area-inset-left, 0px)) }
+header.site .logo { font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: .02em; color: var(--ink); text-decoration: none; margin-right: auto; white-space: nowrap }
+header.site .pills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none }
+header.site .pills a { font-weight: 600; font-size: 13px; text-decoration: none; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 999px; padding: 5px 12px; white-space: nowrap }
+header.site .pills a[aria-current] { background: var(--ink); color: var(--cream) }
+header.site .authbar { margin-left: 6px }
+@media (max-width: 760px) {
+  header.site .in { flex-wrap: wrap; padding-inline: 16px }
+  header.site .pills { order: 3; width: 100%; padding-bottom: 2px }
+}
+
+/* картки: чорна рамка й жорстка тінь замість м'якої */
+.tile, .task, .prog, .notice, .ark, .summary, .card, .box, dialog { border: 1.5px solid var(--ink); box-shadow: var(--shadow); border-radius: 16px }
+.tile b, .summary .big b, .stats b { font-family: var(--display); font-weight: 800; color: var(--ink) }
+.pill { background: var(--lime); color: var(--ink); border: 1.5px solid var(--ink) }
+.chip { border: 1.5px solid var(--ink); background: var(--card) }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--cream) }
+.opt { border-color: var(--ink) }
+.opt[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff }
+.task-h .t { background: var(--ink); color: var(--cream) }
+.btn-s, .authbar button, .btn { border: 1.5px solid var(--ink) }
+.btn-s.primary, .authbar .primary, button.primary, .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff }
+.go::before { box-shadow: none }
+.sheet { border: 1.5px solid var(--line) }
+.sheetbar { border-bottom: 1.5px solid var(--ink) }
+.ark h3 { font-weight: 800; font-size: 22px }
+.year { font-family: var(--display); color: var(--ink) }
+.more { background: var(--ink) }
+.sign { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .04em }
+.sign::before, .sign::after { display: none }
+header.site .join { margin-left: 6px; font-weight: 700; font-size: 13px; text-decoration: none; white-space: nowrap; background: var(--blue); color: #fff; border: 1.5px solid var(--blue); border-radius: 999px; padding: 6px 14px }
+header.top { border-bottom: 1.5px solid var(--ink) }
+
+/* режим уроку з учнем і кабінет вчителя */
+.lekcja { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; align-items: center; background: var(--blue); color: #fff; padding: 9px max(18px, env(safe-area-inset-left, 0px)); font-size: 14px }
+.lekcja a { color: #fff; font-weight: 700 }
+.uczniowie { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 18px; margin: 18px 0 }
+.uczen { background: var(--card); border: 1.5px solid var(--ink); box-shadow: var(--shadow); border-radius: 16px; padding: 16px 18px; display: grid; gap: 8px; text-decoration: none; color: var(--ink) }
+.uczen h3 { margin: 0; font-size: 20px; line-height: 1.2 }
+.uczen h3 span { font-family: var(--body, inherit); font-size: 15px; font-weight: 600 }
+.uczen:hover { transform: translate(-2px, -2px) }
+.uczen .u-top { display: flex; justify-content: space-between; align-items: center }
+.uczen .avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; font-family: var(--display); font-weight: 700; font-size: 17px; border: 1.5px solid var(--ink) }
+.uczen .klasa { font-weight: 700; font-size: 13px; background: #cdd38a; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 10px }
+.uczen .u-wynik { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-size: 13.5px }
+.uczen .u-wynik b { font-family: var(--display); font-size: 26px }
+.uczen .bar, .tem .bar { display: flex; height: 8px; border-radius: 999px; background: var(--line, #e4ded3); overflow: hidden }
+.uczen .bar i, .tem .bar i { display: block; height: 100% } .bar i.ok { background: var(--ok) } .bar i.bad { background: var(--bad) }
+.tematy-u { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px 22px }
+.tem { display: grid; gap: 4px }
+.tem a { font-weight: 700; color: var(--ink) }
+.tem b.ok { color: var(--ok) } .tem b.bad { color: var(--bad) }
+.ark-wynik .tag { font-size: 12px; font-weight: 700; background: var(--blue-soft, #e9ebfd); color: var(--blue); border-radius: 999px; padding: 2px 9px }
+.uczen .muted-s, .muted-s { color: var(--muted); font-size: 13px }
+.form-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end }
+.form-row label { display: grid; gap: 3px; font-size: 12.5px; font-weight: 600 }
+.form-row input, .form-row select, textarea.notatki { font: inherit; font-size: 14px; padding: 8px 10px; border: 1.5px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink) }
+textarea.notatki { width: 100%; min-height: 90px; resize: vertical }
+table.proby { width: 100%; border-collapse: collapse; font-size: 14px }
+table.proby th, table.proby td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line, #e4ded3) }
+table.proby td.num { font-variant-numeric: tabular-nums; white-space: nowrap }
+.akcje { display: flex; flex-wrap: wrap; gap: 8px }
+.akcje a.btn-s { text-decoration: none }
+/* praca domowa (кабінет учня й вчителя) і слабкі теми */
+.prace { display: grid }
+.pd { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1.5px dashed var(--line, #e4ded3) }
+.pd:first-child { border-top: 0 }
+.pd .pd-t { display: grid; gap: 2px }
+.pd .pd-r { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.pd .pd-r a.btn-s { text-decoration: none }
+.pd .pd-w { flex-basis: 100%; display: grid; gap: 6px; font-size: 13.5px } .pd .pd-w .ok { color: var(--ok); font-weight: 700 } .pd .pd-w .bad { color: var(--bad); font-weight: 700 }
+.pd .pd-w .nums a.ok, .pd .pd-w .nums a.bad { font-weight: 700 } .pd .pd-w .nums a { cursor: default }
+.pd-st { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #f6ecd9; color: #8a5a12; white-space: nowrap }
+.pd-st.ok { background: var(--ok-soft); color: var(--ok) } .pd-st.bad { background: var(--bad-soft); color: var(--bad) }
+.slabe { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px }
+.slabe .sl { border: 1.5px solid var(--ink); border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; background: var(--card) }
+.slabe .sl a.t { font-weight: 700; color: var(--ink) }
+.slabe .sl b.p { font-family: var(--display); font-size: 26px; color: var(--bad) }
+.uczen .u-pd { font-size: 12.5px; font-weight: 700 } .uczen .u-pd.bad { color: var(--bad) }
+button.link-del { background: none; border: 0; color: #b3261e; font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline }
+header.site .authbar { flex-wrap: nowrap; gap: 6px }
+header.site .authbar .btn-s, header.site .authbar button { font-size: 12.5px; padding: 5px 11px; white-space: nowrap }
+@media (max-width: 1240px) {
+  header.site .in { flex-wrap: wrap }
+  header.site .pills { order: 3; width: 100%; padding-bottom: 2px }
+}
+
+
+/* ===== Стиль «спокійний» (Ірина, 2026-11-05; варіант 3 після B): шрифт Plus Jakarta Sans, без чорних рамок,
+   білі картки з м'якою тінню, один головний колір (синій) + жовтий для виділення. Читабельність і зручність:
+   текст 16.5px, кнопки й поля ≥44px, чіткий фокус. Комп'ютер: меню в лівій колонці. Телефон: нижня панель як у застосунку. ===== */
+:root {
+  --cream: #fbfaf7; --card: #ffffff; --ink: #14142b; --muted: #55556d; --line: #ececf3;
+  --blue: #3b3bff; --blue-soft: #ececff; --lime: #fff1b8; --sage: #fff1b8; --coral: #ff7a59; --yellow: #ffd23f;
+  --mint: #e2f8ee; --lav: #efe8ff; --pink: #ffe3ea;
+  --display: "Plus Jakarta Sans", system-ui, sans-serif; --body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --shadow: 0 8px 28px rgba(20, 20, 60, .08); --shadow-h: 0 16px 40px rgba(20, 20, 60, .14);
+}
+html { -webkit-text-size-adjust: 100% }
+body { font-size: 16.5px; line-height: 1.6; color: var(--ink); -webkit-font-smoothing: antialiased }
+p, li { max-width: 72ch }
+h1 { font-weight: 800; line-height: 1.1; letter-spacing: -.025em }
+h2, h3 { font-weight: 800; letter-spacing: -.015em; line-height: 1.2 }
+small, .muted, .muted-s, .lead { color: var(--muted) }
+:focus-visible { outline: 3px solid var(--blue) !important; outline-offset: 3px }
+::selection { background: var(--yellow) }
+
+/* меню */
+header.site { border-bottom: 1px solid var(--line); background: rgba(251, 250, 247, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 40 }
+header.site .logo { font-weight: 800; font-size: 17px; letter-spacing: 0 }
+header.site .logo span { color: var(--blue) }
+header.site .pills { gap: 4px }
+header.site .pills a { border: 0; font-size: 15px; font-weight: 600; padding: 9px 14px; border-radius: 12px; min-height: 42px; display: flex; align-items: center; transition: background .15s }
+header.site .pills a:hover { background: var(--blue-soft) }
+header.site .pills a[aria-current] { background: var(--blue-soft); color: var(--blue) }
+header.site .join, header.site .authbar .btn-s, header.site .authbar button { border: 0; font-size: 14.5px; padding: 9px 16px; min-height: 42px; border-radius: 999px }
+header.site .join, header.site .authbar .primary { background: var(--blue); color: #fff }
+header.site .authbar .btn-s:not(.primary), header.site .authbar button:not(.primary) { background: var(--card); color: var(--ink); box-shadow: var(--shadow) }
+.tabbar { display: none }
+
+/* комп'ютер: меню — ліва колонка */
+@media (min-width: 1100px) {
+  body { padding-left: 248px }
+  header.site { position: fixed; left: 0; top: 0; bottom: 0; width: 248px; border-bottom: 0; border-right: 1px solid var(--line); background: var(--card); overflow-y: auto }
+  header.site .in { height: 100%; max-width: none; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 4px; padding: 24px 14px }
+  header.site .logo { margin: 0 0 22px 12px }
+  header.site .pills { order: 0; width: auto; flex-direction: column; overflow: visible; padding: 0 }
+  header.site .pills a { white-space: normal }
+  header.site .join, header.site .authbar { margin: auto 0 0; }
+  header.site .join { text-align: center; justify-content: center; display: flex; align-items: center }
+  header.site .authbar { display: flex; flex-direction: column; gap: 8px !important; align-items: stretch }
+  header.site .authbar > * { justify-content: center }
+}
+/* телефон і планшет: зверху лише логотип і вхід, розділи — у нижній панелі */
+@media (max-width: 1099px) {
+  header.site .in { flex-wrap: nowrap }
+  header.site .pills { display: none }
+  body { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)) }
+  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; z-index: 50; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); max-width: 560px; margin: 0 auto;
+    background: rgba(255, 255, 255, .96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 22px; box-shadow: 0 10px 36px rgba(20, 20, 60, .18); padding: 6px; view-transition-name: tabbar }
+  .tabbar a { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 54px; border-radius: 16px; text-decoration: none; color: var(--muted); font-size: 11.5px; font-weight: 700 }
+  .tabbar a b { font-size: 19px; line-height: 22px; font-weight: 800 }
+  .tabbar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round }
+  .tabbar a[href$="trenazery/"] svg { fill: currentColor }
+  .tabbar a[aria-current] { background: var(--blue-soft); color: var(--blue) }
+}
+
+/* картки, кнопки, поля: без чорних рамок, м'які тіні, великі зони натискання */
+.tile, .task, .prog, .notice, .ark, .summary, .card, .box, dialog, .uczen, .slabe .sl { border: 0 !important; border-radius: 22px; box-shadow: var(--shadow); background: var(--card) }
+.tile, .ark, .card, .uczen { transition: transform .15s, box-shadow .15s }
+a.tile:hover, a.ark:hover, a.card:hover, .uczen:hover { transform: translateY(-3px); box-shadow: var(--shadow-h) }
+.btn, .btn-s, button.primary, .authbar button { min-height: 44px; border: 0; border-radius: 999px; font-weight: 700; font-size: 15px; padding: 10px 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: transform .15s, box-shadow .15s }
+.btn:not(.primary), .btn-s:not(.primary) { background: var(--card); color: var(--ink); box-shadow: 0 2px 10px rgba(20, 20, 60, .08), inset 0 0 0 1.5px var(--line) }
+.btn.primary, .btn-s.primary, button.primary { background: var(--blue); color: #fff; box-shadow: 0 8px 20px rgba(59, 59, 255, .25) }
+.btn:active, .btn-s:active, button.primary:active { transform: translateY(1px) }
+.chip { border: 0; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); min-height: 40px; font-size: 14.5px; font-weight: 600; padding: 7px 14px }
+.chip[aria-pressed="true"] { background: var(--blue); color: #fff; box-shadow: none }
+.opt { border: 0 !important; box-shadow: inset 0 0 0 2px var(--line); min-height: 48px; font-size: 16px; border-radius: 14px }
+.opt:hover { box-shadow: inset 0 0 0 2px var(--blue) }
+.opt[aria-pressed="true"] { background: var(--blue); color: #fff; box-shadow: none }
+.pill { background: var(--blue-soft); color: var(--blue); border: 0 }
+input, select, textarea, .form-row input, .form-row select { font-size: 16px; min-height: 44px; border: 1.5px solid #dcdce8; border-radius: 12px; background: #fff }
+input:focus, select:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); outline: none }
+.task-h .t { background: var(--blue-soft); color: var(--blue) }
+.uczen .klasa { background: var(--lime); border: 0 }
+.uczen .avatar { border: 0 }
+.sheet { border: 1px solid var(--line) }
+.sheetbar, header.top { border-bottom: 1px solid var(--line) }
+.lekcja { font-size: 15px; padding-block: 11px }
+table.proby { font-size: 15px }
+table.proby th, table.proby td { padding: 10px 8px }
+footer { border-top: 1px solid var(--line) !important }
+.od-iryny { background: #fff1b8; color: #7a5a00; font-weight: 700; border-radius: 999px; padding: 1px 10px }
+.chip:disabled { opacity: .45; cursor: default }
+
+/* Плавні переходи (Ірина, 2026-11-04): сторінка м'яко зникає і з'являється, а не перемикається різко.
+   Між сторінками — @view-transition (Chrome/Edge/Safari 18+); всередині сторінки (наступне завдання, аркуш, учень) — plynnie() у wspolne.js.
+   Меню зверху стоїть на місці. Хто вимкнув анімації в системі — без переходів. */
+@view-transition { navigation: auto; }
+header.site { view-transition-name: menu; }
+::view-transition-old(root) { animation: znikaj .18s ease-in both; }
+::view-transition-new(root) { animation: pojaw .32s ease-out .06s both; }
+@keyframes znikaj { to { opacity: 0; } }
+@keyframes pojaw { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ===== Стиль «Granat» (обрала Ірина 2026-11-10, варіант V3 після макетів «під підручник»): шрифт Manrope,
+   темно-синє меню, жовтий і охра як акценти, тонкі лінії замість тіней, без кислотного синього і значків-символів.
+   Перекриває «спокійний» стиль вище. ===== */
+:root {
+  --cream: #f4f2ee; --card: #ffffff; --ink: #161a2b; --muted: #5c6173; --line: #e6e2da;
+  --blue: #1f2a55; --blue-soft: #eef0f5; --navy: #1f2a55; --yellow: #f2c94c; --ochre: #b5762a;
+  --lime: #fbf3d9; --sage: #fbf3d9; --coral: #b5762a; --mint: #e7f3ec; --lav: #eef0f5; --pink: #f8ebe4;
+  --display: "Manrope", system-ui, sans-serif; --body: "Manrope", system-ui, sans-serif;
+  --shadow: 0 1px 2px rgba(20, 25, 50, .05); --shadow-h: 0 14px 30px -14px rgba(20, 25, 50, .28);
+}
+body { background: var(--cream); font-family: var(--body) }
+h1, h2, h3 { letter-spacing: -.025em }
+::selection { background: var(--yellow) }
+:focus-visible { outline-color: var(--yellow) !important }
+header.site .logo span { color: var(--yellow) }
+header.site .pills a[aria-current] { background: var(--blue-soft); color: var(--navy) }
+@media (min-width: 1100px) {
+  header.site { background: var(--navy); border-right: 0 }
+  header.site .logo { color: #fff }
+  header.site .pills a { color: #aeb5cc; font-weight: 600 }
+  header.site .pills a:hover { background: rgba(255, 255, 255, .06); color: #fff }
+  header.site .pills a[aria-current] { background: rgba(255, 255, 255, .1); color: #fff }
+  header.site .join, header.site .authbar .primary { background: var(--yellow); color: var(--navy) }
+  header.site .authbar .btn-s:not(.primary), header.site .authbar button:not(.primary) { background: rgba(255, 255, 255, .08); color: #fff; box-shadow: none }
+  header.site .authbar a.btn-s { color: #fff }
+}
+@media (max-width: 1099px) {
+  header.site { background: rgba(244, 242, 238, .94) }
+  header.site .join { background: var(--navy); color: #fff }
+  .tabbar { border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(20, 25, 50, .12) }
+  .tabbar a[aria-current] { background: var(--navy); color: #fff }
+}
+.tile, .task, .prog, .notice, .ark, .summary, .card, .box, dialog, .uczen, .slabe .sl { border: 1px solid var(--line) !important; box-shadow: var(--shadow); border-radius: 18px }
+.btn.primary, .btn-s.primary, button.primary { background: var(--navy); color: #fff; box-shadow: none }
+.btn:not(.primary), .btn-s:not(.primary) { box-shadow: inset 0 0 0 1px var(--line) }
+.chip[aria-pressed="true"], .opt[aria-pressed="true"] { background: var(--navy) }
+.opt:hover { box-shadow: inset 0 0 0 2px var(--navy) }
+.od-iryny { background: var(--lime); color: #7a5410 }
+:where(main, footer, p) a:where(:not([class])) { color: var(--navy); text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 3px }
+.karta, .tr-kafel { border: 1px solid var(--line) !important; box-shadow: var(--shadow) !important; border-radius: 18px }
+a.karta:hover, a.tr-kafel:hover { transform: translateY(-3px) !important; box-shadow: var(--shadow-h) !important }
+.tr-podglad { border-bottom: 1px solid var(--line) !important } .karta .ic, .tr-kafel .ic, .badge { border-color: var(--line) !important }
+
+/* Сторінки тем E8/матури (Ірина, 2026-11-13): «Spis tematów» ліворуч, заголовок теми, «Powtórz wiadomości» + «Przykład», закриті — однією рамкою */
+.uklad { max-width: 1180px; margin: 0 auto; padding: 18px max(18px, env(safe-area-inset-right, 0px)) 30px max(18px, env(safe-area-inset-left, 0px)); display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 34px; align-items: start }
+.uklad .tresc { min-width: 0; scroll-margin-top: 16px }
+.spis { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; font-size: 14px; padding-right: 4px }
+.spis-t { font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 4px 0 8px }
+.spis summary { cursor: pointer; font-weight: 800; padding: 10px 0 8px; border-bottom: 1px solid var(--line); list-style: none; color: var(--ink) }
+.spis summary::-webkit-details-marker { display: none } .spis summary::after { content: " ▾"; color: var(--muted) } .spis details:not([open]) summary::after { content: " ▸" }
+.spis .sp { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 26px 1fr 34px; gap: 6px; align-items: center; padding: 7px 8px; border-radius: 9px; color: var(--muted); cursor: pointer; line-height: 1.3 }
+.spis .sp:hover { background: var(--blue-soft); color: var(--ink) } .spis .sp:focus-visible { outline: 3px solid var(--yellow) }
+.spis .sp.on { background: var(--navy); color: #fff } .spis .sp.on .n { color: var(--yellow) }
+.spis .sp .n { font-weight: 800; color: var(--ochre) }
+.spis .sp.wsz { grid-template-columns: 1fr auto; font-weight: 700; color: var(--ink); margin-bottom: 4px } .spis .sp.wsz.on { color: #fff } .spis .n2 { opacity: .6; font-weight: 600 }
+.spis .pr { height: 5px; border-radius: 9px; background: linear-gradient(90deg, var(--yellow) var(--p), #e6e2da var(--p)) }
+.mtemat { display: none }
+.th { display: flex; align-items: center; gap: 14px; margin: 4px 0 0 }
+.th .ch { display: inline-grid; place-items: center; min-width: 52px; height: 52px; padding: 0 8px; border-radius: 14px; background: var(--navy); color: #fff; font-weight: 800; font-size: 28px }
+.tt { margin: 0; font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1 }
+.tt em { font-style: normal; border-bottom: 5px solid var(--yellow) }
+.th-o { margin: 12px 0 0; color: var(--muted); font-size: 14.5px }
+.teoria { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px }
+.ramka { border-radius: 18px; padding: 18px 20px; font-size: 15px; line-height: 1.6 } .ramka p { margin: 0 0 8px } .ramka ul { margin: 0 0 8px; padding-left: 18px } .ramka li { margin: 2px 0 }
+.ramka.powtorz { background: var(--blue-soft) } .ramka.przyklad { background: var(--lime) }
+.ramka .etk { display: inline-block; background: var(--navy); color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px; margin-bottom: 10px }
+.ramka .wz { display: inline-block; background: #fff; border-radius: 9px; padding: 2px 9px; margin: 1px 0; font-family: "Times New Roman", serif; font-size: 16.5px; white-space: nowrap }
+.ramka .wz i { font-style: italic } .ramka .karta { display: inline-block; margin-top: 4px; color: var(--ochre); font-weight: 700; text-decoration: none }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.1; font-size: .9em; margin: 0 2px } .fr > span:first-child { border-bottom: 1px solid currentColor; padding: 0 2px }
+.rozw { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 22px } .rozw h2 { margin: 0; font-size: 24px; font-weight: 800 }
+.uklad main { padding-block: 16px 10px }
+.task-h .nrz { font-weight: 800; font-size: 22px; color: var(--ochre); margin-right: 4px; line-height: 1 }
+.zamk { background: var(--blue-soft); border-radius: 18px; padding: 18px 20px; display: grid; gap: 4px }
+.zamk > b { font-size: 18px; font-weight: 800 } .zamk .locked { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; min-height: 0 !important; display: grid; gap: 8px; justify-items: start }
+.zamk .locked > b { display: none }
+.nast { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line) }
+.nast button { all: unset; cursor: pointer; color: var(--muted); font-weight: 600; font-size: 14.5px } .nast button.dalej { color: var(--navy); font-weight: 800 }
+.nast button:hover { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 4px }
+@media (max-width: 900px) {
+  .uklad { grid-template-columns: 1fr; gap: 0; padding-top: 6px }
+  .spis { display: none }
+  .mtemat { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-weight: 700; font-size: 14px; color: var(--muted) }
+  .mtemat select { flex: 1; min-height: 48px; font: inherit; font-weight: 700; color: var(--ink); border: 1.5px solid var(--line); border-radius: 14px; padding: 0 12px; background: #fff }
+  .teoria { grid-template-columns: 1fr }
+  .th .ch { min-width: 42px; height: 42px; font-size: 22px; border-radius: 12px }
+}
+header.top:has(+ .uklad) .wrap { max-width: 1180px }
+
+/* Відлік до іспитів (2026-11-13): темно-синя плашка, жовті числа — головна, /e8/, /matura/ */
+.odl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px 36px; align-items: center;
+  background: var(--navy); color: #fff; border-radius: 14px; padding: 22px 26px; margin: 22px 0 6px }
+.odl[hidden] { display: none }
+.odl .etk { display: inline-block; background: var(--yellow); color: var(--navy); font-size: 12px; font-weight: 800;
+  letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px }
+.odl-cele { display: flex; flex-wrap: wrap; gap: 6px 34px; margin-top: 10px }
+.odl-n { display: flex; align-items: baseline; gap: 10px }
+.odl-n b { font-size: clamp(48px, 7vw, 72px); line-height: 1; font-weight: 800; color: var(--yellow); letter-spacing: -.02em; font-variant-numeric: tabular-nums }
+.odl-n span { font-size: 20px; font-weight: 700 }
+.odl-m { margin: 6px 0 0; font-size: 14px; color: rgba(255,255,255,.78) }
+.odl-dni { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; overflow: hidden }
+.odl-dni li { padding: 10px 12px; font-size: 14px; font-weight: 700; line-height: 1.3 }
+.odl-dni li + li { border-left: 1px solid rgba(255,255,255,.22) }
+.odl-dni li span { display: block; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.65); text-transform: uppercase; letter-spacing: .04em }
+.odl-dni li.mat { background: rgba(242,201,76,.14) }
+.odl-dni li.mat span { color: var(--yellow) }
+.odl-plan { margin: 12px 0 0; font-size: 15px; line-height: 1.5 }
+.odl-plan b { color: var(--yellow) }
+.odl a { color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px }
+.odl-dod { display: block; margin-top: 4px; font-size: 14px; color: rgba(255,255,255,.78) }
+.odl-z { margin: 8px 0 0; font-size: 12px; color: rgba(255,255,255,.55) }
+header.top .odl { margin-top: 18px; max-width: 980px }
+@media (max-width: 760px) {
+  .odl { grid-template-columns: 1fr; padding: 18px 16px }
+  .odl-dni li { padding: 8px; font-size: 13px }
+}
+.odl-cele:has(.odl-c + .odl-c) .odl-n b { font-size: clamp(44px, 5.5vw, 60px) }
+
+/* Сторінка «Dla nauczycieli» з оплатою WayForPay (2026-11-13): пункти 01–06 ліворуч, темно-синя картка ціни праворуч */
+.of-uklad { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 34px; align-items: start; padding-block: 22px 40px }
+.of-lista { display: grid; border-top: 1px solid var(--line) }
+.of-p { display: grid; grid-template-columns: 54px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line) }
+.of-n { font-weight: 800; font-size: 22px; color: var(--ochre); line-height: 1.2 }
+.of-p h3 { margin: 0 0 4px; font-size: 19px; font-weight: 800 } .of-p p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55 }
+.of-cena { position: sticky; top: 18px; background: var(--navy); color: #fff; border-radius: 18px; padding: 24px; display: grid; gap: 14px }
+.of-etk { justify-self: start; background: var(--yellow); color: var(--navy); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px }
+.of-kw { display: flex; align-items: baseline; gap: 10px } .of-kw b { font-size: clamp(44px, 6vw, 58px); font-weight: 800; color: var(--yellow); letter-spacing: -.03em; line-height: 1 } .of-kw span { font-weight: 700; color: rgba(255,255,255,.8) }
+.of-cena .of-kup { background: var(--yellow); color: var(--navy); box-shadow: none; font-size: 16px; min-height: 52px; text-decoration: none; width: 100% }
+.of-cena .of-kup:disabled { opacity: .6; cursor: default }
+.of-m { margin: 0; font-size: 14px; color: rgba(255,255,255,.75) }
+.of-link { all: unset; cursor: pointer; color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px }
+.of-info { margin: 0; background: rgba(242,201,76,.14); border-radius: 12px; padding: 10px 12px; font-size: 14.5px; line-height: 1.5 }
+.of-info a { color: #fff; font-weight: 700; text-decoration-color: var(--yellow) }
+.of-war { margin: 4px 0 0; padding: 14px 0 0 18px; border-top: 1px solid rgba(255,255,255,.18); display: grid; gap: 6px; font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,.8) }
+@media (max-width: 900px) { .of-uklad { grid-template-columns: 1fr; gap: 20px } .of-cena { position: static; order: -1 } }
+/* Пакети на /dla-nauczycieli/ (2026-12-07): E8, матура, пакет разом */
+.of-cena { gap: 12px }
+.of-plany { display: grid; gap: 10px }
+.of-plan { position: relative; display: grid; gap: 6px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 14px 16px }
+.of-plan.pol { background: rgba(242,201,76,.12); border-color: var(--yellow) }
+.of-pol { position: absolute; top: -10px; right: 14px; background: var(--yellow); color: var(--navy); font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px }
+.of-pn { font-size: 17px; font-weight: 800 } .of-po { font-size: 13px; color: rgba(255,255,255,.72) }
+.of-plan .of-kw b { font-size: 34px }
+.of-plan .of-kup { min-height: 44px; font-size: 15px }
+.of-plan:not(.pol) .of-kup { background: rgba(255,255,255,.1); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3) }
+.gab-add small { font-weight: 600; opacity: .7 }
+</style><script>(function(){var z;try{z=localStorage.getItem("tryb-ucznia")}catch(e){}if(z!=="e8"&&z!=="mp")return;
+var OK=z==="e8"?["e8","kurs-e8","arkusze","konto","karta-wzorow","test-e8"]:["matura","konto"];
+var dobry=function(p){return /\.(pdf|jpe?g|png)$/i.test(p)||OK.indexOf(p.replace(/^\/+/,"").split("/")[0])>=0};
+var root=new URL(document.querySelector("header.site .logo").getAttribute("href"),location.href);
+var gab=new URL("konto/",root).href;
+if(!dobry(location.pathname))return location.replace(gab);
+document.querySelector("header.site .logo").setAttribute("href",gab);
+function filtr(){document.querySelectorAll("a[href]").forEach(function(a){if(a.dataset.u!==undefined){a.hidden=z!=="e8";return}var u;try{u=new URL(a.href)}catch(e){return}
+if(u.origin!==location.origin||u.pathname===location.pathname)return;if(/^\/zadania\/?$/.test(u.pathname)){a.href=new URL(z==="e8"?"e8/":"matura/",root).href;return}if(!dobry(u.pathname))a.hidden=true})}
+filtr();new MutationObserver(filtr).observe(document.documentElement,{childList:true,subtree:true})})();</script>
+<main class="wybor zt">
+  <span class="kicker">Egzamin ósmoklasisty · matura</span>
+  <h1>Zadania według tematów<span>.</span></h1>
+  <p class="lead">Wybierz poziom, potem temat. Prawdziwe zadania CKE z odpowiedziami, sprawdzisz od razu.</p>
+<div class="poziomy" role="tablist" aria-label="Poziom"><button type="button" role="tab" id="z-e8" data-k="e8" aria-controls="p-e8" aria-selected="true"><b>Egzamin ósmoklasisty</b><small>31 tematów · 667 zadań</small></button><button type="button" role="tab" id="z-podstawowa" data-k="podstawowa" aria-controls="p-podstawowa" aria-selected="false"><b>Matura podstawowa</b><small>34 tematy · 1008 zadań</small></button><button type="button" role="tab" id="z-rozszerzona" data-k="rozszerzona" data-pusty aria-controls="p-rozszerzona" aria-selected="false"><b>Matura rozszerzona</b><small>Wkrótce</small></button></div>
+<section class="zt-panel" role="tabpanel" id="p-e8" aria-labelledby="z-e8"><div class="dz">Liczby</div><div class="tm-siatka"><a class="tm" data-p="e8:1" href="../e8/#t=Cyfry%2C%20podzielno%C5%9B%C4%87%20i%20zaokr%C4%85glanie%20liczb"><b><span>1.</span>Cyfry, podzielność i zaokrąglanie liczb</b><small>26 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:2" href="../e8/#t=O%C5%9B%20liczbowa"><b><span>2.</span>Oś liczbowa</b><small>15 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:3" href="../e8/#t=Dzia%C5%82ania%20na%20u%C5%82amkach"><b><span>3.</span>Działania na ułamkach</b><small>25 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:4" href="../e8/#t=Procenty"><b><span>4.</span>Procenty</b><small>32 zadania</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:5" href="../e8/#t=Sprzeda%C5%BC%2C%20ceny%2C%20rabaty%2C%20zni%C5%BCki"><b><span>5.</span>Sprzedaż, ceny, rabaty, zniżki</b><small>8 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:6" href="../e8/#t=Pot%C4%99gi"><b><span>6.</span>Potęgi</b><small>30 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:7" href="../e8/#t=Pierwiastki"><b><span>7.</span>Pierwiastki</b><small>24 zadania</small><div class="pas"><i></i></div></a></div><div class="dz">Algebra i zadania tekstowe</div><div class="tm-siatka"><a class="tm" data-p="e8:8" href="../e8/#t=Wyra%C5%BCenia%20algebraiczne"><b><span>8.</span>Wyrażenia algebraiczne</b><small>25 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:9" href="../e8/#t=Wyra%C5%BCenia%20algebraiczne%20na%20rysunkach"><b><span>9.</span>Wyrażenia algebraiczne na rysunkach</b><small>10 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:10" href="../e8/#t=Obliczanie%20warto%C5%9Bci%2C%20przekszta%C5%82canie%20i%20interpretowanie%20wzor%C3%B3w"><b><span>10.</span>Obliczanie wartości, przekształcanie i interpretowanie wzorów</b><small>13 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:11" href="../e8/#t=R%C3%B3wnania%20liniowe"><b><span>11.</span>Równania liniowe</b><small>3 zadania</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:12" href="../e8/#t=Zadania%20tekstowe"><b><span>12.</span>Zadania tekstowe</b><small>35 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:13" href="../e8/#t=Podzia%C5%82%20proporcjonalny"><b><span>13.</span>Podział proporcjonalny</b><small>12 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:14" href="../e8/#t=Pr%C4%99dko%C5%9B%C4%87%2C%20droga%2C%20czas"><b><span>14.</span>Prędkość, droga, czas</b><small>27 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:15" href="../e8/#t=Odkrywanie%20regu%C5%82%20i%20zwi%C4%85zk%C3%B3w%20liczbowych"><b><span>15.</span>Odkrywanie reguł i związków liczbowych</b><small>9 zadań</small><div class="pas"><i></i></div></a></div><div class="dz">Geometria</div><div class="tm-siatka"><a class="tm" data-p="e8:16" href="../e8/#t=Uk%C5%82ad%20wsp%C3%B3%C5%82rz%C4%99dnych"><b><span>16.</span>Układ współrzędnych</b><small>16 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:17" href="../e8/#t=K%C4%85ty%20w%20figurach"><b><span>17.</span>Kąty w figurach</b><small>25 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:18" href="../e8/#t=D%C5%82ugo%C5%9Bci%20w%20figurach"><b><span>18.</span>Długości w figurach</b><small>21 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:19" href="../e8/#t=Obwody%20figur"><b><span>19.</span>Obwody figur</b><small>22 zadania</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:20" href="../e8/#t=Pola%20figur"><b><span>20.</span>Pola figur</b><small>95 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:21" href="../e8/#t=D%C5%82ugo%C5%9Bci%20przedmiot%C3%B3w%20i%20odleg%C5%82o%C5%9Bci%20w%20terenie"><b><span>21.</span>Długości przedmiotów i odległości w terenie</b><small>5 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:22" href="../e8/#t=Udowodnij%2C%20uzasadnij%2C%20wyka%C5%BC%20na%20p%C5%82aszczy%C5%BAnie"><b><span>22.</span>Udowodnij, uzasadnij, wykaż na płaszczyźnie</b><small>7 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:23" href="../e8/#t=Sze%C5%9Bcian%2C%20prostopad%C5%82o%C5%9Bcian"><b><span>23.</span>Sześcian, prostopadłościan</b><small>31 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:24" href="../e8/#t=Graniastos%C5%82up%2C%20ostros%C5%82up"><b><span>24.</span>Graniastosłup, ostrosłup</b><small>34 zadania</small><div class="pas"><i></i></div></a></div><div class="dz">Dane i prawdopodobieństwo</div><div class="tm-siatka"><a class="tm" data-p="e8:25" href="../e8/#t=Odczytywanie%20danych%20z%20tabel%2C%20wykres%C3%B3w%2C%20diagram%C3%B3w"><b><span>25.</span>Odczytywanie danych z tabel, wykresów, diagramów</b><small>36 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:26" href="../e8/#t=%C5%9Arednia%20arytmetyczna"><b><span>26.</span>Średnia arytmetyczna</b><small>15 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:27" href="../e8/#t=Liczenie%20obiekt%C3%B3w%20lub%20sytuacji%20o%20danych%20w%C5%82a%C5%9Bciwo%C5%9Bciach"><b><span>27.</span>Liczenie obiektów lub sytuacji o danych właściwościach</b><small>23 zadania</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:28" href="../e8/#t=Prawdopodobie%C5%84stwo"><b><span>28.</span>Prawdopodobieństwo</b><small>21 zadań</small><div class="pas"><i></i></div></a></div><div class="dz">Czas i kalendarz</div><div class="tm-siatka"><a class="tm" data-p="e8:29" href="../e8/#t=Godziny%2C%20minuty%20i%20sekundy"><b><span>29.</span>Godziny, minuty i sekundy</b><small>9 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="e8:30" href="../e8/#t=Dni%2C%20tygodnie%2C%20miesi%C4%85ce"><b><span>30.</span>Dni, tygodnie, miesiące</b><small>5 zadań</small><div class="pas"><i></i></div></a></div><div class="dz">Inne</div><div class="tm-siatka"><a class="tm" data-p="e8:31" href="../e8/#t=R%C3%B3%C5%BCne"><b><span>31.</span>Różne</b><small>8 zadań</small><div class="pas"><i></i></div></a></div><div class="zt-linki"><a href="../e8/">Wszystkie zadania E8 →</a><a href="../arkusze/">Arkusze E8 →</a><a href="../karta-wzorow/">Karta wzorów →</a><a href="../test-e8/">Bezpłatny test E8 →</a></div></section>
+<section class="zt-panel" role="tabpanel" id="p-podstawowa" aria-labelledby="z-podstawowa" hidden><div class="dz">Liczby i wyrażenia</div><div class="tm-siatka"><a class="tm" data-p="podstawowa:1" href="../matura/#t=Procenty"><b><span>1.</span>Procenty</b><small>45 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:2" href="../matura/#t=Pot%C4%99gi%20i%20pierwiastki"><b><span>2.</span>Potęgi i pierwiastki</b><small>78 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:3" href="../matura/#t=Wyra%C5%BCenia%20algebraiczne%20i%20wzory%20skr%C3%B3conego%20mno%C5%BCenia"><b><span>3.</span>Wyrażenia algebraiczne i wzory skróconego mnożenia</b><small>49 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:4" href="../matura/#t=Warto%C5%9B%C4%87%20bezwzgl%C4%99dna"><b><span>4.</span>Wartość bezwzględna</b><small>12 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:5" href="../matura/#t=B%C5%82%C4%85d%20wzgl%C4%99dny%20i%20bezwzgl%C4%99dny"><b><span>5.</span>Błąd względny i bezwzględny</b><small>5 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:6" href="../matura/#t=Kapitalizacja%20odsetek"><b><span>6.</span>Kapitalizacja odsetek</b><small>8 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:7" href="../matura/#t=Proporcjonalno%C5%9B%C4%87%20prosta%20i%20odwrotna"><b><span>7.</span>Proporcjonalność prosta i odwrotna</b><small>5 zadań</small><div class="pas"><i></i></div></a></div><div class="dz">Funkcje, równania i nierówności</div><div class="tm-siatka"><a class="tm" data-p="podstawowa:8" href="../matura/#t=W%C5%82asno%C5%9Bci%20funkcji"><b><span>8.</span>Własności funkcji</b><small>40 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:9" href="../matura/#t=Przesuwanie%20wykresu%20funkcji"><b><span>9.</span>Przesuwanie wykresu funkcji</b><small>13 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:10" href="../matura/#t=W%C5%82asno%C5%9Bci%20funkcji%20liniowej%20na%20podstawie%20wzoru"><b><span>10.</span>Własności funkcji liniowej na podstawie wzoru</b><small>32 zadania</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:11" href="../matura/#t=W%C5%82asno%C5%9Bci%20funkcji%20liniowej%20na%20podstawie%20wykresu"><b><span>11.</span>Własności funkcji liniowej na podstawie wykresu</b><small>18 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:12" href="../matura/#t=Funkcja%20liniowa%20z%20parametrem"><b><span>12.</span>Funkcja liniowa z parametrem</b><small>26 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:13" href="../matura/#t=Proste%20r%C3%B3wnoleg%C5%82e"><b><span>13.</span>Proste równoległe</b><small>24 zadania</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:14" href="../matura/#t=Proste%20prostopad%C5%82e"><b><span>14.</span>Proste prostopadłe</b><small>24 zadania</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:15" href="../matura/#t=R%C3%B3wnania%20i%20nier%C3%B3wno%C5%9Bci%20liniowe"><b><span>15.</span>Równania i nierówności liniowe</b><small>34 zadania</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:16" href="../matura/#t=Uk%C5%82ady%20r%C3%B3wna%C5%84%20liniowych"><b><span>16.</span>Układy równań liniowych</b><small>31 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:17" href="../matura/#t=Funkcja%20kwadratowa"><b><span>17.</span>Funkcja kwadratowa</b><small>97 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:18" href="../matura/#t=Praktyczne%20zastosowanie%20funkcji%20kwadratowej"><b><span>18.</span>Praktyczne zastosowanie funkcji kwadratowej</b><small>6 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:19" href="../matura/#t=R%C3%B3wnania%20kwadratowe%20i%20wy%C5%BCszych%20stopni"><b><span>19.</span>Równania kwadratowe i wyższych stopni</b><small>7 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:20" href="../matura/#t=Nier%C3%B3wno%C5%9Bci%20kwadratowe"><b><span>20.</span>Nierówności kwadratowe</b><small>12 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:21" href="../matura/#t=R%C3%B3wnania%20z%20iloczynem%20nawias%C3%B3w"><b><span>21.</span>Równania z iloczynem nawiasów</b><small>24 zadania</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:22" href="../matura/#t=Wielomiany"><b><span>22.</span>Wielomiany</b><small>16 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:23" href="../matura/#t=Funkcja%20wymierna"><b><span>23.</span>Funkcja wymierna</b><small>13 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:24" href="../matura/#t=R%C3%B3wnania%20wymierne"><b><span>24.</span>Równania wymierne</b><small>16 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:25" href="../matura/#t=Funkcja%20wyk%C5%82adnicza"><b><span>25.</span>Funkcja wykładnicza</b><small>9 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:26" href="../matura/#t=Logarytmy"><b><span>26.</span>Logarytmy</b><small>63 zadania</small><div class="pas"><i></i></div></a></div><div class="dz">Ciągi</div><div class="tm-siatka"><a class="tm" data-p="podstawowa:27" href="../matura/#t=Wz%C3%B3r%20og%C3%B3lny%20ci%C4%85gu"><b><span>27.</span>Wzór ogólny ciągu</b><small>32 zadania</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:28" href="../matura/#t=Ci%C4%85g%20arytmetyczny"><b><span>28.</span>Ciąg arytmetyczny</b><small>57 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:29" href="../matura/#t=Ci%C4%85g%20geometryczny"><b><span>29.</span>Ciąg geometryczny</b><small>58 zadań</small><div class="pas"><i></i></div></a></div><div class="dz">Trygonometria</div><div class="tm-siatka"><a class="tm" data-p="podstawowa:30" href="../matura/#t=Definicje%20funkcji%20trygonometrycznych"><b><span>30.</span>Definicje funkcji trygonometrycznych</b><small>5 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:31" href="../matura/#t=Sinus%2C%20cosinus%20i%20tangens%20w%20tr%C3%B3jk%C4%85cie%20prostok%C4%85tnym"><b><span>31.</span>Sinus, cosinus i tangens w trójkącie prostokątnym</b><small>25 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:32" href="../matura/#t=Zwi%C4%85zki%20pomi%C4%99dzy%20funkcjami%20trygonometrycznymi"><b><span>32.</span>Związki pomiędzy funkcjami trygonometrycznymi</b><small>56 zadań</small><div class="pas"><i></i></div></a></div><div class="dz">Geometria</div><div class="tm-siatka"><a class="tm" data-p="podstawowa:33" href="../matura/#t=Wierzcho%C5%82ki%2C%20k%C4%85ty%2C%20przek%C4%85tne%20figur%20na%20p%C5%82aszczy%C5%BAnie"><b><span>33.</span>Wierzchołki, kąty, przekątne figur na płaszczyźnie</b><small>12 zadań</small><div class="pas"><i></i></div></a><a class="tm" data-p="podstawowa:34" href="../matura/#t=K%C4%85ty%20w%20okr%C4%99gu"><b><span>34.</span>Kąty w okręgu</b><small>56 zadań</small><div class="pas"><i></i></div></a></div><div class="zt-linki"><a href="../matura/">Wszystkie zadania maturalne →</a><a href="../matura/arkusze/">Arkusze maturalne CKE →</a></div></section>
+<section class="zt-panel" role="tabpanel" id="p-rozszerzona" aria-labelledby="z-rozszerzona" hidden><p class="zt-pusto">Matura rozszerzona — wkrótce. Na razie zajrzyj do <a href="../konspekty/#rozszerzona">konspektów do matury rozszerzonej</a>.</p></section>
+
+</main>
+
+<footer><div class="in2"><span>© Voloshko Iryna</span><a href="../dla-nauczycieli/">Dla nauczycieli: gabinet z subskrypcją</a><a href="https://t.me/voloshko_tutor_math" target="_blank" rel="noopener">Telegram · voloshko_tutor_math</a><a href="https://www.instagram.com/iryna.voloshko/" target="_blank" rel="noopener">Instagram · iryna.voloshko</a></div></footer>
+<script>
+const POSTEP = {"e8:1":["cyfry-podzielnosc-i-zaokraglanie-liczb-1","cyfry-podzielnosc-i-zaokraglanie-liczb-2","cyfry-podzielnosc-i-zaokraglanie-liczb-3","cyfry-podzielnosc-i-zaokraglanie-liczb-4","cyfry-podzielnosc-i-zaokraglanie-liczb-5","cyfry-podzielnosc-i-zaokraglanie-liczb-6","cyfry-podzielnosc-i-zaokraglanie-liczb-7","cyfry-podzielnosc-i-zaokraglanie-liczb-8","cyfry-podzielnosc-i-zaokraglanie-liczb-9","cyfry-podzielnosc-i-zaokraglanie-liczb-10","cyfry-podzielnosc-i-zaokraglanie-liczb-11","cyfry-podzielnosc-i-zaokraglanie-liczb-12","cyfry-podzielnosc-i-zaokraglanie-liczb-13","cyfry-podzielnosc-i-zaokraglanie-liczb-14","cyfry-podzielnosc-i-zaokraglanie-liczb-15","cyfry-podzielnosc-i-zaokraglanie-liczb-16","cyfry-podzielnosc-i-zaokraglanie-liczb-17","cyfry-podzielnosc-i-zaokraglanie-liczb-18","cyfry-podzielnosc-i-zaokraglanie-liczb-19","cyfry-podzielnosc-i-zaokraglanie-liczb-20","cyfry-podzielnosc-i-zaokraglanie-liczb-21","cyfry-podzielnosc-i-zaokraglanie-liczb-22","cyfry-podzielnosc-i-zaokraglanie-liczb-23","cyfry-podzielnosc-i-zaokraglanie-liczb-24","cyfry-podzielnosc-i-zaokraglanie-liczb-25","cyfry-podzielnosc-i-zaokraglanie-liczb-26"],"e8:2":["os-liczbowa-1","os-liczbowa-2","os-liczbowa-3","os-liczbowa-4","os-liczbowa-5","os-liczbowa-6","os-liczbowa-7","os-liczbowa-8","os-liczbowa-9","os-liczbowa-10","os-liczbowa-11","os-liczbowa-12","os-liczbowa-13","os-liczbowa-14","os-liczbowa-15"],"e8:3":["dzialania-na-ulamkach-1","dzialania-na-ulamkach-2","dzialania-na-ulamkach-3","dzialania-na-ulamkach-4","dzialania-na-ulamkach-5","dzialania-na-ulamkach-6","dzialania-na-ulamkach-7","dzialania-na-ulamkach-8","dzialania-na-ulamkach-9","dzialania-na-ulamkach-10","dzialania-na-ulamkach-11","dzialania-na-ulamkach-12","dzialania-na-ulamkach-13","dzialania-na-ulamkach-14","dzialania-na-ulamkach-15","dzialania-na-ulamkach-16","dzialania-na-ulamkach-17","dzialania-na-ulamkach-18","dzialania-na-ulamkach-19","dzialania-na-ulamkach-20","dzialania-na-ulamkach-21","dzialania-na-ulamkach-22","dzialania-na-ulamkach-23","dzialania-na-ulamkach-24","dzialania-na-ulamkach-25"],"e8:4":["procenty-1","procenty-2","procenty-3","procenty-4","procenty-5","procenty-6","procenty-7","procenty-8","procenty-9","procenty-10","procenty-11","procenty-12","procenty-13","procenty-14","procenty-15","procenty-16","procenty-17","procenty-18","procenty-19","procenty-20","procenty-21","procenty-22","procenty-23","procenty-24","procenty-25","procenty-26","procenty-27","procenty-28","procenty-29","procenty-30","w-zb01-07","w-zb01-17"],"e8:5":["sprzedaz-ceny-rabaty-znizki-1","sprzedaz-ceny-rabaty-znizki-2","sprzedaz-ceny-rabaty-znizki-3","sprzedaz-ceny-rabaty-znizki-4","sprzedaz-ceny-rabaty-znizki-5","sprzedaz-ceny-rabaty-znizki-6","sprzedaz-ceny-rabaty-znizki-7","sprzedaz-ceny-rabaty-znizki-8"],"e8:6":["potegi-1","potegi-2","potegi-3","potegi-4","potegi-5","potegi-6","potegi-7","potegi-8","potegi-9","potegi-10","potegi-11","potegi-12","potegi-13","potegi-14","potegi-15","potegi-16","potegi-17","potegi-18","potegi-19","potegi-20","potegi-21","potegi-22","potegi-23","potegi-24","potegi-25","potegi-26","potegi-27","potegi-28","potegi-29","potegi-30"],"e8:7":["pierwiastki-1","pierwiastki-2","pierwiastki-3","pierwiastki-4","pierwiastki-5","pierwiastki-6","pierwiastki-7","pierwiastki-8","pierwiastki-9","pierwiastki-10","pierwiastki-11","pierwiastki-12","pierwiastki-13","pierwiastki-14","pierwiastki-15","pierwiastki-16","pierwiastki-17","pierwiastki-18","pierwiastki-19","pierwiastki-20","pierwiastki-21","pierwiastki-22","pierwiastki-23","pierwiastki-24"],"e8:8":["wyrazenia-algebraiczne-1","wyrazenia-algebraiczne-2","wyrazenia-algebraiczne-3","wyrazenia-algebraiczne-4","wyrazenia-algebraiczne-5","wyrazenia-algebraiczne-6","wyrazenia-algebraiczne-7","wyrazenia-algebraiczne-8","wyrazenia-algebraiczne-9","wyrazenia-algebraiczne-10","wyrazenia-algebraiczne-11","wyrazenia-algebraiczne-12","wyrazenia-algebraiczne-13","wyrazenia-algebraiczne-14","wyrazenia-algebraiczne-15","wyrazenia-algebraiczne-16","wyrazenia-algebraiczne-17","wyrazenia-algebraiczne-18","wyrazenia-algebraiczne-19","wyrazenia-algebraiczne-20","wyrazenia-algebraiczne-21","wyrazenia-algebraiczne-22","wyrazenia-algebraiczne-23","wyrazenia-algebraiczne-24","wyrazenia-algebraiczne-25"],"e8:9":["wyrazenia-algebraiczne-na-rysunkach-1","wyrazenia-algebraiczne-na-rysunkach-2","wyrazenia-algebraiczne-na-rysunkach-3","wyrazenia-algebraiczne-na-rysunkach-4","wyrazenia-algebraiczne-na-rysunkach-5","wyrazenia-algebraiczne-na-rysunkach-6","wyrazenia-algebraiczne-na-rysunkach-7","wyrazenia-algebraiczne-na-rysunkach-8","wyrazenia-algebraiczne-na-rysunkach-9","wyrazenia-algebraiczne-na-rysunkach-10"],"e8:10":["obliczanie-wartosci-przeksztalcanie-i-interpretowanie-wzorow-1","obliczanie-wartosci-przeksztalcanie-i-interpretowanie-wzorow-2","obliczanie-wartosci-przeksztalcanie-i-interpretowanie-wzorow-3","obliczanie-wartosci-przeksztalcanie-i-interpretowanie-wzorow-4","obliczanie-wartosci-przeksztalcanie-i-interpretowanie-wzorow-5","obliczanie-wartosci-przeksztalcanie-i-interpretowanie-wzorow-6","obliczanie-wartosci-przeksztalcanie-i-interpretowanie-wzorow-7","obliczanie-wartosci-przeksztalcanie-i-interpretowanie-wzorow-8","obliczanie-wartosci-przeksztalcanie-i-interpretowanie-wzorow-9","obliczanie-wartosci-przeksztalcanie-i-interpretowanie-wzorow-10","obliczanie-wartosci-przeksztalcanie-i-interpretowanie-wzorow-11","obliczanie-wartosci-przeksztalcanie-i-interpretowanie-wzorow-12","obliczanie-wartosci-przeksztalcanie-i-interpretowanie-wzorow-13"],"e8:11":["rownania-liniowe-1","rownania-liniowe-2","rownania-liniowe-3"],"e8:12":["zadania-tekstowe-1","zadania-tekstowe-2","zadania-tekstowe-3","zadania-tekstowe-4","zadania-tekstowe-5","zadania-tekstowe-6","zadania-tekstowe-7","zadania-tekstowe-8","zadania-tekstowe-9","zadania-tekstowe-10","zadania-tekstowe-11","zadania-tekstowe-12","zadania-tekstowe-13","zadania-tekstowe-14","zadania-tekstowe-15","zadania-tekstowe-16","zadania-tekstowe-17","zadania-tekstowe-18","zadania-tekstowe-19","zadania-tekstowe-20","zadania-tekstowe-21","zadania-tekstowe-22","zadania-tekstowe-23","zadania-tekstowe-24","zadania-tekstowe-25","zadania-tekstowe-26","zadania-tekstowe-27","zadania-tekstowe-28","zadania-tekstowe-29","zadania-tekstowe-30","zadania-tekstowe-31","zadania-tekstowe-32","zadania-tekstowe-33","zadania-tekstowe-34","zadania-tekstowe-35"],"e8:13":["podzial-proporcjonalny-1","podzial-proporcjonalny-2","podzial-proporcjonalny-3","podzial-proporcjonalny-4","podzial-proporcjonalny-5","podzial-proporcjonalny-6","podzial-proporcjonalny-7","podzial-proporcjonalny-8","podzial-proporcjonalny-9","podzial-proporcjonalny-10","podzial-proporcjonalny-11","w-zb01-18"],"e8:14":["predkosc-droga-czas-1","predkosc-droga-czas-2","predkosc-droga-czas-3","predkosc-droga-czas-4","predkosc-droga-czas-5","predkosc-droga-czas-6","predkosc-droga-czas-7","predkosc-droga-czas-8","predkosc-droga-czas-9","predkosc-droga-czas-10","predkosc-droga-czas-11","predkosc-droga-czas-12","predkosc-droga-czas-13","predkosc-droga-czas-14","predkosc-droga-czas-15","predkosc-droga-czas-16","predkosc-droga-czas-17","predkosc-droga-czas-18","predkosc-droga-czas-19","predkosc-droga-czas-20","predkosc-droga-czas-21","predkosc-droga-czas-22","predkosc-droga-czas-23","predkosc-droga-czas-24","predkosc-droga-czas-25","predkosc-droga-czas-26","predkosc-droga-czas-27"],"e8:15":["odkrywanie-regul-i-zwiazkow-liczbowych-1","odkrywanie-regul-i-zwiazkow-liczbowych-2","odkrywanie-regul-i-zwiazkow-liczbowych-3","odkrywanie-regul-i-zwiazkow-liczbowych-4","odkrywanie-regul-i-zwiazkow-liczbowych-5","odkrywanie-regul-i-zwiazkow-liczbowych-6","odkrywanie-regul-i-zwiazkow-liczbowych-7","odkrywanie-regul-i-zwiazkow-liczbowych-8","odkrywanie-regul-i-zwiazkow-liczbowych-9"],"e8:16":["uklad-wspolrzednych-1","uklad-wspolrzednych-2","uklad-wspolrzednych-3","uklad-wspolrzednych-4","uklad-wspolrzednych-5","uklad-wspolrzednych-6","uklad-wspolrzednych-7","uklad-wspolrzednych-8","uklad-wspolrzednych-9","uklad-wspolrzednych-10","uklad-wspolrzednych-11","uklad-wspolrzednych-12","w-zb01-09","w-zb01-10","w-zb01-47","w-zb01-66"],"e8:17":["katy-w-figurach-1","katy-w-figurach-2","katy-w-figurach-3","katy-w-figurach-4","katy-w-figurach-5","katy-w-figurach-6","katy-w-figurach-7","katy-w-figurach-8","katy-w-figurach-9","katy-w-figurach-10","katy-w-figurach-11","katy-w-figurach-12","katy-w-figurach-13","katy-w-figurach-14","katy-w-figurach-15","katy-w-figurach-16","katy-w-figurach-17","katy-w-figurach-18","katy-w-figurach-19","katy-w-figurach-20","katy-w-figurach-21","katy-w-figurach-22","katy-w-figurach-23","katy-w-figurach-24","katy-w-figurach-25"],"e8:18":["dlugosci-w-figurach-1","dlugosci-w-figurach-2","dlugosci-w-figurach-3","dlugosci-w-figurach-4","dlugosci-w-figurach-5","dlugosci-w-figurach-6","dlugosci-w-figurach-7","dlugosci-w-figurach-8","dlugosci-w-figurach-9","dlugosci-w-figurach-10","dlugosci-w-figurach-11","dlugosci-w-figurach-12","dlugosci-w-figurach-13","dlugosci-w-figurach-14","dlugosci-w-figurach-15","dlugosci-w-figurach-16","w-zb01-16","w-zb01-31","w-zb01-46","w-zb01-48","w-zb01-60"],"e8:19":["obwody-figur-1","obwody-figur-2","obwody-figur-3","obwody-figur-4","obwody-figur-5","obwody-figur-6","obwody-figur-7","obwody-figur-8","obwody-figur-9","obwody-figur-10","obwody-figur-11","obwody-figur-12","obwody-figur-13","obwody-figur-14","obwody-figur-15","obwody-figur-16","obwody-figur-17","obwody-figur-18","obwody-figur-19","w-zb01-11","w-zb01-14","w-zb01-64"],"e8:20":["pola-figur-1","pola-figur-2","pola-figur-3","pola-figur-4","pola-figur-5","pola-figur-6","pola-figur-7","pola-figur-8","pola-figur-9","pola-figur-10","pola-figur-11","pola-figur-12","pola-figur-13","pola-figur-14","pola-figur-15","pola-figur-16","pola-figur-17","pola-figur-18","pola-figur-19","pola-figur-20","pola-figur-21","pola-figur-22","pola-figur-23","pola-figur-24","pola-figur-25","pola-figur-26","pola-figur-27","pola-figur-28","pola-figur-29","pola-figur-30","pola-figur-31","pola-figur-32","pola-figur-33","pola-figur-34","pola-figur-35","pola-figur-36","pola-figur-37","pola-figur-38","pola-figur-39","w-zb01-03","w-zb01-04","w-zb01-05","w-zb01-06","w-zb01-08","w-zb01-12","w-zb01-13","w-zb01-15","w-zb01-19","w-zb01-20","w-zb01-21","w-zb01-22","w-zb01-23","w-zb01-24","w-zb01-25","w-zb01-26","w-zb01-27","w-zb01-28","w-zb01-29","w-zb01-30","w-zb01-32","w-zb01-33","w-zb01-34","w-zb01-35","w-zb01-36","w-zb01-37","w-zb01-38","w-zb01-39","w-zb01-40","w-zb01-41","w-zb01-42","w-zb01-43","w-zb01-44","w-zb01-45","w-zb01-49","w-zb01-50","w-zb01-51","w-zb01-52","w-zb01-53","w-zb01-54","w-zb01-55","w-zb01-56","w-zb01-57","w-zb01-58","w-zb01-59","w-zb01-61","w-zb01-62","w-zb01-63","w-zb01-65","w-zb01-67","w-zb01-68","w-zb01-69","w-zb01-70","w-zb01-71","w-zb01-72","w-zb01-73"],"e8:21":["dlugosci-przedmiotow-i-odleglosci-w-terenie-1","dlugosci-przedmiotow-i-odleglosci-w-terenie-2","dlugosci-przedmiotow-i-odleglosci-w-terenie-3","dlugosci-przedmiotow-i-odleglosci-w-terenie-4","dlugosci-przedmiotow-i-odleglosci-w-terenie-5"],"e8:22":["udowodnij-uzasadnij-wykaz-na-plaszczyznie-1","udowodnij-uzasadnij-wykaz-na-plaszczyznie-2","udowodnij-uzasadnij-wykaz-na-plaszczyznie-3","udowodnij-uzasadnij-wykaz-na-plaszczyznie-4","udowodnij-uzasadnij-wykaz-na-plaszczyznie-5","udowodnij-uzasadnij-wykaz-na-plaszczyznie-6","udowodnij-uzasadnij-wykaz-na-plaszczyznie-7"],"e8:23":["szescian-prostopadloscian-1","szescian-prostopadloscian-2","szescian-prostopadloscian-3","szescian-prostopadloscian-4","szescian-prostopadloscian-5","szescian-prostopadloscian-6","szescian-prostopadloscian-7","szescian-prostopadloscian-8","szescian-prostopadloscian-9","szescian-prostopadloscian-10","szescian-prostopadloscian-11","szescian-prostopadloscian-12","szescian-prostopadloscian-13","szescian-prostopadloscian-14","szescian-prostopadloscian-15","szescian-prostopadloscian-16","szescian-prostopadloscian-17","szescian-prostopadloscian-18","szescian-prostopadloscian-19","szescian-prostopadloscian-20","szescian-prostopadloscian-21","szescian-prostopadloscian-22","szescian-prostopadloscian-23","szescian-prostopadloscian-24","szescian-prostopadloscian-25","szescian-prostopadloscian-26","szescian-prostopadloscian-27","szescian-prostopadloscian-28","szescian-prostopadloscian-29","szescian-prostopadloscian-30","szescian-prostopadloscian-31"],"e8:24":["graniastoslup-ostroslup-1","graniastoslup-ostroslup-2","graniastoslup-ostroslup-3","graniastoslup-ostroslup-4","graniastoslup-ostroslup-5","graniastoslup-ostroslup-6","graniastoslup-ostroslup-7","graniastoslup-ostroslup-8","graniastoslup-ostroslup-9","graniastoslup-ostroslup-10","graniastoslup-ostroslup-11","graniastoslup-ostroslup-12","graniastoslup-ostroslup-13","graniastoslup-ostroslup-14","graniastoslup-ostroslup-15","graniastoslup-ostroslup-16","graniastoslup-ostroslup-17","graniastoslup-ostroslup-18","graniastoslup-ostroslup-19","graniastoslup-ostroslup-20","graniastoslup-ostroslup-21","graniastoslup-ostroslup-22","graniastoslup-ostroslup-23","graniastoslup-ostroslup-24","graniastoslup-ostroslup-25","graniastoslup-ostroslup-26","graniastoslup-ostroslup-27","graniastoslup-ostroslup-28","graniastoslup-ostroslup-29","graniastoslup-ostroslup-30","graniastoslup-ostroslup-31","graniastoslup-ostroslup-32","graniastoslup-ostroslup-33","graniastoslup-ostroslup-34"],"e8:25":["odczytywanie-danych-z-tabel-wykresow-diagramow-1","odczytywanie-danych-z-tabel-wykresow-diagramow-2","odczytywanie-danych-z-tabel-wykresow-diagramow-3","odczytywanie-danych-z-tabel-wykresow-diagramow-4","odczytywanie-danych-z-tabel-wykresow-diagramow-5","odczytywanie-danych-z-tabel-wykresow-diagramow-6","odczytywanie-danych-z-tabel-wykresow-diagramow-7","odczytywanie-danych-z-tabel-wykresow-diagramow-8","odczytywanie-danych-z-tabel-wykresow-diagramow-9","odczytywanie-danych-z-tabel-wykresow-diagramow-10","odczytywanie-danych-z-tabel-wykresow-diagramow-11","odczytywanie-danych-z-tabel-wykresow-diagramow-12","odczytywanie-danych-z-tabel-wykresow-diagramow-13","odczytywanie-danych-z-tabel-wykresow-diagramow-14","odczytywanie-danych-z-tabel-wykresow-diagramow-15","odczytywanie-danych-z-tabel-wykresow-diagramow-16","odczytywanie-danych-z-tabel-wykresow-diagramow-17","odczytywanie-danych-z-tabel-wykresow-diagramow-18","odczytywanie-danych-z-tabel-wykresow-diagramow-19","odczytywanie-danych-z-tabel-wykresow-diagramow-20","odczytywanie-danych-z-tabel-wykresow-diagramow-21","odczytywanie-danych-z-tabel-wykresow-diagramow-22","odczytywanie-danych-z-tabel-wykresow-diagramow-23","odczytywanie-danych-z-tabel-wykresow-diagramow-24","odczytywanie-danych-z-tabel-wykresow-diagramow-25","odczytywanie-danych-z-tabel-wykresow-diagramow-26","odczytywanie-danych-z-tabel-wykresow-diagramow-27","odczytywanie-danych-z-tabel-wykresow-diagramow-28","odczytywanie-danych-z-tabel-wykresow-diagramow-29","odczytywanie-danych-z-tabel-wykresow-diagramow-30","odczytywanie-danych-z-tabel-wykresow-diagramow-31","odczytywanie-danych-z-tabel-wykresow-diagramow-32","odczytywanie-danych-z-tabel-wykresow-diagramow-33","odczytywanie-danych-z-tabel-wykresow-diagramow-34","odczytywanie-danych-z-tabel-wykresow-diagramow-35","odczytywanie-danych-z-tabel-wykresow-diagramow-36"],"e8:26":["srednia-arytmetyczna-1","srednia-arytmetyczna-2","srednia-arytmetyczna-3","srednia-arytmetyczna-4","srednia-arytmetyczna-5","srednia-arytmetyczna-6","srednia-arytmetyczna-7","srednia-arytmetyczna-8","srednia-arytmetyczna-9","srednia-arytmetyczna-10","srednia-arytmetyczna-11","srednia-arytmetyczna-12","srednia-arytmetyczna-13","srednia-arytmetyczna-14","srednia-arytmetyczna-15"],"e8:27":["liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-1","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-2","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-3","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-4","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-5","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-6","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-7","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-8","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-9","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-10","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-11","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-12","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-13","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-14","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-15","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-16","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-17","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-18","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-19","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-20","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-21","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-22","liczenie-obiektow-lub-sytuacji-o-danych-wlasciwosciach-23"],"e8:28":["prawdopodobienstwo-1","prawdopodobienstwo-2","prawdopodobienstwo-3","prawdopodobienstwo-4","prawdopodobienstwo-5","prawdopodobienstwo-6","prawdopodobienstwo-7","prawdopodobienstwo-8","prawdopodobienstwo-9","prawdopodobienstwo-10","prawdopodobienstwo-11","prawdopodobienstwo-12","prawdopodobienstwo-13","prawdopodobienstwo-14","prawdopodobienstwo-15","prawdopodobienstwo-16","prawdopodobienstwo-17","prawdopodobienstwo-18","prawdopodobienstwo-19","prawdopodobienstwo-20","prawdopodobienstwo-21"],"e8:29":["godziny-minuty-i-sekundy-1","godziny-minuty-i-sekundy-2","godziny-minuty-i-sekundy-3","godziny-minuty-i-sekundy-4","godziny-minuty-i-sekundy-5","godziny-minuty-i-sekundy-6","godziny-minuty-i-sekundy-7","godziny-minuty-i-sekundy-8","godziny-minuty-i-sekundy-9"],"e8:30":["dni-tygodnie-miesiace-1","dni-tygodnie-miesiace-2","dni-tygodnie-miesiace-3","dni-tygodnie-miesiace-4","dni-tygodnie-miesiace-5"],"e8:31":["rozne-1","rozne-2","rozne-3","rozne-4","rozne-5","rozne-6","rozne-7","rozne-8"],"podstawowa:1":["mp-procenty-1","mp-procenty-2","mp-procenty-3","mp-procenty-4","mp-procenty-5","mp-procenty-6","mp-procenty-7","mp-procenty-8","mp-procenty-9","mp-procenty-10","mp-procenty-11","mp-procenty-12","mp-procenty-13","mp-procenty-14","mp-procenty-15","mp-procenty-16","mp-procenty-17","mp-procenty-18","mp-procenty-19","mp-procenty-20","mp-procenty-21","mp-procenty-22","mp-procenty-23","mp-procenty-24","mp-procenty-25","mp-procenty-26","mp-procenty-27","mp-procenty-28","mp-procenty-29","mp-procenty-30","mp-procenty-31","mp-procenty-32","mp-procenty-33","mp-procenty-34","mp-procenty-35","mp-procenty-36","mp-procenty-37","mp-procenty-38","mp-procenty-39","mp-procenty-40","mp-procenty-41","mp-procenty-42","mp-procenty-43","mp-procenty-44","mp-procenty-45"],"podstawowa:2":["mp-potegi-i-pierwiastki-1","mp-potegi-i-pierwiastki-2","mp-potegi-i-pierwiastki-3","mp-potegi-i-pierwiastki-4","mp-potegi-i-pierwiastki-5","mp-potegi-i-pierwiastki-6","mp-potegi-i-pierwiastki-7","mp-potegi-i-pierwiastki-8","mp-potegi-i-pierwiastki-9","mp-potegi-i-pierwiastki-10","mp-potegi-i-pierwiastki-11","mp-potegi-i-pierwiastki-12","mp-potegi-i-pierwiastki-13","mp-potegi-i-pierwiastki-14","mp-potegi-i-pierwiastki-15","mp-potegi-i-pierwiastki-16","mp-potegi-i-pierwiastki-17","mp-potegi-i-pierwiastki-18","mp-potegi-i-pierwiastki-19","mp-potegi-i-pierwiastki-20","mp-potegi-i-pierwiastki-21","mp-potegi-i-pierwiastki-22","mp-potegi-i-pierwiastki-23","mp-potegi-i-pierwiastki-24","mp-potegi-i-pierwiastki-25","mp-potegi-i-pierwiastki-26","mp-potegi-i-pierwiastki-27","mp-potegi-i-pierwiastki-28","mp-potegi-i-pierwiastki-29","mp-potegi-i-pierwiastki-30","mp-potegi-i-pierwiastki-31","mp-potegi-i-pierwiastki-32","mp-potegi-i-pierwiastki-33","mp-potegi-i-pierwiastki-34","mp-potegi-i-pierwiastki-35","mp-potegi-i-pierwiastki-36","mp-potegi-i-pierwiastki-37","mp-potegi-i-pierwiastki-38","mp-potegi-i-pierwiastki-39","mp-potegi-i-pierwiastki-40","mp-potegi-i-pierwiastki-41","mp-potegi-i-pierwiastki-42","mp-potegi-i-pierwiastki-43","mp-potegi-i-pierwiastki-44","mp-potegi-i-pierwiastki-45","mp-potegi-i-pierwiastki-46","mp-potegi-i-pierwiastki-47","mp-potegi-i-pierwiastki-48","mp-potegi-i-pierwiastki-49","mp-potegi-i-pierwiastki-50","mp-potegi-i-pierwiastki-51","mp-potegi-i-pierwiastki-52","mp-potegi-i-pierwiastki-53","mp-potegi-i-pierwiastki-54","mp-potegi-i-pierwiastki-55","mp-potegi-i-pierwiastki-56","mp-potegi-i-pierwiastki-57","mp-potegi-i-pierwiastki-58","mp-potegi-i-pierwiastki-59","mp-potegi-i-pierwiastki-60","mp-potegi-i-pierwiastki-61","mp-potegi-i-pierwiastki-62","mp-potegi-i-pierwiastki-63","mp-potegi-i-pierwiastki-64","mp-potegi-i-pierwiastki-65","mp-potegi-i-pierwiastki-66","mp-potegi-i-pierwiastki-67","mp-potegi-i-pierwiastki-68","mp-potegi-i-pierwiastki-69","mp-potegi-i-pierwiastki-70","mp-potegi-i-pierwiastki-71","mp-potegi-i-pierwiastki-72","mp-potegi-i-pierwiastki-73","mp-potegi-i-pierwiastki-74","mp-potegi-i-pierwiastki-75","mp-potegi-i-pierwiastki-76","mp-potegi-i-pierwiastki-77","mp-potegi-i-pierwiastki-78"],"podstawowa:3":["mp-w-wyr-01","mp-w-wyr-02","mp-w-wyr-03","mp-w-wyr-04","mp-w-wyr-05","mp-w-wyr-06","mp-w-wyr-07","mp-w-wyr-08","mp-w-wyr-09","mp-w-wyr-10","mp-w-wyr-11","mp-w-wyr-12","mp-w-wyr-13","mp-w-wyr-14","mp-w-wyr-15","mp-w-wyr-16","mp-w-wyr-17","mp-w-wyr-18","mp-w-wyr-19","mp-w-wyr-20","mp-w-wyr-21","mp-w-wyr-22","mp-w-wyr-23","mp-w-wyr-24","mp-w-wyr-25","mp-w-wyr-26","mp-w-wyr-27","mp-w-wyr-28","mp-w-wyr-29","mp-w-wyr-30","mp-w-wyr-31","mp-w-wyr-32","mp-w-wyr-33","mp-w-wyr-34","mp-w-wyr-35","mp-w-wyr-36","mp-w-wyr-37","mp-w-wyr-38","mp-w-wyr-39","mp-w-wyr-40","mp-w-wyr-41","mp-w-wyr-42","mp-w-wyr-43","mp-w-wyr-44","mp-w-wyr-45","mp-w-wyr-46","mp-w-wyr-47","mp-w-wyr-48","mp-w-wyr-49"],"podstawowa:4":["mp-wartosc-bezwzgledna-1","mp-wartosc-bezwzgledna-2","mp-wartosc-bezwzgledna-3","mp-wartosc-bezwzgledna-4","mp-wartosc-bezwzgledna-5","mp-wartosc-bezwzgledna-6","mp-wartosc-bezwzgledna-7","mp-wartosc-bezwzgledna-8","mp-wartosc-bezwzgledna-9","mp-wartosc-bezwzgledna-10","mp-wartosc-bezwzgledna-11","mp-wartosc-bezwzgledna-12"],"podstawowa:5":["mp-blad-wzgledny-i-bezwzgledny-1","mp-blad-wzgledny-i-bezwzgledny-2","mp-blad-wzgledny-i-bezwzgledny-3","mp-blad-wzgledny-i-bezwzgledny-4","mp-blad-wzgledny-i-bezwzgledny-5"],"podstawowa:6":["mp-kapitalizacja-odsetek-1","mp-kapitalizacja-odsetek-2","mp-kapitalizacja-odsetek-3","mp-kapitalizacja-odsetek-4","mp-kapitalizacja-odsetek-5","mp-kapitalizacja-odsetek-6","mp-kapitalizacja-odsetek-7","mp-kapitalizacja-odsetek-8"],"podstawowa:7":["mp-w-prop-01","mp-w-prop-02","mp-w-prop-03","mp-w-prop-04","mp-w-prop-05"],"podstawowa:8":["mp-w-fun-01","mp-w-fun-02","mp-w-fun-03","mp-w-fun-04","mp-w-fun-05","mp-w-fun-06","mp-w-fun-07","mp-w-fun-08","mp-w-fun-09","mp-w-fun-10","mp-w-fun-11","mp-w-fun-12","mp-w-fun-13","mp-w-fun-14","mp-w-fun-15","mp-w-fun-16","mp-w-fun-17","mp-w-fun-18","mp-w-fun-19","mp-w-fun-20","mp-w-fun-21","mp-w-fun-22","mp-w-fun-23","mp-w-fun-24","mp-w-fun-25","mp-w-fun-26","mp-w-fun-27","mp-w-fun-28","mp-w-fun-29","mp-w-fun-30","mp-w-fun-31","mp-w-fun-32","mp-w-fun-33","mp-w-fun-34","mp-w-fun-35","mp-w-fun-36","mp-w-fun-37","mp-w-fun-38","mp-w-fun-39","mp-w-fun-40"],"podstawowa:9":["mp-w-prz-01","mp-w-prz-02","mp-w-prz-03","mp-w-prz-04","mp-w-prz-05","mp-w-prz-06","mp-w-prz-07","mp-w-prz-08","mp-w-prz-09","mp-w-prz-10","mp-w-prz-11","mp-w-prz-12","mp-w-prz-13"],"podstawowa:10":["mp-w-lwz-01","mp-w-lwz-02","mp-w-lwz-03","mp-w-lwz-04","mp-w-lwz-05","mp-w-lwz-06","mp-w-lwz-07","mp-w-lwz-08","mp-w-lwz-09","mp-w-lwz-10","mp-w-lwz-11","mp-w-lwz-12","mp-w-lwz-13","mp-w-lwz-14","mp-w-lwz-15","mp-w-lwz-16","mp-w-lwz-17","mp-w-lwz-18","mp-w-lwz-19","mp-w-lwz-20","mp-w-lwz-21","mp-w-lwz-22","mp-w-lwz-23","mp-w-lwz-24","mp-w-lwz-25","mp-w-lwz-26","mp-w-lwz-27","mp-w-lwz-28","mp-w-lwz-29","mp-w-lwz-30","mp-w-lwz-31","mp-w-lwz-32"],"podstawowa:11":["mp-w-lwy-01","mp-w-lwy-02","mp-w-lwy-03","mp-w-lwy-04","mp-w-lwy-05","mp-w-lwy-06","mp-w-lwy-07","mp-w-lwy-08","mp-w-lwy-09","mp-w-lwy-10","mp-w-lwy-11","mp-w-lwy-12","mp-w-lwy-13","mp-w-lwy-14","mp-w-lwy-15","mp-w-lwy-16","mp-w-lwy-17","mp-w-lwy-18"],"podstawowa:12":["mp-w-par-01","mp-w-par-02","mp-w-par-03","mp-w-par-04","mp-w-par-05","mp-w-par-06","mp-w-par-07","mp-w-par-08","mp-w-par-09","mp-w-par-10","mp-w-par-11","mp-w-par-12","mp-w-par-13","mp-w-par-14","mp-w-par-15","mp-w-par-16","mp-w-par-17","mp-w-par-18","mp-w-par-19","mp-w-par-20","mp-w-par-21","mp-w-par-22","mp-w-par-23","mp-w-par-24","mp-w-par-25","mp-w-par-26"],"podstawowa:13":["mp-w-rwn-01","mp-w-rwn-02","mp-w-rwn-03","mp-w-rwn-04","mp-w-rwn-05","mp-w-rwn-06","mp-w-rwn-07","mp-w-rwn-08","mp-w-rwn-09","mp-w-rwn-10","mp-w-rwn-11","mp-w-rwn-12","mp-w-rwn-13","mp-w-rwn-14","mp-w-rwn-15","mp-w-rwn-16","mp-w-rwn-17","mp-w-rwn-18","mp-w-rwn-19","mp-w-rwn-20","mp-w-rwn-21","mp-w-rwn-22","mp-w-rwn-23","mp-w-rwn-24"],"podstawowa:14":["mp-w-prp-01","mp-w-prp-02","mp-w-prp-03","mp-w-prp-04","mp-w-prp-05","mp-w-prp-06","mp-w-prp-07","mp-w-prp-08","mp-w-prp-09","mp-w-prp-10","mp-w-prp-11","mp-w-prp-12","mp-w-prp-13","mp-w-prp-14","mp-w-prp-15","mp-w-prp-16","mp-w-prp-17","mp-w-prp-18","mp-w-prp-19","mp-w-prp-20","mp-w-prp-21","mp-w-prp-22","mp-w-prp-23","mp-w-prp-24"],"podstawowa:15":["mp-w-rnl-01","mp-w-rnl-02","mp-w-rnl-03","mp-w-rnl-04","mp-w-rnl-05","mp-w-rnl-06","mp-w-rnl-07","mp-w-rnl-08","mp-w-rnl-09","mp-w-rnl-10","mp-w-rnl-11","mp-w-rnl-12","mp-w-rnl-13","mp-w-rnl-14","mp-w-rnl-15","mp-w-rnl-16","mp-w-rnl-17","mp-w-rnl-18","mp-w-rnl-19","mp-w-rnl-20","mp-w-rnl-21","mp-w-rnl-22","mp-w-rnl-23","mp-w-rnl-24","mp-w-rnl-25","mp-w-rnl-26","mp-w-rnl-27","mp-w-rnl-28","mp-w-rnl-29","mp-w-rnl-30","mp-w-rnl-31","mp-w-rnl-32","mp-w-rnl-33","mp-w-rnl-34"],"podstawowa:16":["mp-w-ukl-01","mp-w-ukl-02","mp-w-ukl-03","mp-w-ukl-04","mp-w-ukl-05","mp-w-ukl-06","mp-w-ukl-07","mp-w-ukl-08","mp-w-ukl-09","mp-w-ukl-10","mp-w-ukl-11","mp-w-ukl-12","mp-w-ukl-13","mp-w-ukl-14","mp-w-ukl-15","mp-w-ukl-16","mp-w-ukl-17","mp-w-ukl-18","mp-w-ukl-19","mp-w-ukl-20","mp-w-ukl-21","mp-w-ukl-22","mp-w-ukl-23","mp-w-ukl-24","mp-w-ukl-25","mp-w-ukl-26","mp-w-ukl-27","mp-w-ukl-28","mp-w-ukl-29","mp-w-ukl-30","mp-w-ukl-31"],"podstawowa:17":["mp-w-kw-01","mp-w-kw-02","mp-w-kw-03","mp-w-kw-04","mp-w-kw-05","mp-w-kw-06","mp-w-kw-07","mp-w-kw-08","mp-w-kw-09","mp-w-kw-10","mp-w-kw-11","mp-w-kw-12","mp-w-kw-13","mp-w-kw-14","mp-w-kw-15","mp-w-kw-16","mp-w-kw-17","mp-w-kw-18","mp-w-kw-19","mp-w-kw-20","mp-w-kw-21","mp-w-kw-22","mp-w-kw-23","mp-w-kw-24","mp-w-kw-25","mp-w-kw-26","mp-w-kw-27","mp-w-kw-28","mp-w-kw-29","mp-w-kw-30","mp-w-kw-31","mp-w-kw-32","mp-w-kw-33","mp-w-kw-34","mp-w-kw-35","mp-w-kw-36","mp-w-kw-37","mp-w-kw-38","mp-w-kw-39","mp-w-kw-40","mp-w-kw-41","mp-w-kw-42","mp-w-kw-43","mp-w-kw-44","mp-w-kw-45","mp-w-kw-46","mp-w-kw-47","mp-w-kw-48","mp-w-kw-49","mp-w-kw-50","mp-w-kw-51","mp-w-kw-52","mp-w-kw-53","mp-w-kw-54","mp-w-kw-55","mp-w-kw-56","mp-w-kw-57","mp-w-kw-58","mp-w-kw-59","mp-w-kw-60","mp-w-kw-61","mp-w-kw-62","mp-w-kw-63","mp-w-kw-64","mp-w-kw-65","mp-w-kw-66","mp-w-kw-67","mp-w-kw-68","mp-w-kw-69","mp-w-kw-70","mp-w-kw-71","mp-w-kw-72","mp-w-kw-73","mp-w-kw-74","mp-w-kw-75","mp-w-kw-76","mp-w-kw-77","mp-w-kw-78","mp-w-kw-79","mp-w-kw-80","mp-w-kw-81","mp-w-kw-82","mp-w-kw-83","mp-w-kw-84","mp-w-kw-85","mp-w-kw-86","mp-w-kw-87","mp-w-kw-88","mp-w-kw-89","mp-w-kw-90","mp-w-kw-91","mp-w-kw-92","mp-w-kw-93","mp-w-kw-94","mp-w-kw-95","mp-w-kw-96","mp-w-kw-97"],"podstawowa:18":["mp-w-kwp-01","mp-w-kwp-02","mp-w-kwp-03","mp-w-kwp-04","mp-w-kwp-05","mp-w-kwp-06"],"podstawowa:19":["mp-w-rkw-01","mp-w-rkw-02","mp-w-rkw-03","mp-w-rkw-04","mp-w-rkw-05","mp-w-rkw-06","mp-w-rkw-07"],"podstawowa:20":["mp-w-nkw-01","mp-w-nkw-02","mp-w-nkw-03","mp-w-nkw-04","mp-w-nkw-05","mp-w-nkw-06","mp-w-nkw-07","mp-w-nkw-08","mp-w-nkw-09","mp-w-nkw-10","mp-w-nkw-11","mp-w-nkw-12"],"podstawowa:21":["mp-w-ilo-01","mp-w-ilo-02","mp-w-ilo-03","mp-w-ilo-04","mp-w-ilo-05","mp-w-ilo-06","mp-w-ilo-07","mp-w-ilo-08","mp-w-ilo-09","mp-w-ilo-10","mp-w-ilo-11","mp-w-ilo-12","mp-w-ilo-13","mp-w-ilo-14","mp-w-ilo-15","mp-w-ilo-16","mp-w-ilo-17","mp-w-ilo-18","mp-w-ilo-19","mp-w-ilo-20","mp-w-ilo-21","mp-w-ilo-22","mp-w-ilo-23","mp-w-ilo-24"],"podstawowa:22":["mp-w-wiel-01","mp-w-wiel-02","mp-w-wiel-03","mp-w-wiel-04","mp-w-wiel-05","mp-w-wiel-06","mp-w-wiel-07","mp-w-wiel-08","mp-w-wiel-09","mp-w-wiel-10","mp-w-wiel-11","mp-w-wiel-12","mp-w-wiel-13","mp-w-wiel-14","mp-w-wiel-15","mp-w-wiel-16"],"podstawowa:23":["mp-w-fwm-01","mp-w-fwm-02","mp-w-fwm-03","mp-w-fwm-04","mp-w-fwm-05","mp-w-fwm-06","mp-w-fwm-07","mp-w-fwm-08","mp-w-fwm-09","mp-w-fwm-10","mp-w-fwm-11","mp-w-fwm-12","mp-w-fwm-13"],"podstawowa:24":["mp-w-rwm-01","mp-w-rwm-02","mp-w-rwm-03","mp-w-rwm-04","mp-w-rwm-05","mp-w-rwm-06","mp-w-rwm-07","mp-w-rwm-08","mp-w-rwm-09","mp-w-rwm-10","mp-w-rwm-11","mp-w-rwm-12","mp-w-rwm-13","mp-w-rwm-14","mp-w-rwm-15","mp-w-rwm-16"],"podstawowa:25":["mp-w-wyk-01","mp-w-wyk-02","mp-w-wyk-03","mp-w-wyk-04","mp-w-wyk-05","mp-w-wyk-06","mp-w-wyk-07","mp-w-wyk-08","mp-w-wyk-09"],"podstawowa:26":["mp-w-log-01","mp-w-log-02","mp-w-log-03","mp-w-log-04","mp-w-log-05","mp-w-log-06","mp-w-log-07","mp-w-log-08","mp-w-log-09","mp-w-log-10","mp-w-log-11","mp-w-log-12","mp-w-log-13","mp-w-log-14","mp-w-log-15","mp-w-log-16","mp-w-log-17","mp-w-log-18","mp-w-log-19","mp-w-log-20","mp-w-log-21","mp-w-log-22","mp-w-log-23","mp-w-log-24","mp-w-log-25","mp-w-log-26","mp-w-log-27","mp-w-log-28","mp-w-log-29","mp-w-log-30","mp-w-log-31","mp-w-log-32","mp-w-log-33","mp-w-log-34","mp-w-log-35","mp-w-log-36","mp-w-log-37","mp-w-log-38","mp-w-log-39","mp-w-log-40","mp-w-log-41","mp-w-log-42","mp-w-log-43","mp-w-log-44","mp-w-log-45","mp-w-log-46","mp-w-log-47","mp-w-log-48","mp-w-log-49","mp-w-log-50","mp-w-log-51","mp-w-log-52","mp-w-log-53","mp-w-log-54","mp-w-log-55","mp-w-log-56","mp-w-log-57","mp-w-log-58","mp-w-log-59","mp-w-log-60","mp-w-log-61","mp-w-log-62","mp-w-log-63"],"podstawowa:27":["mp-w-cwz-01","mp-w-cwz-02","mp-w-cwz-03","mp-w-cwz-04","mp-w-cwz-05","mp-w-cwz-06","mp-w-cwz-07","mp-w-cwz-08","mp-w-cwz-09","mp-w-cwz-10","mp-w-cwz-11","mp-w-cwz-12","mp-w-cwz-13","mp-w-cwz-14","mp-w-cwz-15","mp-w-cwz-16","mp-w-cwz-17","mp-w-cwz-18","mp-w-cwz-19","mp-w-cwz-20","mp-w-cwz-21","mp-w-cwz-22","mp-w-cwz-23","mp-w-cwz-24","mp-w-cwz-25","mp-w-cwz-26","mp-w-cwz-27","mp-w-cwz-28","mp-w-cwz-29","mp-w-cwz-30","mp-w-cwz-31","mp-w-cwz-32"],"podstawowa:28":["mp-w-car-01","mp-w-car-02","mp-w-car-03","mp-w-car-04","mp-w-car-05","mp-w-car-06","mp-w-car-07","mp-w-car-08","mp-w-car-09","mp-w-car-10","mp-w-car-11","mp-w-car-12","mp-w-car-13","mp-w-car-14","mp-w-car-15","mp-w-car-16","mp-w-car-17","mp-w-car-18","mp-w-car-19","mp-w-car-20","mp-w-car-21","mp-w-car-22","mp-w-car-23","mp-w-car-24","mp-w-car-25","mp-w-car-26","mp-w-car-27","mp-w-car-28","mp-w-car-29","mp-w-car-30","mp-w-car-31","mp-w-car-32","mp-w-car-33","mp-w-car-34","mp-w-car-35","mp-w-car-36","mp-w-car-37","mp-w-car-38","mp-w-car-39","mp-w-car-40","mp-w-car-41","mp-w-car-42","mp-w-car-43","mp-w-car-44","mp-w-car-45","mp-w-car-46","mp-w-car-47","mp-w-car-48","mp-w-car-49","mp-w-car-50","mp-w-car-51","mp-w-car-52","mp-w-car-53","mp-w-car-54","mp-w-car-55","mp-w-car-56","mp-w-car-57"],"podstawowa:29":["mp-w-cgm-01","mp-w-cgm-02","mp-w-cgm-03","mp-w-cgm-04","mp-w-cgm-05","mp-w-cgm-06","mp-w-cgm-07","mp-w-cgm-08","mp-w-cgm-09","mp-w-cgm-10","mp-w-cgm-11","mp-w-cgm-12","mp-w-cgm-13","mp-w-cgm-14","mp-w-cgm-15","mp-w-cgm-16","mp-w-cgm-17","mp-w-cgm-18","mp-w-cgm-19","mp-w-cgm-20","mp-w-cgm-21","mp-w-cgm-22","mp-w-cgm-23","mp-w-cgm-24","mp-w-cgm-25","mp-w-cgm-26","mp-w-cgm-27","mp-w-cgm-28","mp-w-cgm-29","mp-w-cgm-30","mp-w-cgm-31","mp-w-cgm-32","mp-w-cgm-33","mp-w-cgm-34","mp-w-cgm-35","mp-w-cgm-36","mp-w-cgm-37","mp-w-cgm-38","mp-w-cgm-39","mp-w-cgm-40","mp-w-cgm-41","mp-w-cgm-42","mp-w-cgm-43","mp-w-cgm-44","mp-w-cgm-45","mp-w-cgm-46","mp-w-cgm-47","mp-w-cgm-48","mp-w-cgm-49","mp-w-cgm-50","mp-w-cgm-51","mp-w-cgm-52","mp-w-cgm-53","mp-w-cgm-54","mp-w-cgm-55","mp-w-cgm-56","mp-w-cgm-57","mp-w-cgm-58"],"podstawowa:30":["mp-w-trd-01","mp-w-trd-02","mp-w-trd-03","mp-w-trd-04","mp-w-trd-05"],"podstawowa:31":["mp-w-sct-01","mp-w-sct-02","mp-w-sct-03","mp-w-sct-04","mp-w-sct-05","mp-w-sct-06","mp-w-sct-07","mp-w-sct-08","mp-w-sct-09","mp-w-sct-10","mp-w-sct-11","mp-w-sct-12","mp-w-sct-13","mp-w-sct-14","mp-w-sct-15","mp-w-sct-16","mp-w-sct-17","mp-w-sct-18","mp-w-sct-19","mp-w-sct-20","mp-w-sct-21","mp-w-sct-22","mp-w-sct-23","mp-w-sct-24","mp-w-sct-25"],"podstawowa:32":["mp-w-zft-01","mp-w-zft-02","mp-w-zft-03","mp-w-zft-04","mp-w-zft-05","mp-w-zft-06","mp-w-zft-07","mp-w-zft-08","mp-w-zft-09","mp-w-zft-10","mp-w-zft-11","mp-w-zft-12","mp-w-zft-13","mp-w-zft-14","mp-w-zft-15","mp-w-zft-16","mp-w-zft-17","mp-w-zft-18","mp-w-zft-19","mp-w-zft-20","mp-w-zft-21","mp-w-zft-22","mp-w-zft-23","mp-w-zft-24","mp-w-zft-25","mp-w-zft-26","mp-w-zft-27","mp-w-zft-28","mp-w-zft-29","mp-w-zft-30","mp-w-zft-31","mp-w-zft-32","mp-w-zft-33","mp-w-zft-34","mp-w-zft-35","mp-w-zft-36","mp-w-zft-37","mp-w-zft-38","mp-w-zft-39","mp-w-zft-40","mp-w-zft-41","mp-w-zft-42","mp-w-zft-43","mp-w-zft-44","mp-w-zft-45","mp-w-zft-46","mp-w-zft-47","mp-w-zft-48","mp-w-zft-49","mp-w-zft-50","mp-w-zft-51","mp-w-zft-52","mp-w-zft-53","mp-w-zft-54","mp-w-zft-55","mp-w-zft-56"],"podstawowa:33":["mp-w-wkp-01","mp-w-wkp-02","mp-w-wkp-03","mp-w-wkp-04","mp-w-wkp-05","mp-w-wkp-06","mp-w-wkp-07","mp-w-wkp-08","mp-w-wkp-09","mp-w-wkp-10","mp-w-wkp-11","mp-w-wkp-12"],"podstawowa:34":["mp-w-kwo-01","mp-w-kwo-02","mp-w-kwo-03","mp-w-kwo-04","mp-w-kwo-05","mp-w-kwo-06","mp-w-kwo-07","mp-w-kwo-08","mp-w-kwo-09","mp-w-kwo-10","mp-w-kwo-11","mp-w-kwo-12","mp-w-kwo-13","mp-w-kwo-14","mp-w-kwo-15","mp-w-kwo-16","mp-w-kwo-17","mp-w-kwo-18","mp-w-kwo-19","mp-w-kwo-20","mp-w-kwo-21","mp-w-kwo-22","mp-w-kwo-23","mp-w-kwo-24","mp-w-kwo-25","mp-w-kwo-26","mp-w-kwo-27","mp-w-kwo-28","mp-w-kwo-29","mp-w-kwo-30","mp-w-kwo-31","mp-w-kwo-32","mp-w-kwo-33","mp-w-kwo-34","mp-w-kwo-35","mp-w-kwo-36","mp-w-kwo-37","mp-w-kwo-38","mp-w-kwo-39","mp-w-kwo-40","mp-w-kwo-41","mp-w-kwo-42","mp-w-kwo-43","mp-w-kwo-44","mp-w-kwo-45","mp-w-kwo-46","mp-w-kwo-47","mp-w-kwo-48","mp-w-kwo-49","mp-w-kwo-50","mp-w-kwo-51","mp-w-kwo-52","mp-w-kwo-53","mp-w-kwo-54","mp-w-kwo-55","mp-w-kwo-56"]};   // {temat-klucz: [id zadań]} — pasek postępu z wyników ucznia na tym urządzeniu
+// вкладки рівнів: #e8 / #podstawowa / #rozszerzona у адресі
+(() => {
+  const btn = [...document.querySelectorAll(".poziomy button")];
+  const pokaz = (id, zapisz) => {
+    if (!btn.some(b => b.dataset.k === id)) id = btn[0].dataset.k;
+    btn.forEach(b => { const on = b.dataset.k === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; document.getElementById("p-" + b.dataset.k).hidden = !on; });
+    if (zapisz) history.replaceState(null, "", "#" + id);
+  };
+  btn.forEach((b, i) => {
+    b.onclick = () => pokaz(b.dataset.k, true);
+    b.onkeydown = e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { const n = btn[(i + d + btn.length) % btn.length]; n.focus(); pokaz(n.dataset.k, true); } };
+  });
+  pokaz(location.hash.slice(1), false);
+  addEventListener("hashchange", () => pokaz(location.hash.slice(1), false));
+  let res = {}; try { res = JSON.parse(localStorage.getItem("e8-wyniki") || "{}"); } catch (e) {}
+  document.querySelectorAll("a.tm[data-p]").forEach(a => {
+    const l = POSTEP[a.dataset.p] || [], n = l.filter(id => res[id]).length;
+    if (!n) return;
+    const p = Math.round(100 * n / l.length);
+    a.querySelector(".pas i").style.setProperty("--p", p + "%");
+    a.querySelector("small").textContent += ` · ${p}% rozwiązanych`;
+  });
+})();
+</script>
+</body>
+</html>
