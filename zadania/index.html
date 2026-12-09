@@ -90,7 +90,35 @@ a.tm small { display: block; color: var(--muted); font-size: 13px; margin-top: 4
 .poziomy button[data-pusty][aria-selected="true"] { background: transparent; border-color: var(--navy, var(--ink)); color: var(--ink) }
 .poziomy button[data-pusty][aria-selected="true"] small { color: var(--muted) }
 @media (max-width: 700px) { .poziomy { gap: 6px } .poziomy button { padding: 10px; border-radius: 14px } .poziomy button b { font-size: 13.5px } .poziomy button small { font-size: 11.5px } }
-@media (prefers-reduced-motion: reduce) { a.tm { transition: none } a.tm:hover { transform: none } }
+/* Анімовані плитки тем (Ірина, 2026-12-09, ідея 8): коло прогресу учня, м'які мікроанімації, prefers-reduced-motion вимикає рух */
+a.tm { position: relative; padding-right: 72px; transition: border-color .2s, transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s }
+a.tm:hover, a.tm:focus-visible { border-color: var(--navy, var(--ink)); transform: translateY(-3px); box-shadow: 0 14px 28px -18px rgba(20, 30, 70, .55) }
+a.tm:active { transform: translateY(-1px) scale(.99) }
+a.tm::after { content: "→"; position: absolute; right: 18px; bottom: 12px; font-weight: 800; color: var(--navy, var(--ink)); opacity: 0; transform: translateX(-6px); transition: opacity .2s, transform .25s }
+a.tm:hover::after, a.tm:focus-visible::after { opacity: 1; transform: none }
+a.tm .pas { display: none }
+.kolo { position: absolute; top: 12px; right: 12px; width: 46px; height: 46px; transition: transform .3s cubic-bezier(.2, .8, .2, 1) }
+a.tm:hover .kolo { transform: rotate(-8deg) scale(1.07) }
+.kolo svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible }
+.kolo circle { fill: none; stroke-width: 4.5 }
+.kolo .tlo { stroke: var(--blue-soft, #eef0f5) }
+.kolo .ok { stroke: var(--ok, #2f8a5b); stroke-dasharray: 0 100; transition: stroke-dasharray 1s cubic-bezier(.3, .7, .2, 1) }
+.kolo .zl { stroke: var(--coral, #ef8a6f); stroke-dasharray: 0 100; transition: stroke-dasharray 1s cubic-bezier(.3, .7, .2, 1) .15s }
+.kolo span { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: 11.5px; color: var(--ink); font-variant-numeric: tabular-nums }
+.kolo.zero span { color: var(--muted); font-weight: 600 }
+a.tm.gotowe { border-color: var(--ok, #2f8a5b); background: linear-gradient(135deg, var(--card, #fff) 55%, rgba(47, 138, 91, .09)) }
+a.tm.gotowe .kolo span { color: var(--ok, #2f8a5b); font-size: 17px }
+.zt-panel:not([hidden]) { animation: zt-fade .3s ease both }
+.zt-panel:not([hidden]) a.tm { animation: zt-wjazd .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(min(var(--i, 0), 14) * 28ms) }
+@keyframes zt-fade { from { opacity: 0 } }
+@keyframes zt-wjazd { from { opacity: 0; transform: translateY(10px) } }
+.poziomy button { transition: background-color .2s, border-color .2s, color .2s, transform .2s }
+.poziomy button:hover { transform: translateY(-2px) }
+@media (prefers-reduced-motion: reduce) {
+  a.tm, a.tm::after, .kolo, .kolo .ok, .kolo .zl, .poziomy button { transition: none }
+  a.tm:hover, a.tm:focus-visible, a.tm:active, a.tm:hover .kolo, .poziomy button:hover { transform: none }
+  .zt-panel:not([hidden]), .zt-panel:not([hidden]) a.tm { animation: none }
+}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -487,13 +515,23 @@ const POSTEP = {"e8:1":["cyfry-podzielnosc-i-zaokraglanie-liczb-1","cyfry-podzie
   pokaz(location.hash.slice(1), false);
   addEventListener("hashchange", () => pokaz(location.hash.slice(1), false));
   let res = {}; try { res = JSON.parse(localStorage.getItem("e8-wyniki") || "{}"); } catch (e) {}
+  // коло прогресу (2026-12-09): зелена дуга — poprawnie, коралова — do powtórki, в центрі % розв'язаних; усе ✓ → плитка «gotowe»
+  document.querySelectorAll(".zt-panel").forEach(pan => pan.querySelectorAll("a.tm").forEach((a, i) => a.style.setProperty("--i", i)));
   document.querySelectorAll("a.tm[data-p]").forEach(a => {
-    const l = POSTEP[a.dataset.p] || [], n = l.filter(id => res[id]).length;
-    if (!n) return;
-    const p = Math.round(100 * n / l.length);
-    a.querySelector(".pas i").style.setProperty("--p", p + "%");
-    a.querySelector("small").textContent += ` · ${p}% rozwiązanych`;
+    const l = POSTEP[a.dataset.p] || [], n = l.length || 1;
+    const ok = l.filter(id => res[id] === "ok").length, zl = l.filter(id => res[id] && res[id] !== "ok").length;
+    const pOk = 100 * ok / n, pZl = 100 * zl / n, p = Math.round(100 * (ok + zl) / n), wszystko = l.length && ok === l.length;
+    a.insertAdjacentHTML("beforeend", `<span class="kolo${ok + zl ? "" : " zero"}" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="tlo" cx="20" cy="20" r="17" pathLength="100"/>`
+      + `<circle class="zl" cx="20" cy="20" r="17" pathLength="100" data-d="${pZl} ${100 - pZl}" style="stroke-dashoffset:${-pOk}"/><circle class="ok" cx="20" cy="20" r="17" pathLength="100" data-d="${pOk} ${100 - pOk}"/></svg>`
+      + `<span>${wszystko ? "✓" : p + "%"}</span></span>`);
+    if (wszystko) a.classList.add("gotowe");
+    if (ok + zl) a.querySelector("small").textContent += ` · ✓ ${ok}` + (zl ? ` · ✗ ${zl}` : "");
   });
+  // дуги «наростають» при першому показі вкладки
+  const narysuj = () => document.querySelectorAll(".zt-panel:not([hidden]) .kolo circle[data-d]").forEach(c => { c.style.strokeDasharray = c.dataset.d; c.removeAttribute("data-d"); });
+  requestAnimationFrame(() => requestAnimationFrame(narysuj));
+  ["click", "keydown"].forEach(ev => document.querySelector(".poziomy").addEventListener(ev, () => requestAnimationFrame(() => requestAnimationFrame(narysuj))));
+  addEventListener("hashchange", () => requestAnimationFrame(narysuj));
 })();
 </script>
 </body>
