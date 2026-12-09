@@ -6,7 +6,7 @@
 <title>Gabinet nauczyciela · Voloshko Iryna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: те саме, що головна (стиль Instagram iryna.voloshko): кремовий папір, антиква, барвінковий акцент. Стрічка завдань по одному, з фільтрами зверху. */
 :root {
@@ -159,7 +159,12 @@ dialog::backdrop { background: rgba(38, 32, 28, .35) }
 .muted-s { color: var(--muted); font-size: 13px; font-weight: 400 }
 .pr .st .btn-s { padding: 3px 12px; font-size: 12.5px }
 .pts.ok { color: var(--ok) } .pts.bad { color: var(--bad) } .pts.part { color: #8a5a12 }
-
+</style>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in"><a class="logo" href="../">VOLOSHKO<span>/</span>MATH</a><nav class="pills" aria-label="Strona"><a href=".././">Start</a><a href="../e8/">Egzamin ósmoklasisty</a><a href="../kurs-e8/">Kurs E8</a><a href="../matura/">Matura</a><a href="../konspekty/">Konspekty</a><a href="../arkusze/">Arkusze</a><a href="../trenazery/">Trenażery</a><a href="../konto/">Mój gabinet</a><a href="../o-mnie/">O mnie</a></nav><div class="authbar" id="authbar"></div></div></header><nav class="tabbar" aria-label="Menu"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Start</span></a><a href="../e8/"><b>8</b><span>E8</span></a><a href="../matura/"><b>√</b><span>Matura</span></a><a href="../trenazery/"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><span>Trenażery</span></a><a href="../kurs-e8/" data-u hidden><b>K</b><span>Kurs</span></a><a href="../arkusze/" data-u hidden><b>A</b><span>Arkusze</span></a><a href="../konto/"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Gabinet</span></a></nav><style>a[hidden]{display:none!important}
 /* Motyw «Wołoszko/Math» (обрала Ірина 2026-10-31): широкий гротеск Unbounded, чорні рамки, кольорові блоки, жорсткі тіні.
    build.py дописує цей файл у кінець стилів кожної сторінки, тож він перекриває старі значення. */
 :root {
@@ -365,30 +370,179 @@ header.site { view-transition-name: menu; }
   @view-transition { navigation: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
-</style>
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-</head>
-<body>
-<header class="site"><div class="in"><a class="logo" href="../">VOLOSHKO<span>/</span>MATH</a><nav class="pills" aria-label="Strona"><a href=".././">Start</a><a href="../e8/">Egzamin ósmoklasisty</a><a href="../matura/">Matura</a><a href="../arkusze/">Arkusze</a><a href="../trenazery/">Trenażery</a><a href="../materialy/">Materiały</a><a href="../konto/">Mój gabinet</a><a href="../o-mnie/">O mnie</a></nav><div class="authbar" id="authbar"></div></div></header><nav class="tabbar" aria-label="Menu"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Start</span></a><a href="../e8/"><b>8</b><span>E8</span></a><a href="../matura/"><b>√</b><span>Matura</span></a><a href="../trenazery/"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><span>Trenażery</span></a><a href="../konto/"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Gabinet</span></a></nav>
+
+/* ===== Стиль «Granat» (обрала Ірина 2026-11-10, варіант V3 після макетів «під підручник»): шрифт Manrope,
+   темно-синє меню, жовтий і охра як акценти, тонкі лінії замість тіней, без кислотного синього і значків-символів.
+   Перекриває «спокійний» стиль вище. ===== */
+:root {
+  --cream: #f4f2ee; --card: #ffffff; --ink: #161a2b; --muted: #5c6173; --line: #e6e2da;
+  --blue: #1f2a55; --blue-soft: #eef0f5; --navy: #1f2a55; --yellow: #f2c94c; --ochre: #b5762a;
+  --lime: #fbf3d9; --sage: #fbf3d9; --coral: #b5762a; --mint: #e7f3ec; --lav: #eef0f5; --pink: #f8ebe4;
+  --display: "Manrope", system-ui, sans-serif; --body: "Manrope", system-ui, sans-serif;
+  --shadow: 0 1px 2px rgba(20, 25, 50, .05); --shadow-h: 0 14px 30px -14px rgba(20, 25, 50, .28);
+}
+body { background: var(--cream); font-family: var(--body) }
+h1, h2, h3 { letter-spacing: -.025em }
+::selection { background: var(--yellow) }
+:focus-visible { outline-color: var(--yellow) !important }
+header.site .logo span { color: var(--yellow) }
+header.site .pills a[aria-current] { background: var(--blue-soft); color: var(--navy) }
+@media (min-width: 1100px) {
+  header.site { background: var(--navy); border-right: 0 }
+  header.site .logo { color: #fff }
+  header.site .pills a { color: #aeb5cc; font-weight: 600 }
+  header.site .pills a:hover { background: rgba(255, 255, 255, .06); color: #fff }
+  header.site .pills a[aria-current] { background: rgba(255, 255, 255, .1); color: #fff }
+  header.site .join, header.site .authbar .primary { background: var(--yellow); color: var(--navy) }
+  header.site .authbar .btn-s:not(.primary), header.site .authbar button:not(.primary) { background: rgba(255, 255, 255, .08); color: #fff; box-shadow: none }
+  header.site .authbar a.btn-s { color: #fff }
+}
+@media (max-width: 1099px) {
+  header.site { background: rgba(244, 242, 238, .94) }
+  header.site .join { background: var(--navy); color: #fff }
+  .tabbar { border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(20, 25, 50, .12) }
+  .tabbar a[aria-current] { background: var(--navy); color: #fff }
+}
+.tile, .task, .prog, .notice, .ark, .summary, .card, .box, dialog, .uczen, .slabe .sl { border: 1px solid var(--line) !important; box-shadow: var(--shadow); border-radius: 18px }
+.btn.primary, .btn-s.primary, button.primary { background: var(--navy); color: #fff; box-shadow: none }
+.btn:not(.primary), .btn-s:not(.primary) { box-shadow: inset 0 0 0 1px var(--line) }
+.chip[aria-pressed="true"], .opt[aria-pressed="true"] { background: var(--navy) }
+.opt:hover { box-shadow: inset 0 0 0 2px var(--navy) }
+.od-iryny { background: var(--lime); color: #7a5410 }
+:where(main, footer, p) a:where(:not([class])) { color: var(--navy); text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 3px }
+.karta, .tr-kafel { border: 1px solid var(--line) !important; box-shadow: var(--shadow) !important; border-radius: 18px }
+a.karta:hover, a.tr-kafel:hover { transform: translateY(-3px) !important; box-shadow: var(--shadow-h) !important }
+.tr-podglad { border-bottom: 1px solid var(--line) !important } .karta .ic, .tr-kafel .ic, .badge { border-color: var(--line) !important }
+
+/* Сторінки тем E8/матури (Ірина, 2026-11-13): «Spis tematów» ліворуч, заголовок теми, «Powtórz wiadomości» + «Przykład», закриті — однією рамкою */
+.uklad { max-width: 1180px; margin: 0 auto; padding: 18px max(18px, env(safe-area-inset-right, 0px)) 30px max(18px, env(safe-area-inset-left, 0px)); display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 34px; align-items: start }
+.uklad .tresc { min-width: 0; scroll-margin-top: 16px }
+.spis { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; font-size: 14px; padding-right: 4px }
+.spis-t { font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 4px 0 8px }
+.spis summary { cursor: pointer; font-weight: 800; padding: 10px 0 8px; border-bottom: 1px solid var(--line); list-style: none; color: var(--ink) }
+.spis summary::-webkit-details-marker { display: none } .spis summary::after { content: " ▾"; color: var(--muted) } .spis details:not([open]) summary::after { content: " ▸" }
+.spis .sp { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 26px 1fr 34px; gap: 6px; align-items: center; padding: 7px 8px; border-radius: 9px; color: var(--muted); cursor: pointer; line-height: 1.3 }
+.spis .sp:hover { background: var(--blue-soft); color: var(--ink) } .spis .sp:focus-visible { outline: 3px solid var(--yellow) }
+.spis .sp.on { background: var(--navy); color: #fff } .spis .sp.on .n { color: var(--yellow) }
+.spis .sp .n { font-weight: 800; color: var(--ochre) }
+.spis .sp.wsz { grid-template-columns: 1fr auto; font-weight: 700; color: var(--ink); margin-bottom: 4px } .spis .sp.wsz.on { color: #fff } .spis .n2 { opacity: .6; font-weight: 600 }
+.spis .pr { height: 5px; border-radius: 9px; background: linear-gradient(90deg, var(--yellow) var(--p), #e6e2da var(--p)) }
+.mtemat { display: none }
+.th { display: flex; align-items: center; gap: 14px; margin: 4px 0 0 }
+.th .ch { display: inline-grid; place-items: center; min-width: 52px; height: 52px; padding: 0 8px; border-radius: 14px; background: var(--navy); color: #fff; font-weight: 800; font-size: 28px }
+.tt { margin: 0; font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1 }
+.tt em { font-style: normal; border-bottom: 5px solid var(--yellow) }
+.th-o { margin: 12px 0 0; color: var(--muted); font-size: 14.5px }
+.teoria { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px }
+.ramka { border-radius: 18px; padding: 18px 20px; font-size: 15px; line-height: 1.6 } .ramka p { margin: 0 0 8px } .ramka ul { margin: 0 0 8px; padding-left: 18px } .ramka li { margin: 2px 0 }
+.ramka.powtorz { background: var(--blue-soft) } .ramka.przyklad { background: var(--lime) }
+.ramka .etk { display: inline-block; background: var(--navy); color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px; margin-bottom: 10px }
+.ramka .wz { display: inline-block; background: #fff; border-radius: 9px; padding: 2px 9px; margin: 1px 0; font-family: "Times New Roman", serif; font-size: 16.5px; white-space: nowrap }
+.ramka .wz i { font-style: italic } .ramka .karta { display: inline-block; margin-top: 4px; color: var(--ochre); font-weight: 700; text-decoration: none }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.1; font-size: .9em; margin: 0 2px } .fr > span:first-child { border-bottom: 1px solid currentColor; padding: 0 2px }
+.rozw { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 22px } .rozw h2 { margin: 0; font-size: 24px; font-weight: 800 }
+.uklad main { padding-block: 16px 10px }
+.task-h .nrz { font-weight: 800; font-size: 22px; color: var(--ochre); margin-right: 4px; line-height: 1 }
+.zamk { background: var(--blue-soft); border-radius: 18px; padding: 18px 20px; display: grid; gap: 4px }
+.zamk > b { font-size: 18px; font-weight: 800 } .zamk .locked { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; min-height: 0 !important; display: grid; gap: 8px; justify-items: start }
+.zamk .locked > b { display: none }
+.nast { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line) }
+.nast button { all: unset; cursor: pointer; color: var(--muted); font-weight: 600; font-size: 14.5px } .nast button.dalej { color: var(--navy); font-weight: 800 }
+.nast button:hover { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 4px }
+@media (max-width: 900px) {
+  .uklad { grid-template-columns: 1fr; gap: 0; padding-top: 6px }
+  .spis { display: none }
+  .mtemat { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-weight: 700; font-size: 14px; color: var(--muted) }
+  .mtemat select { flex: 1; min-height: 48px; font: inherit; font-weight: 700; color: var(--ink); border: 1.5px solid var(--line); border-radius: 14px; padding: 0 12px; background: #fff }
+  .teoria { grid-template-columns: 1fr }
+  .th .ch { min-width: 42px; height: 42px; font-size: 22px; border-radius: 12px }
+}
+header.top:has(+ .uklad) .wrap { max-width: 1180px }
+
+/* Відлік до іспитів (2026-11-13): темно-синя плашка, жовті числа — головна, /e8/, /matura/ */
+.odl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px 36px; align-items: center;
+  background: var(--navy); color: #fff; border-radius: 14px; padding: 22px 26px; margin: 22px 0 6px }
+.odl[hidden] { display: none }
+.odl .etk { display: inline-block; background: var(--yellow); color: var(--navy); font-size: 12px; font-weight: 800;
+  letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px }
+.odl-cele { display: flex; flex-wrap: wrap; gap: 6px 34px; margin-top: 10px }
+.odl-n { display: flex; align-items: baseline; gap: 10px }
+.odl-n b { font-size: clamp(48px, 7vw, 72px); line-height: 1; font-weight: 800; color: var(--yellow); letter-spacing: -.02em; font-variant-numeric: tabular-nums }
+.odl-n span { font-size: 20px; font-weight: 700 }
+.odl-m { margin: 6px 0 0; font-size: 14px; color: rgba(255,255,255,.78) }
+.odl-dni { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; overflow: hidden }
+.odl-dni li { padding: 10px 12px; font-size: 14px; font-weight: 700; line-height: 1.3 }
+.odl-dni li + li { border-left: 1px solid rgba(255,255,255,.22) }
+.odl-dni li span { display: block; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.65); text-transform: uppercase; letter-spacing: .04em }
+.odl-dni li.mat { background: rgba(242,201,76,.14) }
+.odl-dni li.mat span { color: var(--yellow) }
+.odl-plan { margin: 12px 0 0; font-size: 15px; line-height: 1.5 }
+.odl-plan b { color: var(--yellow) }
+.odl a { color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px }
+.odl-dod { display: block; margin-top: 4px; font-size: 14px; color: rgba(255,255,255,.78) }
+.odl-z { margin: 8px 0 0; font-size: 12px; color: rgba(255,255,255,.55) }
+header.top .odl { margin-top: 18px; max-width: 980px }
+@media (max-width: 760px) {
+  .odl { grid-template-columns: 1fr; padding: 18px 16px }
+  .odl-dni li { padding: 8px; font-size: 13px }
+}
+.odl-cele:has(.odl-c + .odl-c) .odl-n b { font-size: clamp(44px, 5.5vw, 60px) }
+
+/* Сторінка «Dla nauczycieli» з оплатою WayForPay (2026-11-13): пункти 01–06 ліворуч, темно-синя картка ціни праворуч */
+.of-uklad { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 34px; align-items: start; padding-block: 22px 40px }
+.of-lista { display: grid; border-top: 1px solid var(--line) }
+.of-p { display: grid; grid-template-columns: 54px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line) }
+.of-n { font-weight: 800; font-size: 22px; color: var(--ochre); line-height: 1.2 }
+.of-p h3 { margin: 0 0 4px; font-size: 19px; font-weight: 800 } .of-p p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55 }
+.of-cena { position: sticky; top: 18px; background: var(--navy); color: #fff; border-radius: 18px; padding: 24px; display: grid; gap: 14px }
+.of-etk { justify-self: start; background: var(--yellow); color: var(--navy); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px }
+.of-kw { display: flex; align-items: baseline; gap: 10px } .of-kw b { font-size: clamp(44px, 6vw, 58px); font-weight: 800; color: var(--yellow); letter-spacing: -.03em; line-height: 1 } .of-kw span { font-weight: 700; color: rgba(255,255,255,.8) }
+.of-cena .of-kup { background: var(--yellow); color: var(--navy); box-shadow: none; font-size: 16px; min-height: 52px; text-decoration: none; width: 100% }
+.of-cena .of-kup:disabled { opacity: .6; cursor: default }
+.of-m { margin: 0; font-size: 14px; color: rgba(255,255,255,.75) }
+.of-link { all: unset; cursor: pointer; color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px }
+.of-info { margin: 0; background: rgba(242,201,76,.14); border-radius: 12px; padding: 10px 12px; font-size: 14.5px; line-height: 1.5 }
+.of-info a { color: #fff; font-weight: 700; text-decoration-color: var(--yellow) }
+.of-war { margin: 4px 0 0; padding: 14px 0 0 18px; border-top: 1px solid rgba(255,255,255,.18); display: grid; gap: 6px; font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,.8) }
+@media (max-width: 900px) { .of-uklad { grid-template-columns: 1fr; gap: 20px } .of-cena { position: static; order: -1 } }
+/* Пакети на /dla-nauczycieli/ (2026-12-07): E8, матура, пакет разом */
+.of-cena { gap: 12px }
+.of-plany { display: grid; gap: 10px }
+.of-plan { position: relative; display: grid; gap: 6px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 14px 16px }
+.of-plan.pol { background: rgba(242,201,76,.12); border-color: var(--yellow) }
+.of-pol { position: absolute; top: -10px; right: 14px; background: var(--yellow); color: var(--navy); font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px }
+.of-pn { font-size: 17px; font-weight: 800 } .of-po { font-size: 13px; color: rgba(255,255,255,.72) }
+.of-plan .of-kw b { font-size: 34px }
+.of-plan .of-kup { min-height: 44px; font-size: 15px }
+.of-plan:not(.pol) .of-kup { background: rgba(255,255,255,.1); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3) }
+.gab-add small { font-weight: 600; opacity: .7 }
+</style><script>(function(){var z;try{z=localStorage.getItem("tryb-ucznia")}catch(e){}if(z!=="e8"&&z!=="mp")return;
+var OK=z==="e8"?["e8","kurs-e8","arkusze","konto","karta-wzorow","test-e8"]:["matura","konto"];
+var dobry=function(p){return /\.(pdf|jpe?g|png)$/i.test(p)||OK.indexOf(p.replace(/^\/+/,"").split("/")[0])>=0};
+var root=new URL(document.querySelector("header.site .logo").getAttribute("href"),location.href);
+var gab=new URL("konto/",root).href;
+if(!dobry(location.pathname))return location.replace(gab);
+document.querySelector("header.site .logo").setAttribute("href",gab);
+function filtr(){document.querySelectorAll("a[href]").forEach(function(a){if(a.dataset.u!==undefined){a.hidden=z!=="e8";return}var u;try{u=new URL(a.href)}catch(e){return}
+if(u.origin!==location.origin||u.pathname===location.pathname)return;if(!dobry(u.pathname))a.hidden=true})}
+filtr();new MutationObserver(filtr).observe(document.documentElement,{childList:true,subtree:true})})();</script>
 
 <header class="top"><div class="wrap">
   <span class="pill">Dla nauczycieli i korepetytorów</span>
   <h1>Gabinet nauczyciela</h1>
-  <p style="margin:0;max-width:62ch">Prowadź lekcje na gotowych zadaniach CKE, zapisuj wyniki każdego ucznia i sprawdzaj, co trzeba powtórzyć. Subskrypcja miesięczna.</p>
+  <p style="margin:0;max-width:62ch">Prowadź lekcje na gotowych zadaniach CKE, zapisuj wyniki każdego ucznia i od razu widź, co trzeba powtórzyć.</p>
 </div></header>
 
-<div class="wrap" id="notice-wrap" style="padding-top:6px"></div>
-<main class="wrap" id="list">
-  <div class="uczniowie">
-    <div class="uczen"><h3>Karty uczniów</h3><span>Każdy uczeń ma własną kartę: postęp po tematach, wyniki arkuszy i notatki z lekcji.</span></div>
-    <div class="uczen"><h3>Lekcja z uczniem</h3><span>Otwierasz zadania w trybie lekcji, a odpowiedzi zapisują się w karcie ucznia.</span></div>
-    <div class="uczen"><h3>Ponad 700 zadań CKE</h3><span>Egzamin ósmoklasisty i matura podstawowa, według tematów, z automatycznym sprawdzaniem.</span></div>
-    <div class="uczen"><h3>Pełne arkusze</h3><span>Arkusze egzaminacyjne z liczeniem punktów i procentów.</span></div>
-    <div class="uczen"><h3>Egzaminy próbne</h3><span>Wpisujesz wyniki próbnych egzaminów i widzisz zmianę z miesiąca na miesiąc.</span></div>
-    <div class="uczen"><h3>Tematy do powtórki</h3><span>Karta ucznia sama pokazuje tematy z najniższym wynikiem i zadania, których jeszcze nie rozwiązał.</span></div>
-  </div>
-  <section class="summary" id="cena-box" style="margin:10px 0 30px"></section>
+<main class="wrap of-uklad">
+  <section class="of-lista" aria-label="Co dostajesz">
+    <div class="of-p"><span class="of-n">01</span><div><h3>Karty uczniów</h3><p>Postęp po tematach, wyniki arkuszy, próbne egzaminy i notatki z lekcji w jednym miejscu.</p></div></div>
+    <div class="of-p"><span class="of-n">02</span><div><h3>Lekcja z uczniem</h3><p>Otwierasz zadania w trybie lekcji, a odpowiedzi same zapisują się w karcie ucznia.</p></div></div>
+    <div class="of-p"><span class="of-n">03</span><div><h3>Ponad 700 zadań CKE</h3><p>Egzamin ósmoklasisty i matura podstawowa według tematów, z automatycznym sprawdzaniem.</p></div></div>
+    <div class="of-p"><span class="of-n">04</span><div><h3>Pełne arkusze i praca domowa</h3><p>Arkusze z liczeniem punktów, zadania domowe z terminem, dostęp ucznia przez e-mail albo link.</p></div></div>
+    <div class="of-p"><span class="of-n">05</span><div><h3>Tematy do powtórki</h3><p>Karta sama pokazuje najsłabsze tematy i zadania, których uczeń jeszcze nie rozwiązał.</p></div></div>
+    <div class="of-p"><span class="of-n">06</span><div><h3>Generator zadań</h3><p>Kartkówki w dwóch grupach A/B z odpowiedziami, gotowe do druku.</p></div></div>
+  </section>
+  <aside class="of-cena" id="cena-box" aria-live="polite"></aside>
 </main>
 
 
@@ -442,7 +596,18 @@ function aktywnosc(pole, n = 1) {
   const k = dzienKlucz(), d = res[k] && typeof res[k] === "object" ? res[k] : (res[k] = {});
   d[pole] = (Number(d[pole]) || 0) + n;
 }
-const zrobione = good => { aktywnosc("z"); if (good) aktywnosc("ok"); };
+// Щоденний звіт для вчителя (Ірина, 2026-11-20): кожна відповідь дня — res["dzien:…"].l = [{ i: id завдання, o: відповідь учня, ok: 1|0, g: "ГГ:ХХ" }].
+// Не більше 150 відповідей на день; журнали старші за 45 днів прибираємо (лишаються лише підсумки s/z/ok/a), щоб документ не ріс.
+const LOG_MAX = 150, LOG_DNI = 45;
+function dziennik(t, odp, good) {
+  if (!liczycAktywnosc() || !t?.id) return;
+  const k = dzienKlucz(), d = res[k] && typeof res[k] === "object" ? res[k] : (res[k] = {});
+  const l = Array.isArray(d.l) ? d.l : (d.l = []);
+  if (l.length < LOG_MAX) l.push({ i: t.id, o: String(odp ?? "").slice(0, 60), ok: good ? 1 : 0, g: new Date().toTimeString().slice(0, 5) });
+  const granica = "dzien:" + new Date(Date.now() - LOG_DNI * 864e5).toLocaleDateString("sv-SE");
+  for (const [kk, v] of Object.entries(res)) if (kk.startsWith("dzien:") && kk < granica && v && v.l) delete v.l;
+}
+const zrobione = (good, t, odp) => { aktywnosc("z"); if (good) aktywnosc("ok"); if (t) dziennik(t, odp, good); };
 // час: поки вкладка відкрита і учень щось робив за останні 10 хв (задачу часто розв'язують у зошиті, тож поріг великий)
 (() => {
   let ruch = Date.now(), last = Date.now(), bufor = 0;
@@ -581,6 +746,13 @@ function notice() {
 }
 
 function authbar() {
+  // режим учня (Ірина, 2026-11-17): учень лише з E8 (або лише з матурою) бачить тільки свій розділ — прапорець для меню на всіх сторінках (TRYB_UCZNIA у build.py)
+  try {
+    const z = auth.user && !nauczyciel() && auth.status === "approved" && (auth.zakres === "e8" || auth.zakres === "mp") ? auth.zakres : null;
+    const byl = localStorage.getItem("tryb-ucznia");
+    if (z) localStorage.setItem("tryb-ucznia", z); else localStorage.removeItem("tryb-ucznia");
+    if (z && byl !== z) { location.reload(); return; }   // перший вхід: перемалювати меню вже в режимі учня
+  } catch (e) {}
   const b = $("#authbar");
   if (!FB) { b.innerHTML = ""; return; }
   if (!auth.user) b.innerHTML = `<button type="button" id="ab-in">Zaloguj się</button><button type="button" class="primary" id="ab-up">Zarejestruj się</button>`;
@@ -696,6 +868,7 @@ async function initFirebase() {
     const doK = snap?.data()?.nauczycielDo;
     auth.nauczycielDo = doK?.toDate ? doK.toDate() : doK ? new Date(doK) : null;
     auth.zakres = snap?.data()?.zakres || null;
+    auth.limitUczniow = Number(snap?.data()?.limitUczniow) || null;   // з оплаченого пакета (2026-12-07); немає — без ліміту
     const isTeacher = !isAdmin && !!auth.nauczycielDo && auth.nauczycielDo > new Date();
     Object.assign(auth, { db, fs });
     if (UCZEN && (isAdmin || isTeacher)) {
@@ -839,23 +1012,55 @@ async function drukuj(lista, { sekcja, temat, podpis, plik }) {
 // плавна зміна вмісту на сторінці (наступне завдання, аркуш, учень): старе м'яко зникає, нове з'являється; без підтримки браузера чи при вимкнених анімаціях — просто одразу
 const plynnie = fn => document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches ? document.startViewTransition(fn) : fn();
 
-// Сторінка пропозиції для вчителів: ціна і кнопка оплати WayForPay з oferta.json (build.py підставляє).
+// Сторінка пропозиції для вчителів (2026-11-13): ціна з oferta.json, кнопка «Kup dostęp» → /api/kup (_worker.js) → WayForPay.
+// Після оплати WayForPay повідомляє сайт, і _worker.js сам продовжує users/{uid}.nauczycielDo на місяць.
 globalThis.BEZ_PAKIETOW = true;
-const OFERTA = {"cena": "", "waluta": "zł", "link": "", "kontakt": "https://www.instagram.com/iryna.voloshko/"};
+const OFERTA = {"waluta": "zł", "kod": "PLN", "kontakt": "https://t.me/voloshko_tutor_math", "plany": [
+  {"id": "e8", "nazwa": "Egzamin ósmoklasisty", "opis": "Zadania i arkusze E8", "zakres": "e8", "cena": "49", "uczniowie": 10},
+  {"id": "mp", "nazwa": "Matura podstawowa", "opis": "Zadania i arkusze maturalne", "zakres": "mp", "cena": "49", "uczniowie": 10},
+  {"id": "all", "nazwa": "Pakiet E8 + matura", "opis": "Wszystko w jednym, taniej", "zakres": "all", "cena": "80", "uczniowie": 10, "polecany": true}
+]};
+let PLATNOSCI = null;   // null — ще перевіряємо, true — оплата налаштована, false — лише контакт
+const PO_OPLACIE = new URLSearchParams(location.search).has("oplata");
+fetch("/api/status", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).then(j => PLATNOSCI = !!j.platnosci, () => PLATNOSCI = false).finally(render);
+
+async function kup(btn, plan) {
+  if (!auth.user) return openAuth("up");
+  btn.disabled = true; btn.textContent = "Przekierowanie…";
+  try {
+    const f = document.createElement("form");
+    f.method = "post"; f.action = "/api/kup";
+    const i = document.createElement("input"); i.type = "hidden"; i.name = "idToken"; i.value = await auth.user.getIdToken();
+    const pl = document.createElement("input"); pl.type = "hidden"; pl.name = "plan"; pl.value = plan;
+    f.append(i, pl); document.body.append(f); f.submit();
+  } catch (e) { btn.disabled = false; btn.textContent = "Spróbuj jeszcze raz"; console.warn(e); }
+}
+
+// Пакети (Ірина, 2026-12-07): E8 / матура / разом дешевше; у кожному до N учнів, учні бачать лише розділ пакета
 function render() {
-  const o = OFERTA || {}, kup = o.link
-    ? `<a class="btn-s primary" href="${esc(o.link)}" target="_blank" rel="noopener" style="justify-self:start;font-size:15px;padding:10px 22px">Kup dostęp</a>`
-    : `<a class="btn-s primary" href="${esc(o.kontakt)}" target="_blank" rel="noopener" style="justify-self:start;font-size:15px;padding:10px 22px">Napisz, aby kupić dostęp</a>`;
-  $("#cena-box").innerHTML = `<div class="big"><b style="font-size:clamp(30px,6vw,46px)">${o.cena ? `${esc(o.cena)} ${esc(o.waluta)}` : "Subskrypcja"}</b>${o.cena ? "<span>miesięcznie</span>" : ""}</div>
-    ${kup}
-    <ol style="margin:4px 0 0;padding-left:20px;display:grid;gap:4px">
-      <li>Załóż konto na stronie${auth.user ? " (już masz: " + esc(auth.user.email) + ")" : ""}.</li>
-      <li>Opłać subskrypcję, podając ten sam e-mail. Płatność odnawia się co miesiąc, możesz ją anulować w każdej chwili.</li>
-      <li>W ciągu 24 godzin otworzę Ci gabinet nauczyciela: przycisk <b>Uczniowie</b> pojawi się w menu.</li>
-    </ol>
-    ${auth.status === "teacher" ? `<span class="fb ok">Twój dostęp jest aktywny do ${auth.nauczycielDo.toLocaleDateString("pl-PL")}. <a href="../nauczyciel/">Przejdź do gabinetu →</a></span>` : ""}
-    ${!auth.user && FB ? `<button type="button" class="btn-s" data-open-auth="up" style="justify-self:start">Załóż konto</button>` : ""}`;
-  $("#cena-box").querySelector("[data-open-auth]")?.addEventListener("click", () => openAuth("up"));
+  const o = OFERTA || {}, box = $("#cena-box"); if (!box) return;
+  const aktywny = auth.status === "teacher", data = auth.nauczycielDo ? auth.nauczycielDo.toLocaleDateString("pl-PL") : "";
+  const moj = aktywny ? (o.plany || []).find(p => p.zakres === (auth.zakres || "all")) : null;
+  const przycisk = p => PLATNOSCI === false
+    ? `<a class="btn of-kup" href="${esc(o.kontakt)}" target="_blank" rel="noopener">Napisz, aby kupić</a>`
+    : `<button type="button" class="btn of-kup" data-plan="${esc(p.id)}"${PLATNOSCI === null ? " disabled" : ""}>${!auth.user ? "Załóż konto i kup" : moj?.id === p.id ? "Przedłuż o miesiąc" : "Wybieram"}</button>`;
+  box.innerHTML = `<span class="of-etk">Subskrypcja miesięczna</span>
+    ${PO_OPLACIE && !aktywny ? `<p class="of-info">Dziękuję za płatność! Dostęp włączy się w ciągu minuty. <button type="button" class="of-link" id="of-odsw">Odśwież</button></p>` : ""}
+    ${aktywny ? `<p class="of-info ok">Twój dostęp${moj ? ` (${esc(moj.nazwa)})` : ""} jest aktywny do <b>${data}</b>. <a href="../nauczyciel/">Przejdź do gabinetu →</a></p>` : ""}
+    <div class="of-plany">${(o.plany || []).map(p => `<div class="of-plan${p.polecany ? " pol" : ""}">
+      ${p.polecany ? `<span class="of-pol">Najkorzystniej</span>` : ""}
+      <b class="of-pn">${esc(p.nazwa)}</b><span class="of-po">${esc(p.opis || "")} · do ${Number(p.uczniowie) || 10} uczniów</span>
+      <div class="of-kw"><b>${esc(p.cena)} ${esc(o.waluta)}</b><span>/ miesiąc</span></div>${przycisk(p)}</div>`).join("")}</div>
+    ${auth.user && !aktywny ? `<p class="of-m">Konto: ${esc(auth.user.email || "")}</p>` : ""}
+    ${!auth.user && FB ? `<p class="of-m">Masz już konto? <button type="button" class="of-link" data-open-auth="in">Zaloguj się</button></p>` : ""}
+    <ul class="of-war">
+      <li>Uczniowie widzą tylko dział z Twojego pakietu: zadania i arkusze E8 albo matury.</li>
+      <li>Płatność kartą, Apple Pay lub Google Pay przez WayForPay. Odnawia się co miesiąc, możesz anulować w każdej chwili.</li>
+      <li>Gabinet otwiera się sam zaraz po płatności. Chcesz zmienić pakiet albo mieć więcej uczniów? Napisz do mnie.</li>
+    </ul>`;
+  box.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", e => kup(e.currentTarget, b.dataset.plan)));
+  box.querySelector("[data-open-auth]")?.addEventListener("click", () => openAuth("in"));
+  box.querySelector("#of-odsw")?.addEventListener("click", () => location.reload());
 }
 render();
 initFirebase().catch(e => { console.warn("Firebase niedostępny", e); $("#authbar").innerHTML = `<span>Logowanie chwilowo niedostępne</span>`; });

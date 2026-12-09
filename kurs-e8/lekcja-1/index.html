@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lekcja 1. Cyfry, podzielność i zaokrąglanie · Kurs E8 · Voloshko Iryna</title>
+<meta name="description" content="Kurs do egzaminu ósmoklasisty, lekcja 1: system rzymski, cechy podzielności, NWD i NWW, dzielenie z resztą, zaokrąglanie. Karta pracy PDF, trenażer, zadania CKE i sprawdzian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Kurs E8, lekcja 1 (Ірина, 2026-11-15): 7 kroków за шаблоном уроку, коди вимог CKE скрізь; мапа курсу — <div class="mod">Moduł 1. Liczby</div><div class="lek on"><b>1.</b> Cyfry, podzielność i zaokrąglanie</div><div class="lek"><b>2.</b> Oś liczbowa <span class="lock">wkrótce</span></div><div class="mod">Moduł 2. Ułamki i procenty</div><div class="lek"><b>3.</b> Działania na ułamkach <span class="lock">wkrótce</span></div><div class="lek"><b>4.</b> Procenty <span class="lock">wkrótce</span></div><div class="lek"><b>5.</b> Sprzedaż, ceny, rabaty, zniżki <span class="lock">wkrótce</span></div><div class="mod">Moduł 3. Potęgi i pierwiastki</div><div class="lek"><b>6.</b> Potęgi <span class="lock">wkrótce</span></div><div class="lek"><b>7.</b> Pierwiastki <span class="lock">wkrótce</span></div><div class="mod">Moduł 4. Algebra</div><div class="lek"><b>8.</b> Wyrażenia algebraiczne <span class="lock">wkrótce</span></div><div class="lek"><b>9.</b> Wyrażenia algebraiczne na rysunkach <span class="lock">wkrótce</span></div><div class="lek"><b>10.</b> Wartość, przekształcanie i interpretowanie wzorów <span class="lock">wkrótce</span></div><div class="mod">Moduł 5. Równania i zadania tekstowe</div><div class="lek"><b>11.</b> Równania liniowe <span class="lock">wkrótce</span></div><div class="lek"><b>12.</b> Zadania tekstowe <span class="lock">wkrótce</span></div><div class="lek"><b>13.</b> Podział proporcjonalny <span class="lock">wkrótce</span></div><div class="lek"><b>14.</b> Prędkość, droga, czas <span class="lock">wkrótce</span></div><div class="lek"><b>15.</b> Odkrywanie reguł i związków liczbowych <span class="lock">wkrótce</span></div><div class="mod">Moduł 6. Geometria płaska</div><div class="lek"><b>16.</b> Układ współrzędnych <span class="lock">wkrótce</span></div><div class="lek"><b>17.</b> Kąty w figurach <span class="lock">wkrótce</span></div><div class="lek"><b>18.</b> Długości w figurach (Pitagoras) <span class="lock">wkrótce</span></div><div class="lek"><b>19.</b> Obwody figur <span class="lock">wkrótce</span></div><div class="lek"><b>20.</b> Pola figur <span class="lock">wkrótce</span></div><div class="lek"><b>21.</b> Okrąg i koło <span class="lock">wkrótce</span></div><div class="lek"><b>22.</b> Długości i odległości w terenie <span class="lock">wkrótce</span></div><div class="mod">Moduł 7. Dowody</div><div class="lek"><b>23.</b> Udowodnij, uzasadnij, wykaż <span class="lock">wkrótce</span></div><div class="mod">Moduł 8. Bryły</div><div class="lek"><b>24.</b> Sześcian, prostopadłościan <span class="lock">wkrótce</span></div><div class="lek"><b>25.</b> Graniastosłup, ostrosłup <span class="lock">wkrótce</span></div><div class="mod">Moduł 9. Dane i prawdopodobieństwo</div><div class="lek"><b>26.</b> Odczytywanie danych z tabel i wykresów <span class="lock">wkrótce</span></div><div class="lek"><b>27.</b> Średnia arytmetyczna <span class="lock">wkrótce</span></div><div class="lek"><b>28.</b> Liczenie obiektów i sytuacji <span class="lock">wkrótce</span></div><div class="lek"><b>29.</b> Prawdopodobieństwo <span class="lock">wkrótce</span></div><div class="mod">Moduł 10. Czas i kalendarz</div><div class="lek"><b>30.</b> Godziny, minuty i sekundy <span class="lock">wkrótce</span></div><div class="lek"><b>31.</b> Dni, tygodnie, miesiące <span class="lock">wkrótce</span></div> з KURS_E8 у build.py.
+   PDF karty pracy лежить у konspekty/ (вкладка E8), тут лише посилання. */
+
+/* Layout: granatowy panel nawigacji po lewej, treść lekcji jako 7 kroków (oś postępu po lewej stronie treści) */
+:root {
+  --cream: #f4f2ee; --card: #ffffff; --ink: #161a2b; --muted: #5c6173; --line: #e6e2da;
+  --navy: #1f2a55; --navy-ink: #ffffff; --navy-soft: #eef0f5; --yellow: #f2c94c; --ochre: #b5762a;
+  --butter: #fbf3d9; --mint: #e7f3ec; --mint-ink: #2e6b47; --rose: #f8ebe4; --rose-ink: #a1452a;
+  --font: "Manrope", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--cream); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.55; }
+
+main.kurs-lek { max-width: 1180px; margin: 0 auto; padding-block: 24px 60px; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+.wrap { display: grid; grid-template-columns: 250px 1fr; gap: 28px; }
+.crumb { display: inline-block; background: var(--navy-soft); color: var(--ink); font-size: 12.5px; padding: 4px 10px; border-radius: 8px; margin-bottom: 10px; }
+h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.12; margin: 0 0 8px; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+h1 .nr { display: inline-grid; place-items: center; width: 1.3em; height: 1.3em; background: var(--navy); color: #fff; border-radius: 12px; font-size: .8em; margin-right: 10px; vertical-align: .08em; }
+.sub { color: var(--muted); margin: 0 0 18px; }
+.pasek { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+.bar { flex: 1; min-width: 160px; height: 8px; background: var(--line); border-radius: 8px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--yellow); transition: width .3s; }
+.pasek small { color: var(--muted); font-variant-numeric: tabular-nums; }
+/* mapa modułu */
+.mapa { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow-y: auto; }
+.lek a, a.lek { color: inherit; text-decoration: none; }
+a.lek:hover { background: var(--navy-soft); color: var(--ink); }
+.mapa .wszystkie { display: inline-block; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+.mapa h3 { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 4px 0 8px; }
+.mod { font-weight: 700; font-size: 14px; margin: 14px 0 6px; }
+.lek { display: flex; gap: 8px; align-items: baseline; padding: 6px 10px; border-radius: 9px; font-size: 13.5px; color: var(--muted); }
+.lek b { color: var(--ochre); min-width: 1.4em; }
+.lek.on { background: var(--navy); color: #fff; }
+.lek.on b { color: var(--yellow); }
+.lek .lock { margin-left: auto; font-size: 11px; opacity: .7; }
+/* kroki */
+.kroki { display: grid; gap: 16px; min-width: 0; }
+.krok { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; min-width: 0; }
+.kh { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.kn { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 800; font-size: 13px; flex: none; }
+.krok.done .kn { background: var(--mint-ink); border-color: var(--mint-ink); color: var(--card); }
+.kh h2 { font-size: 18px; margin: 0; font-weight: 800; }
+.kh .typ { margin-left: auto; text-align: right; font-size: 12px; color: var(--muted); white-space: normal; }
+.btn { font: inherit; font-weight: 700; font-size: 14px; border: 0; border-radius: 10px; padding: 9px 16px; cursor: pointer; background: var(--navy); color: #fff; }
+.btn.jasny { background: var(--navy-soft); color: var(--ink); }
+.btn:focus-visible, .opt:focus-visible, .dz:focus-visible, .blad:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.rzad { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.zaliczone { font-size: 13px; color: var(--mint-ink); font-weight: 700; }
+ul.umiesz { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 3px; }
+.kod { font-size: 11.5px; color: var(--muted); background: var(--navy-soft); border-radius: 6px; padding: 1px 6px; margin-left: 4px; white-space: nowrap; }
+.pdf { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: start; }
+.pdf img { width: 100%; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 24px -14px rgba(20,25,50,.4); background: #fff; }
+.pdf ul { margin: 6px 0 14px; padding-left: 18px; color: var(--muted); font-size: 14px; }
+.bledy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.blad { text-align: left; font: inherit; cursor: pointer; background: var(--rose); color: var(--ink); border: 0; border-radius: 12px; padding: 12px 14px; }
+.blad b { display: block; color: var(--rose-ink); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+.blad .pop { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(161,69,42,.25); }
+.blad.open .pop { display: block; }
+.liczba { font-size: 34px; font-weight: 800; letter-spacing: .02em; font-variant-numeric: tabular-nums; margin: 4px 0 10px; }
+.dzielniki { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.dz { font: inherit; font-weight: 800; width: 52px; height: 44px; border-radius: 10px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.dz.sel { border-color: var(--navy); background: var(--navy-soft); }
+.dz.ok { border-color: var(--mint-ink); background: var(--mint); }
+.dz.zle { border-color: var(--rose-ink); background: var(--rose); }
+.wynik { font-size: 14px; margin-top: 10px; min-height: 1.4em; }
+.zadanie { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+.meta { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.opcje { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.opt { font: inherit; min-width: 46px; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; font-weight: 700; }
+.opt.ok { border-color: var(--mint-ink); background: var(--mint); }
+.opt.zle { border-color: var(--rose-ink); background: var(--rose); }
+.liczniki { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 12px; }
+.licz { background: var(--navy-soft); border-radius: 12px; padding: 8px 14px; text-align: center; }
+.licz strong { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.licz span { font-size: 12px; color: var(--muted); }
+.dom { background: var(--butter); border-radius: 12px; padding: 12px 14px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.nast { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; font-size: 14px; font-weight: 700; }
+.nast a { color: var(--ink); text-decoration: none; }
+.pyt { margin-bottom: 12px; }
+.pyt p { margin: 0 0 4px; }
+.tabw { overflow-x: auto; }
+table.wym { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.wym th, table.wym td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+table.wym th { font-size: 12px; color: var(--muted); font-weight: 700; }
+.st-ok { color: var(--mint-ink); font-weight: 700; } .st-zle { color: var(--rose-ink); font-weight: 700; }
+.filtr { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; font-size: 13px; color: var(--muted); }
+.chip { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 20px; padding: 4px 10px; cursor: pointer; }
+.chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+@media (max-width: 900px) {
+            main.kurs-lek { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .wrap { grid-template-columns: 1fr; }
+  .mapa { position: static; min-width: 0; }
+  .wrap > * { min-width: 0; }
+  .mapa .lista { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+  .mapa .mod { display: none; }
+  .lek { white-space: nowrap; border: 1px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .pdf { grid-template-columns: 1fr; } .pdf img { max-width: 200px; }
+  .bledy { grid-template-columns: 1fr; }
+  .kh .typ { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+a.btn { display: inline-block; text-decoration: none; }
+footer { border-top: 1px solid var(--line); }
+footer .in2 { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 16px max(18px, env(safe-area-inset-left, 0px)) 90px; font-size: 12.5px; }
+</style>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in"><a class="logo" href="../../">VOLOSHKO<span>/</span>MATH</a><nav class="pills" aria-label="Strona"><a href="../.././">Start</a><a href="../../e8/">Egzamin ósmoklasisty</a><a href="../../kurs-e8/" aria-current="page">Kurs E8</a><a href="../../matura/">Matura</a><a href="../../konspekty/">Konspekty</a><a href="../../arkusze/">Arkusze</a><a href="../../trenazery/">Trenażery</a><a href="../../konto/">Mój gabinet</a><a href="../../o-mnie/">O mnie</a></nav><a class="join" href="../../konto/">Załóż konto</a></div></header><nav class="tabbar" aria-label="Menu"><a href="../.././"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Start</span></a><a href="../../e8/"><b>8</b><span>E8</span></a><a href="../../matura/"><b>√</b><span>Matura</span></a><a href="../../trenazery/"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><span>Trenażery</span></a><a href="../../kurs-e8/" data-u hidden aria-current="page"><b>K</b><span>Kurs</span></a><a href="../../arkusze/" data-u hidden><b>A</b><span>Arkusze</span></a><a href="../../konto/"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Gabinet</span></a></nav><style>a[hidden]{display:none!important}
+/* Motyw «Wołoszko/Math» (обрала Ірина 2026-10-31): широкий гротеск Unbounded, чорні рамки, кольорові блоки, жорсткі тіні.
+   build.py дописує цей файл у кінець стилів кожної сторінки, тож він перекриває старі значення. */
+:root {
+  --cream: #f4efe4; --card: #fffdf8; --ink: #1c1712; --muted: #5f5850;
+  --blue: #5157d6; --blue-soft: #e3e4fa; --sage: #cdd38a; --lime: #cdd38a; --coral: #f0a78c;
+  --display: "Unbounded", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --shadow: 5px 5px 0 var(--ink);
+  /* легкий фон із формулами (x², √, π…) — ледь видно, картки його перекривають */
+  --doodles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440' viewBox='0 0 440 440'%3E%3Cg fill='%231c1712' fill-opacity='.06' font-family='Georgia,serif' font-style='italic'%3E%3Ctext x='24' y='52' font-size='30'%3Ex%C2%B2%3C/text%3E%3Ctext x='170' y='38' font-size='22' transform='rotate(-8 170 38)'%3Ea%C2%B2%2Bb%C2%B2=c%C2%B2%3C/text%3E%3Ctext x='352' y='70' font-size='34'%3E%CF%80%3C/text%3E%3Ctext x='60' y='150' font-size='26' transform='rotate(6 60 150)'%3E%E2%88%9A2%3C/text%3E%3Ctext x='250' y='132' font-size='20'%3Ey=ax%2Bb%3C/text%3E%3Ctext x='388' y='190' font-size='28'%3E%E2%88%9E%3C/text%3E%3Ctext x='20' y='262' font-size='22' transform='rotate(-6 20 262)'%3E2%E2%81%BF%3C/text%3E%3Ctext x='150' y='236' font-size='34'%3E%E2%88%91%3C/text%3E%3Ctext x='270' y='290' font-size='20' transform='rotate(5 270 290)'%3Esin %CE%B1%3C/text%3E%3Ctext x='96' y='340' font-size='24'%3E%C2%B3%E2%88%9A8=2%3C/text%3E%3Ctext x='300' y='384' font-size='26'%3E%C2%BD%3C/text%3E%3Ctext x='30' y='420' font-size='22' transform='rotate(-4 30 420)'%3E%CE%94=b%C2%B2%E2%88%924ac%3C/text%3E%3Ctext x='236' y='428' font-size='24'%3E%25%3C/text%3E%3Ctext x='380' y='308' font-size='24'%3E%C3%B7%3C/text%3E%3C/g%3E%3Cg fill='none' stroke='%231c1712' stroke-opacity='.06' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M330 222 l40 0 l-20 -34 z'/%3E%3Cpath d='M196 174 v60 M186 224 h80'/%3E%3Cpath d='M200 228 q24 -60 50 -10'/%3E%3Ccircle cx='120' cy='206' r='14'/%3E%3Cpath d='M106 206 h28'/%3E%3Cpath d='M360 400 l22 -22 l22 22'/%3E%3C/g%3E%3C/svg%3E");
+}
+body { background: var(--cream) var(--doodles) repeat; background-size: 440px }
+@media (max-width: 760px) { body { background-size: 330px } }
+h1 { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; line-height: .95; font-size: clamp(30px, 6.4vw, 68px) }
+h2, h3 { font-family: var(--display); letter-spacing: -.02em }
+
+/* спільне меню: логотип, пігулки, вхід */
+header.site { border-bottom: 1.5px solid var(--ink); background: var(--cream) }
+header.site .in { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 8px; padding: 14px max(18px, env(safe-area-inset-left, 0px)) }
+header.site .logo { font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: .02em; color: var(--ink); text-decoration: none; margin-right: auto; white-space: nowrap }
+header.site .pills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none }
+header.site .pills a { font-weight: 600; font-size: 13px; text-decoration: none; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 999px; padding: 5px 12px; white-space: nowrap }
+header.site .pills a[aria-current] { background: var(--ink); color: var(--cream) }
+header.site .authbar { margin-left: 6px }
+@media (max-width: 760px) {
+  header.site .in { flex-wrap: wrap; padding-inline: 16px }
+  header.site .pills { order: 3; width: 100%; padding-bottom: 2px }
+}
+
+/* картки: чорна рамка й жорстка тінь замість м'якої */
+.tile, .task, .prog, .notice, .ark, .summary, .card, .box, dialog { border: 1.5px solid var(--ink); box-shadow: var(--shadow); border-radius: 16px }
+.tile b, .summary .big b, .stats b { font-family: var(--display); font-weight: 800; color: var(--ink) }
+.pill { background: var(--lime); color: var(--ink); border: 1.5px solid var(--ink) }
+.chip { border: 1.5px solid var(--ink); background: var(--card) }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--cream) }
+.opt { border-color: var(--ink) }
+.opt[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff }
+.task-h .t { background: var(--ink); color: var(--cream) }
+.btn-s, .authbar button, .btn { border: 1.5px solid var(--ink) }
+.btn-s.primary, .authbar .primary, button.primary, .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff }
+.go::before { box-shadow: none }
+.sheet { border: 1.5px solid var(--line) }
+.sheetbar { border-bottom: 1.5px solid var(--ink) }
+.ark h3 { font-weight: 800; font-size: 22px }
+.year { font-family: var(--display); color: var(--ink) }
+.more { background: var(--ink) }
+.sign { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .04em }
+.sign::before, .sign::after { display: none }
+header.site .join { margin-left: 6px; font-weight: 700; font-size: 13px; text-decoration: none; white-space: nowrap; background: var(--blue); color: #fff; border: 1.5px solid var(--blue); border-radius: 999px; padding: 6px 14px }
+header.top { border-bottom: 1.5px solid var(--ink) }
+
+/* режим уроку з учнем і кабінет вчителя */
+.lekcja { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; align-items: center; background: var(--blue); color: #fff; padding: 9px max(18px, env(safe-area-inset-left, 0px)); font-size: 14px }
+.lekcja a { color: #fff; font-weight: 700 }
+.uczniowie { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 18px; margin: 18px 0 }
+.uczen { background: var(--card); border: 1.5px solid var(--ink); box-shadow: var(--shadow); border-radius: 16px; padding: 16px 18px; display: grid; gap: 8px; text-decoration: none; color: var(--ink) }
+.uczen h3 { margin: 0; font-size: 20px; line-height: 1.2 }
+.uczen h3 span { font-family: var(--body, inherit); font-size: 15px; font-weight: 600 }
+.uczen:hover { transform: translate(-2px, -2px) }
+.uczen .u-top { display: flex; justify-content: space-between; align-items: center }
+.uczen .avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; font-family: var(--display); font-weight: 700; font-size: 17px; border: 1.5px solid var(--ink) }
+.uczen .klasa { font-weight: 700; font-size: 13px; background: #cdd38a; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 10px }
+.uczen .u-wynik { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-size: 13.5px }
+.uczen .u-wynik b { font-family: var(--display); font-size: 26px }
+.uczen .bar, .tem .bar { display: flex; height: 8px; border-radius: 999px; background: var(--line, #e4ded3); overflow: hidden }
+.uczen .bar i, .tem .bar i { display: block; height: 100% } .bar i.ok { background: var(--ok) } .bar i.bad { background: var(--bad) }
+.tematy-u { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px 22px }
+.tem { display: grid; gap: 4px }
+.tem a { font-weight: 700; color: var(--ink) }
+.tem b.ok { color: var(--ok) } .tem b.bad { color: var(--bad) }
+.ark-wynik .tag { font-size: 12px; font-weight: 700; background: var(--blue-soft, #e9ebfd); color: var(--blue); border-radius: 999px; padding: 2px 9px }
+.uczen .muted-s, .muted-s { color: var(--muted); font-size: 13px }
+.form-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end }
+.form-row label { display: grid; gap: 3px; font-size: 12.5px; font-weight: 600 }
+.form-row input, .form-row select, textarea.notatki { font: inherit; font-size: 14px; padding: 8px 10px; border: 1.5px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink) }
+textarea.notatki { width: 100%; min-height: 90px; resize: vertical }
+table.proby { width: 100%; border-collapse: collapse; font-size: 14px }
+table.proby th, table.proby td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line, #e4ded3) }
+table.proby td.num { font-variant-numeric: tabular-nums; white-space: nowrap }
+.akcje { display: flex; flex-wrap: wrap; gap: 8px }
+.akcje a.btn-s { text-decoration: none }
+/* praca domowa (кабінет учня й вчителя) і слабкі теми */
+.prace { display: grid }
+.pd { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1.5px dashed var(--line, #e4ded3) }
+.pd:first-child { border-top: 0 }
+.pd .pd-t { display: grid; gap: 2px }
+.pd .pd-r { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.pd .pd-r a.btn-s { text-decoration: none }
+.pd .pd-w { flex-basis: 100%; display: grid; gap: 6px; font-size: 13.5px } .pd .pd-w .ok { color: var(--ok); font-weight: 700 } .pd .pd-w .bad { color: var(--bad); font-weight: 700 }
+.pd .pd-w .nums a.ok, .pd .pd-w .nums a.bad { font-weight: 700 } .pd .pd-w .nums a { cursor: default }
+.pd-st { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #f6ecd9; color: #8a5a12; white-space: nowrap }
+.pd-st.ok { background: var(--ok-soft); color: var(--ok) } .pd-st.bad { background: var(--bad-soft); color: var(--bad) }
+.slabe { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px }
+.slabe .sl { border: 1.5px solid var(--ink); border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; background: var(--card) }
+.slabe .sl a.t { font-weight: 700; color: var(--ink) }
+.slabe .sl b.p { font-family: var(--display); font-size: 26px; color: var(--bad) }
+.uczen .u-pd { font-size: 12.5px; font-weight: 700 } .uczen .u-pd.bad { color: var(--bad) }
+button.link-del { background: none; border: 0; color: #b3261e; font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline }
+header.site .authbar { flex-wrap: nowrap; gap: 6px }
+header.site .authbar .btn-s, header.site .authbar button { font-size: 12.5px; padding: 5px 11px; white-space: nowrap }
+@media (max-width: 1240px) {
+  header.site .in { flex-wrap: wrap }
+  header.site .pills { order: 3; width: 100%; padding-bottom: 2px }
+}
+
+
+/* ===== Стиль «спокійний» (Ірина, 2026-11-05; варіант 3 після B): шрифт Plus Jakarta Sans, без чорних рамок,
+   білі картки з м'якою тінню, один головний колір (синій) + жовтий для виділення. Читабельність і зручність:
+   текст 16.5px, кнопки й поля ≥44px, чіткий фокус. Комп'ютер: меню в лівій колонці. Телефон: нижня панель як у застосунку. ===== */
+:root {
+  --cream: #fbfaf7; --card: #ffffff; --ink: #14142b; --muted: #55556d; --line: #ececf3;
+  --blue: #3b3bff; --blue-soft: #ececff; --lime: #fff1b8; --sage: #fff1b8; --coral: #ff7a59; --yellow: #ffd23f;
+  --mint: #e2f8ee; --lav: #efe8ff; --pink: #ffe3ea;
+  --display: "Plus Jakarta Sans", system-ui, sans-serif; --body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --shadow: 0 8px 28px rgba(20, 20, 60, .08); --shadow-h: 0 16px 40px rgba(20, 20, 60, .14);
+}
+html { -webkit-text-size-adjust: 100% }
+body { font-size: 16.5px; line-height: 1.6; color: var(--ink); -webkit-font-smoothing: antialiased }
+p, li { max-width: 72ch }
+h1 { font-weight: 800; line-height: 1.1; letter-spacing: -.025em }
+h2, h3 { font-weight: 800; letter-spacing: -.015em; line-height: 1.2 }
+small, .muted, .muted-s, .lead { color: var(--muted) }
+:focus-visible { outline: 3px solid var(--blue) !important; outline-offset: 3px }
+::selection { background: var(--yellow) }
+
+/* меню */
+header.site { border-bottom: 1px solid var(--line); background: rgba(251, 250, 247, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 40 }
+header.site .logo { font-weight: 800; font-size: 17px; letter-spacing: 0 }
+header.site .logo span { color: var(--blue) }
+header.site .pills { gap: 4px }
+header.site .pills a { border: 0; font-size: 15px; font-weight: 600; padding: 9px 14px; border-radius: 12px; min-height: 42px; display: flex; align-items: center; transition: background .15s }
+header.site .pills a:hover { background: var(--blue-soft) }
+header.site .pills a[aria-current] { background: var(--blue-soft); color: var(--blue) }
+header.site .join, header.site .authbar .btn-s, header.site .authbar button { border: 0; font-size: 14.5px; padding: 9px 16px; min-height: 42px; border-radius: 999px }
+header.site .join, header.site .authbar .primary { background: var(--blue); color: #fff }
+header.site .authbar .btn-s:not(.primary), header.site .authbar button:not(.primary) { background: var(--card); color: var(--ink); box-shadow: var(--shadow) }
+.tabbar { display: none }
+
+/* комп'ютер: меню — ліва колонка */
+@media (min-width: 1100px) {
+  body { padding-left: 248px }
+  header.site { position: fixed; left: 0; top: 0; bottom: 0; width: 248px; border-bottom: 0; border-right: 1px solid var(--line); background: var(--card); overflow-y: auto }
+  header.site .in { height: 100%; max-width: none; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 4px; padding: 24px 14px }
+  header.site .logo { margin: 0 0 22px 12px }
+  header.site .pills { order: 0; width: auto; flex-direction: column; overflow: visible; padding: 0 }
+  header.site .pills a { white-space: normal }
+  header.site .join, header.site .authbar { margin: auto 0 0; }
+  header.site .join { text-align: center; justify-content: center; display: flex; align-items: center }
+  header.site .authbar { display: flex; flex-direction: column; gap: 8px !important; align-items: stretch }
+  header.site .authbar > * { justify-content: center }
+}
+/* телефон і планшет: зверху лише логотип і вхід, розділи — у нижній панелі */
+@media (max-width: 1099px) {
+  header.site .in { flex-wrap: nowrap }
+  header.site .pills { display: none }
+  body { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)) }
+  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; z-index: 50; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); max-width: 560px; margin: 0 auto;
+    background: rgba(255, 255, 255, .96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 22px; box-shadow: 0 10px 36px rgba(20, 20, 60, .18); padding: 6px; view-transition-name: tabbar }
+  .tabbar a { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 54px; border-radius: 16px; text-decoration: none; color: var(--muted); font-size: 11.5px; font-weight: 700 }
+  .tabbar a b { font-size: 19px; line-height: 22px; font-weight: 800 }
+  .tabbar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round }
+  .tabbar a[href$="trenazery/"] svg { fill: currentColor }
+  .tabbar a[aria-current] { background: var(--blue-soft); color: var(--blue) }
+}
+
+/* картки, кнопки, поля: без чорних рамок, м'які тіні, великі зони натискання */
+.tile, .task, .prog, .notice, .ark, .summary, .card, .box, dialog, .uczen, .slabe .sl { border: 0 !important; border-radius: 22px; box-shadow: var(--shadow); background: var(--card) }
+.tile, .ark, .card, .uczen { transition: transform .15s, box-shadow .15s }
+a.tile:hover, a.ark:hover, a.card:hover, .uczen:hover { transform: translateY(-3px); box-shadow: var(--shadow-h) }
+.btn, .btn-s, button.primary, .authbar button { min-height: 44px; border: 0; border-radius: 999px; font-weight: 700; font-size: 15px; padding: 10px 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: transform .15s, box-shadow .15s }
+.btn:not(.primary), .btn-s:not(.primary) { background: var(--card); color: var(--ink); box-shadow: 0 2px 10px rgba(20, 20, 60, .08), inset 0 0 0 1.5px var(--line) }
+.btn.primary, .btn-s.primary, button.primary { background: var(--blue); color: #fff; box-shadow: 0 8px 20px rgba(59, 59, 255, .25) }
+.btn:active, .btn-s:active, button.primary:active { transform: translateY(1px) }
+.chip { border: 0; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); min-height: 40px; font-size: 14.5px; font-weight: 600; padding: 7px 14px }
+.chip[aria-pressed="true"] { background: var(--blue); color: #fff; box-shadow: none }
+.opt { border: 0 !important; box-shadow: inset 0 0 0 2px var(--line); min-height: 48px; font-size: 16px; border-radius: 14px }
+.opt:hover { box-shadow: inset 0 0 0 2px var(--blue) }
+.opt[aria-pressed="true"] { background: var(--blue); color: #fff; box-shadow: none }
+.pill { background: var(--blue-soft); color: var(--blue); border: 0 }
+input, select, textarea, .form-row input, .form-row select { font-size: 16px; min-height: 44px; border: 1.5px solid #dcdce8; border-radius: 12px; background: #fff }
+input:focus, select:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); outline: none }
+.task-h .t { background: var(--blue-soft); color: var(--blue) }
+.uczen .klasa { background: var(--lime); border: 0 }
+.uczen .avatar { border: 0 }
+.sheet { border: 1px solid var(--line) }
+.sheetbar, header.top { border-bottom: 1px solid var(--line) }
+.lekcja { font-size: 15px; padding-block: 11px }
+table.proby { font-size: 15px }
+table.proby th, table.proby td { padding: 10px 8px }
+footer { border-top: 1px solid var(--line) !important }
+.od-iryny { background: #fff1b8; color: #7a5a00; font-weight: 700; border-radius: 999px; padding: 1px 10px }
+.chip:disabled { opacity: .45; cursor: default }
+
+/* Плавні переходи (Ірина, 2026-11-04): сторінка м'яко зникає і з'являється, а не перемикається різко.
+   Між сторінками — @view-transition (Chrome/Edge/Safari 18+); всередині сторінки (наступне завдання, аркуш, учень) — plynnie() у wspolne.js.
+   Меню зверху стоїть на місці. Хто вимкнув анімації в системі — без переходів. */
+@view-transition { navigation: auto; }
+header.site { view-transition-name: menu; }
+::view-transition-old(root) { animation: znikaj .18s ease-in both; }
+::view-transition-new(root) { animation: pojaw .32s ease-out .06s both; }
+@keyframes znikaj { to { opacity: 0; } }
+@keyframes pojaw { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ===== Стиль «Granat» (обрала Ірина 2026-11-10, варіант V3 після макетів «під підручник»): шрифт Manrope,
+   темно-синє меню, жовтий і охра як акценти, тонкі лінії замість тіней, без кислотного синього і значків-символів.
+   Перекриває «спокійний» стиль вище. ===== */
+:root {
+  --cream: #f4f2ee; --card: #ffffff; --ink: #161a2b; --muted: #5c6173; --line: #e6e2da;
+  --blue: #1f2a55; --blue-soft: #eef0f5; --navy: #1f2a55; --yellow: #f2c94c; --ochre: #b5762a;
+  --lime: #fbf3d9; --sage: #fbf3d9; --coral: #b5762a; --mint: #e7f3ec; --lav: #eef0f5; --pink: #f8ebe4;
+  --display: "Manrope", system-ui, sans-serif; --body: "Manrope", system-ui, sans-serif;
+  --shadow: 0 1px 2px rgba(20, 25, 50, .05); --shadow-h: 0 14px 30px -14px rgba(20, 25, 50, .28);
+}
+body { background: var(--cream); font-family: var(--body) }
+h1, h2, h3 { letter-spacing: -.025em }
+::selection { background: var(--yellow) }
+:focus-visible { outline-color: var(--yellow) !important }
+header.site .logo span { color: var(--yellow) }
+header.site .pills a[aria-current] { background: var(--blue-soft); color: var(--navy) }
+@media (min-width: 1100px) {
+  header.site { background: var(--navy); border-right: 0 }
+  header.site .logo { color: #fff }
+  header.site .pills a { color: #aeb5cc; font-weight: 600 }
+  header.site .pills a:hover { background: rgba(255, 255, 255, .06); color: #fff }
+  header.site .pills a[aria-current] { background: rgba(255, 255, 255, .1); color: #fff }
+  header.site .join, header.site .authbar .primary { background: var(--yellow); color: var(--navy) }
+  header.site .authbar .btn-s:not(.primary), header.site .authbar button:not(.primary) { background: rgba(255, 255, 255, .08); color: #fff; box-shadow: none }
+  header.site .authbar a.btn-s { color: #fff }
+}
+@media (max-width: 1099px) {
+  header.site { background: rgba(244, 242, 238, .94) }
+  header.site .join { background: var(--navy); color: #fff }
+  .tabbar { border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(20, 25, 50, .12) }
+  .tabbar a[aria-current] { background: var(--navy); color: #fff }
+}
+.tile, .task, .prog, .notice, .ark, .summary, .card, .box, dialog, .uczen, .slabe .sl { border: 1px solid var(--line) !important; box-shadow: var(--shadow); border-radius: 18px }
+.btn.primary, .btn-s.primary, button.primary { background: var(--navy); color: #fff; box-shadow: none }
+.btn:not(.primary), .btn-s:not(.primary) { box-shadow: inset 0 0 0 1px var(--line) }
+.chip[aria-pressed="true"], .opt[aria-pressed="true"] { background: var(--navy) }
+.opt:hover { box-shadow: inset 0 0 0 2px var(--navy) }
+.od-iryny { background: var(--lime); color: #7a5410 }
+:where(main, footer, p) a:where(:not([class])) { color: var(--navy); text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 3px }
+.karta, .tr-kafel { border: 1px solid var(--line) !important; box-shadow: var(--shadow) !important; border-radius: 18px }
+a.karta:hover, a.tr-kafel:hover { transform: translateY(-3px) !important; box-shadow: var(--shadow-h) !important }
+.tr-podglad { border-bottom: 1px solid var(--line) !important } .karta .ic, .tr-kafel .ic, .badge { border-color: var(--line) !important }
+
+/* Сторінки тем E8/матури (Ірина, 2026-11-13): «Spis tematów» ліворуч, заголовок теми, «Powtórz wiadomości» + «Przykład», закриті — однією рамкою */
+.uklad { max-width: 1180px; margin: 0 auto; padding: 18px max(18px, env(safe-area-inset-right, 0px)) 30px max(18px, env(safe-area-inset-left, 0px)); display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 34px; align-items: start }
+.uklad .tresc { min-width: 0; scroll-margin-top: 16px }
+.spis { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; font-size: 14px; padding-right: 4px }
+.spis-t { font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 4px 0 8px }
+.spis summary { cursor: pointer; font-weight: 800; padding: 10px 0 8px; border-bottom: 1px solid var(--line); list-style: none; color: var(--ink) }
+.spis summary::-webkit-details-marker { display: none } .spis summary::after { content: " ▾"; color: var(--muted) } .spis details:not([open]) summary::after { content: " ▸" }
+.spis .sp { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 26px 1fr 34px; gap: 6px; align-items: center; padding: 7px 8px; border-radius: 9px; color: var(--muted); cursor: pointer; line-height: 1.3 }
+.spis .sp:hover { background: var(--blue-soft); color: var(--ink) } .spis .sp:focus-visible { outline: 3px solid var(--yellow) }
+.spis .sp.on { background: var(--navy); color: #fff } .spis .sp.on .n { color: var(--yellow) }
+.spis .sp .n { font-weight: 800; color: var(--ochre) }
+.spis .sp.wsz { grid-template-columns: 1fr auto; font-weight: 700; color: var(--ink); margin-bottom: 4px } .spis .sp.wsz.on { color: #fff } .spis .n2 { opacity: .6; font-weight: 600 }
+.spis .pr { height: 5px; border-radius: 9px; background: linear-gradient(90deg, var(--yellow) var(--p), #e6e2da var(--p)) }
+.mtemat { display: none }
+.th { display: flex; align-items: center; gap: 14px; margin: 4px 0 0 }
+.th .ch { display: inline-grid; place-items: center; min-width: 52px; height: 52px; padding: 0 8px; border-radius: 14px; background: var(--navy); color: #fff; font-weight: 800; font-size: 28px }
+.tt { margin: 0; font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1 }
+.tt em { font-style: normal; border-bottom: 5px solid var(--yellow) }
+.th-o { margin: 12px 0 0; color: var(--muted); font-size: 14.5px }
+.teoria { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px }
+.ramka { border-radius: 18px; padding: 18px 20px; font-size: 15px; line-height: 1.6 } .ramka p { margin: 0 0 8px } .ramka ul { margin: 0 0 8px; padding-left: 18px } .ramka li { margin: 2px 0 }
+.ramka.powtorz { background: var(--blue-soft) } .ramka.przyklad { background: var(--lime) }
+.ramka .etk { display: inline-block; background: var(--navy); color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px; margin-bottom: 10px }
+.ramka .wz { display: inline-block; background: #fff; border-radius: 9px; padding: 2px 9px; margin: 1px 0; font-family: "Times New Roman", serif; font-size: 16.5px; white-space: nowrap }
+.ramka .wz i { font-style: italic } .ramka .karta { display: inline-block; margin-top: 4px; color: var(--ochre); font-weight: 700; text-decoration: none }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.1; font-size: .9em; margin: 0 2px } .fr > span:first-child { border-bottom: 1px solid currentColor; padding: 0 2px }
+.rozw { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 22px } .rozw h2 { margin: 0; font-size: 24px; font-weight: 800 }
+.uklad main { padding-block: 16px 10px }
+.task-h .nrz { font-weight: 800; font-size: 22px; color: var(--ochre); margin-right: 4px; line-height: 1 }
+.zamk { background: var(--blue-soft); border-radius: 18px; padding: 18px 20px; display: grid; gap: 4px }
+.zamk > b { font-size: 18px; font-weight: 800 } .zamk .locked { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; min-height: 0 !important; display: grid; gap: 8px; justify-items: start }
+.zamk .locked > b { display: none }
+.nast { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line) }
+.nast button { all: unset; cursor: pointer; color: var(--muted); font-weight: 600; font-size: 14.5px } .nast button.dalej { color: var(--navy); font-weight: 800 }
+.nast button:hover { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 4px }
+@media (max-width: 900px) {
+  .uklad { grid-template-columns: 1fr; gap: 0; padding-top: 6px }
+  .spis { display: none }
+  .mtemat { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-weight: 700; font-size: 14px; color: var(--muted) }
+  .mtemat select { flex: 1; min-height: 48px; font: inherit; font-weight: 700; color: var(--ink); border: 1.5px solid var(--line); border-radius: 14px; padding: 0 12px; background: #fff }
+  .teoria { grid-template-columns: 1fr }
+  .th .ch { min-width: 42px; height: 42px; font-size: 22px; border-radius: 12px }
+}
+header.top:has(+ .uklad) .wrap { max-width: 1180px }
+
+/* Відлік до іспитів (2026-11-13): темно-синя плашка, жовті числа — головна, /e8/, /matura/ */
+.odl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px 36px; align-items: center;
+  background: var(--navy); color: #fff; border-radius: 14px; padding: 22px 26px; margin: 22px 0 6px }
+.odl[hidden] { display: none }
+.odl .etk { display: inline-block; background: var(--yellow); color: var(--navy); font-size: 12px; font-weight: 800;
+  letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px }
+.odl-cele { display: flex; flex-wrap: wrap; gap: 6px 34px; margin-top: 10px }
+.odl-n { display: flex; align-items: baseline; gap: 10px }
+.odl-n b { font-size: clamp(48px, 7vw, 72px); line-height: 1; font-weight: 800; color: var(--yellow); letter-spacing: -.02em; font-variant-numeric: tabular-nums }
+.odl-n span { font-size: 20px; font-weight: 700 }
+.odl-m { margin: 6px 0 0; font-size: 14px; color: rgba(255,255,255,.78) }
+.odl-dni { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; overflow: hidden }
+.odl-dni li { padding: 10px 12px; font-size: 14px; font-weight: 700; line-height: 1.3 }
+.odl-dni li + li { border-left: 1px solid rgba(255,255,255,.22) }
+.odl-dni li span { display: block; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.65); text-transform: uppercase; letter-spacing: .04em }
+.odl-dni li.mat { background: rgba(242,201,76,.14) }
+.odl-dni li.mat span { color: var(--yellow) }
+.odl-plan { margin: 12px 0 0; font-size: 15px; line-height: 1.5 }
+.odl-plan b { color: var(--yellow) }
+.odl a { color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px }
+.odl-dod { display: block; margin-top: 4px; font-size: 14px; color: rgba(255,255,255,.78) }
+.odl-z { margin: 8px 0 0; font-size: 12px; color: rgba(255,255,255,.55) }
+header.top .odl { margin-top: 18px; max-width: 980px }
+@media (max-width: 760px) {
+  .odl { grid-template-columns: 1fr; padding: 18px 16px }
+  .odl-dni li { padding: 8px; font-size: 13px }
+}
+.odl-cele:has(.odl-c + .odl-c) .odl-n b { font-size: clamp(44px, 5.5vw, 60px) }
+
+/* Сторінка «Dla nauczycieli» з оплатою WayForPay (2026-11-13): пункти 01–06 ліворуч, темно-синя картка ціни праворуч */
+.of-uklad { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 34px; align-items: start; padding-block: 22px 40px }
+.of-lista { display: grid; border-top: 1px solid var(--line) }
+.of-p { display: grid; grid-template-columns: 54px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line) }
+.of-n { font-weight: 800; font-size: 22px; color: var(--ochre); line-height: 1.2 }
+.of-p h3 { margin: 0 0 4px; font-size: 19px; font-weight: 800 } .of-p p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55 }
+.of-cena { position: sticky; top: 18px; background: var(--navy); color: #fff; border-radius: 18px; padding: 24px; display: grid; gap: 14px }
+.of-etk { justify-self: start; background: var(--yellow); color: var(--navy); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px }
+.of-kw { display: flex; align-items: baseline; gap: 10px } .of-kw b { font-size: clamp(44px, 6vw, 58px); font-weight: 800; color: var(--yellow); letter-spacing: -.03em; line-height: 1 } .of-kw span { font-weight: 700; color: rgba(255,255,255,.8) }
+.of-cena .of-kup { background: var(--yellow); color: var(--navy); box-shadow: none; font-size: 16px; min-height: 52px; text-decoration: none; width: 100% }
+.of-cena .of-kup:disabled { opacity: .6; cursor: default }
+.of-m { margin: 0; font-size: 14px; color: rgba(255,255,255,.75) }
+.of-link { all: unset; cursor: pointer; color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px }
+.of-info { margin: 0; background: rgba(242,201,76,.14); border-radius: 12px; padding: 10px 12px; font-size: 14.5px; line-height: 1.5 }
+.of-info a { color: #fff; font-weight: 700; text-decoration-color: var(--yellow) }
+.of-war { margin: 4px 0 0; padding: 14px 0 0 18px; border-top: 1px solid rgba(255,255,255,.18); display: grid; gap: 6px; font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,.8) }
+@media (max-width: 900px) { .of-uklad { grid-template-columns: 1fr; gap: 20px } .of-cena { position: static; order: -1 } }
+/* Пакети на /dla-nauczycieli/ (2026-12-07): E8, матура, пакет разом */
+.of-cena { gap: 12px }
+.of-plany { display: grid; gap: 10px }
+.of-plan { position: relative; display: grid; gap: 6px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 14px 16px }
+.of-plan.pol { background: rgba(242,201,76,.12); border-color: var(--yellow) }
+.of-pol { position: absolute; top: -10px; right: 14px; background: var(--yellow); color: var(--navy); font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px }
+.of-pn { font-size: 17px; font-weight: 800 } .of-po { font-size: 13px; color: rgba(255,255,255,.72) }
+.of-plan .of-kw b { font-size: 34px }
+.of-plan .of-kup { min-height: 44px; font-size: 15px }
+.of-plan:not(.pol) .of-kup { background: rgba(255,255,255,.1); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3) }
+.gab-add small { font-weight: 600; opacity: .7 }
+</style><script>(function(){var z;try{z=localStorage.getItem("tryb-ucznia")}catch(e){}if(z!=="e8"&&z!=="mp")return;
+var OK=z==="e8"?["e8","kurs-e8","arkusze","konto","karta-wzorow","test-e8"]:["matura","konto"];
+var dobry=function(p){return /\.(pdf|jpe?g|png)$/i.test(p)||OK.indexOf(p.replace(/^\/+/,"").split("/")[0])>=0};
+var root=new URL(document.querySelector("header.site .logo").getAttribute("href"),location.href);
+var gab=new URL("konto/",root).href;
+if(!dobry(location.pathname))return location.replace(gab);
+document.querySelector("header.site .logo").setAttribute("href",gab);
+function filtr(){document.querySelectorAll("a[href]").forEach(function(a){if(a.dataset.u!==undefined){a.hidden=z!=="e8";return}var u;try{u=new URL(a.href)}catch(e){return}
+if(u.origin!==location.origin||u.pathname===location.pathname)return;if(!dobry(u.pathname))a.hidden=true})}
+filtr();new MutationObserver(filtr).observe(document.documentElement,{childList:true,subtree:true})})();</script>
+<main class="kurs-lek">
+<div class="wrap">
+      <aside class="mapa" aria-label="Mapa kursu"><a class="wszystkie" href="../">← Kurs E8 · 31 lekcji</a><div class="lista"><div class="mod">Moduł 1. Liczby</div><div class="lek on"><b>1.</b> Cyfry, podzielność i zaokrąglanie</div><div class="lek"><b>2.</b> Oś liczbowa <span class="lock">wkrótce</span></div><div class="mod">Moduł 2. Ułamki i procenty</div><div class="lek"><b>3.</b> Działania na ułamkach <span class="lock">wkrótce</span></div><div class="lek"><b>4.</b> Procenty <span class="lock">wkrótce</span></div><div class="lek"><b>5.</b> Sprzedaż, ceny, rabaty, zniżki <span class="lock">wkrótce</span></div><div class="mod">Moduł 3. Potęgi i pierwiastki</div><div class="lek"><b>6.</b> Potęgi <span class="lock">wkrótce</span></div><div class="lek"><b>7.</b> Pierwiastki <span class="lock">wkrótce</span></div><div class="mod">Moduł 4. Algebra</div><div class="lek"><b>8.</b> Wyrażenia algebraiczne <span class="lock">wkrótce</span></div><div class="lek"><b>9.</b> Wyrażenia algebraiczne na rysunkach <span class="lock">wkrótce</span></div><div class="lek"><b>10.</b> Wartość, przekształcanie i interpretowanie wzorów <span class="lock">wkrótce</span></div><div class="mod">Moduł 5. Równania i zadania tekstowe</div><div class="lek"><b>11.</b> Równania liniowe <span class="lock">wkrótce</span></div><div class="lek"><b>12.</b> Zadania tekstowe <span class="lock">wkrótce</span></div><div class="lek"><b>13.</b> Podział proporcjonalny <span class="lock">wkrótce</span></div><div class="lek"><b>14.</b> Prędkość, droga, czas <span class="lock">wkrótce</span></div><div class="lek"><b>15.</b> Odkrywanie reguł i związków liczbowych <span class="lock">wkrótce</span></div><div class="mod">Moduł 6. Geometria płaska</div><div class="lek"><b>16.</b> Układ współrzędnych <span class="lock">wkrótce</span></div><div class="lek"><b>17.</b> Kąty w figurach <span class="lock">wkrótce</span></div><div class="lek"><b>18.</b> Długości w figurach (Pitagoras) <span class="lock">wkrótce</span></div><div class="lek"><b>19.</b> Obwody figur <span class="lock">wkrótce</span></div><div class="lek"><b>20.</b> Pola figur <span class="lock">wkrótce</span></div><div class="lek"><b>21.</b> Okrąg i koło <span class="lock">wkrótce</span></div><div class="lek"><b>22.</b> Długości i odległości w terenie <span class="lock">wkrótce</span></div><div class="mod">Moduł 7. Dowody</div><div class="lek"><b>23.</b> Udowodnij, uzasadnij, wykaż <span class="lock">wkrótce</span></div><div class="mod">Moduł 8. Bryły</div><div class="lek"><b>24.</b> Sześcian, prostopadłościan <span class="lock">wkrótce</span></div><div class="lek"><b>25.</b> Graniastosłup, ostrosłup <span class="lock">wkrótce</span></div><div class="mod">Moduł 9. Dane i prawdopodobieństwo</div><div class="lek"><b>26.</b> Odczytywanie danych z tabel i wykresów <span class="lock">wkrótce</span></div><div class="lek"><b>27.</b> Średnia arytmetyczna <span class="lock">wkrótce</span></div><div class="lek"><b>28.</b> Liczenie obiektów i sytuacji <span class="lock">wkrótce</span></div><div class="lek"><b>29.</b> Prawdopodobieństwo <span class="lock">wkrótce</span></div><div class="mod">Moduł 10. Czas i kalendarz</div><div class="lek"><b>30.</b> Godziny, minuty i sekundy <span class="lock">wkrótce</span></div><div class="lek"><b>31.</b> Dni, tygodnie, miesiące <span class="lock">wkrótce</span></div></div></aside>
+
+      <div style="min-width:0">
+        <span class="crumb">Kurs E8 · Moduł 1. Liczby</span>
+        <h1><span class="nr">1</span>Cyfry, podzielność i zaokrąglanie liczb</h1>
+        <p class="sub">Około 2 lekcji po 45 minut · 47 zadań w karcie pracy · 26 zadań z egzaminów CKE</p>
+        <div class="pasek"><div class="bar"><i id="bar"></i></div><small id="licznik">0 z 7 kroków</small></div>
+
+        <div class="kroki">
+          <section class="krok" data-k="1">
+            <div class="kh"><span class="kn">1</span><h2>Czego się nauczysz</h2><span class="typ">Wymagania CKE</span></div>
+            <ul class="umiesz">
+              <li>czytać i zapisywać liczby w systemie rzymskim <span class="kod">I.5</span></li>
+              <li>sprawdzać podzielność przez 2, 3, 4, 5, 9, 10, 100 <span class="kod">II.6</span></li>
+              <li>rozpoznawać liczby pierwsze i złożone, rozkładać na czynniki <span class="kod">II.7, II.12, II.14</span></li>
+              <li>liczyć NWD i NWW <span class="kod">II.11</span></li>
+              <li>dzielić z resztą: <i>a</i> = <i>b</i> · <i>q</i> + <i>r</i> <span class="kod">II.15</span></li>
+              <li>zaokrąglać liczby naturalne <span class="kod">I.4</span> i dziesiętne <span class="kod">IV.11</span></li>
+              <li>szacować wyniki działań <span class="kod">II.10</span></li>
+              <li>liczyć liczby o danych cyfrach <span class="kod">II.13</span></li>
+              <li>uzasadniać podzielność ogólnie, nie na przykładzie <span class="kod">ogólne IV</span></li>
+            </ul>
+            <button class="btn jasny zrob" type="button">Rozumiem, dalej</button>
+          </section>
+
+          <section class="krok" data-k="2">
+            <div class="kh"><span class="kn">2</span><h2>Karta pracy</h2><span class="typ">PDF · 14 stron</span></div>
+            <div class="pdf">
+              <a href="../../konspekty/cyfry-podzielnosc-zaokraglanie.pdf" target="_blank" rel="noopener"><img alt="Pierwsza strona karty pracy: Cyfry, podzielność i zaokrąglanie liczb" src="../../konspekty/podglad/cyfry-podzielnosc-zaokraglanie.jpg" width="600" height="420"></a>
+              <div>
+                <p style="margin:0">Teoria w ramkach „Zapamiętaj”, przykłady krok po kroku i zadania z miejscem na rozwiązanie. Wydrukuj albo rozwiązuj na tablecie.</p>
+                <ul>
+                  <li>0. Rozgrzewka · I. System rzymski · II. Cechy podzielności</li>
+                  <li>III. Liczby pierwsze, NWD i NWW · IV. Dzielenie z resztą</li>
+                  <li>V. Zaokrąglanie · VI. Cyfry liczby · VII. Uzasadnij</li>
+                  <li>Typowe błędy, check-lista, słowniczek PL – UA</li>
+                </ul>
+                <div class="rzad">
+                  <a class="btn zrob" href="../../konspekty/cyfry-podzielnosc-zaokraglanie.pdf" target="_blank" rel="noopener">Otwórz kartę pracy</a>
+                  <a class="btn jasny" href="../../konspekty/cyfry-podzielnosc-zaokraglanie.pdf" download>Pobierz PDF</a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="krok" data-k="3">
+            <div class="kh"><span class="kn">3</span><h2>Znajdź błąd</h2><span class="typ">Typowe błędy z raportów CKE</span></div>
+            <p style="margin:0 0 10px">Każdy z tych uczniów stracił punkt. Kliknij kartkę i sprawdź, co poszło źle.</p>
+            <div class="bledy">
+              <button class="blad" type="button"><b>Kuba</b>„27 733 dzieli się przez 3, bo kończy się trójką.”<span class="pop">Liczy się <b style="display:inline;color:inherit;text-transform:none;letter-spacing:0;font-size:inherit">suma cyfr</b>: 2+7+7+3+3 = 22, a 22 nie dzieli się przez 3. Zadanie z czerwca 2024.</span></button>
+              <button class="blad" type="button"><b>Ola</b>„Do 1450 zaokrąglamy 1445, 1446, 1447, 1448, 1449. To 5 liczb.”<span class="pop">Zapomniała o liczbach 1451–1454. Poprawnie: 9 liczb różnych od 1450. W 2019 r. tak odpowiedział co trzeci uczeń.</span></button>
+              <button class="blad" type="button"><b>Maks</b>„Dzieli się przez 3 i przez 6, więc dzieli się przez 18.”<span class="pop">12 dzieli się przez 3 i przez 6, ale nie przez 18. Łączymy tylko liczby bez wspólnego dzielnika, np. 2 i 9.</span></button>
+              <button class="blad" type="button"><b>Zosia</b>„47 : 6 = 6 reszty 11.”<span class="pop">Reszta musi być mniejsza od dzielnika: 47 = 6 · 7 + 5, czyli 7 reszty 5.</span></button>
+            </div>
+            <div class="rzad" style="margin-top:12px"><button class="btn jasny zrob" type="button">Przejrzałem wszystkie</button></div>
+          </section>
+
+          <section class="krok" data-k="4">
+            <div class="kh"><span class="kn">4</span><h2>Trenażer: cechy podzielności</h2><span class="typ"><span class="kod">II.6</span> · 5 liczb · automatyczne sprawdzanie</span></div>
+            <p style="margin:0">Zaznacz wszystkie liczby, przez które dzieli się ta liczba.</p>
+            <div class="liczba" id="tl">7 524</div>
+            <div class="dzielniki" id="tdz"></div>
+            <div class="rzad"><button class="btn" id="tspr" type="button">Sprawdź</button><button class="btn jasny" id="tdal" type="button" hidden>Następna liczba</button><small id="tstan" style="color:var(--muted)">Liczba 1 z 5</small></div>
+            <div class="wynik" id="twyn" aria-live="polite"></div>
+          </section>
+
+          <section class="krok" data-k="5">
+            <div class="kh"><span class="kn">5</span><h2>Zadania z egzaminów</h2><span class="typ">Oficjalne CKE</span></div>
+            
+            <div class="liczniki">
+              <div class="licz"><strong>26</strong><span>zadań w temacie</span></div>
+              <div class="licz"><strong>2019–2026</strong><span>lata egzaminów</span></div>
+            </div>
+            <div class="zadanie">
+              <div class="meta">maj 2026 · zad. 2 · 1 pkt · Wybór A–D · <span class="kod">II.11</span></div>
+              Ola otwiera szafkę czterocyfrowym kodem <i>YXXY</i>, gdzie <i>X</i> = NWD(18, 27), a <i>Y</i> = NWW(2, 4). Jaki jest kod?
+              <div class="opcje" data-ok="B"><button class="opt" type="button" data-v="A">A. 4334</button><button class="opt" type="button" data-v="B">B. 4994</button><button class="opt" type="button" data-v="C">C. 8338</button><button class="opt" type="button" data-v="D">D. 8998</button></div>
+            </div>
+            <div class="rzad"><a class="btn zrob" href="../../e8/#t=Cyfry%2C%20podzielno%C5%9B%C4%87%20i%20zaokr%C4%85glanie%20liczb">Rozwiąż wszystkie zadania z tematu</a></div>
+          </section>
+
+          <section class="krok" data-k="6">
+            <div class="kh"><span class="kn">6</span><h2>Praca domowa</h2><span class="typ">PDF · 9 zadań</span></div>
+            <div class="dom">
+              <div><b>9 zadań</b> na stronach 13–14 karty pracy<br><span style="color:var(--muted);font-size:14px">Zdjęcie rozwiązań wyślij nauczycielowi w „Mój gabinet” albo przez Telegram.</span></div>
+              <div class="rzad"><a class="btn zrob" href="../../konspekty/cyfry-podzielnosc-zaokraglanie.pdf#page=13" target="_blank" rel="noopener">Otwórz pracę domową</a></div>
+            </div>
+          </section>
+
+          <section class="krok" data-k="7">
+            <div class="kh"><span class="kn">7</span><h2>Sprawdzian</h2><span class="typ">11 pytań · po jednym na każde wymaganie</span></div>
+            <p style="margin:0 0 10px">Każde pytanie sprawdza jedno wymaganie CKE. Po sprawdzeniu zobaczysz, które wymagania masz opanowane, a które trzeba powtórzyć.</p>
+            <div id="spr"></div>
+            <div class="rzad"><button class="btn" id="sprb" type="button">Sprawdź wynik</button></div>
+            <div class="wynik" id="sprw" aria-live="polite"></div>
+          </section>
+
+          <div class="nast"><a href="../">← Wszystkie lekcje</a><span style="color:var(--muted)">Następna lekcja: 2. Oś liczbowa · wkrótce</span></div>
+        </div>
+      </div>
+    </div>
+</main>
+<footer><div class="in2"><span>© Voloshko Iryna</span><a href="https://t.me/voloshko_tutor_math" target="_blank" rel="noopener">Telegram · voloshko_tutor_math</a><a href="https://www.instagram.com/iryna.voloshko/" target="_blank" rel="noopener">Instagram · iryna.voloshko</a></div></footer>
+
+<script>
+(function(){
+  var zrobione = {};
+  function odswiez(){
+    var n = Object.keys(zrobione).length;
+    document.getElementById('bar').style.width = (n/7*100)+'%';
+    document.getElementById('licznik').textContent = n+' z 7 kroków';
+  }
+  function zalicz(k){
+    if (zrobione[k]) return; zrobione[k]=1;
+    var s=document.querySelector('.krok[data-k="'+k+'"]'); s.classList.add('done');
+    s.querySelector('.kn').textContent='✓'; odswiez();
+    try { localStorage.setItem('kurs-e8-l1', JSON.stringify(zrobione)); } catch(e) {}
+  }
+  try { var zap = JSON.parse(localStorage.getItem('kurs-e8-l1') || '{}'); Object.keys(zap).forEach(function(k){ zrobione[k]=0; delete zrobione[k]; zalicz(k); }); } catch(e) {}
+  document.querySelectorAll('.zrob').forEach(function(b){ b.addEventListener('click', function(){ zalicz(b.closest('.krok').dataset.k); }); });
+  document.querySelectorAll('.blad').forEach(function(b){ b.addEventListener('click', function(){ b.classList.toggle('open'); }); });
+
+  // trenażer
+  var LICZBY=[7524, 1350, 2718, 9995, 4400], D=[2,3,4,5,9,10,100], i=0, wyb={};
+  var box=document.getElementById('tdz');
+  D.forEach(function(d){ var b=document.createElement('button'); b.type='button'; b.className='dz'; b.textContent=d; b.dataset.d=d;
+    b.addEventListener('click', function(){ if (b.disabled) return; wyb[d]=!wyb[d]; b.classList.toggle('sel', !!wyb[d]); }); box.appendChild(b); });
+  function pokaz(){ wyb={}; document.getElementById('tl').textContent=LICZBY[i].toLocaleString('pl-PL');
+    box.querySelectorAll('.dz').forEach(function(b){ b.className='dz'; b.disabled=false; });
+    document.getElementById('twyn').textContent=''; document.getElementById('tstan').textContent='Liczba '+(i+1)+' z 5';
+    document.getElementById('tdal').hidden=true; document.getElementById('tspr').hidden=false; }
+  document.getElementById('tspr').addEventListener('click', function(){
+    var n=LICZBY[i], dobrze=true;
+    box.querySelectorAll('.dz').forEach(function(b){ var d=+b.dataset.d, dzieli=n%d===0, z=!!wyb[d]; b.disabled=true;
+      if (dzieli) b.classList.add('ok'); if (z && !dzieli) b.classList.add('zle'); if (z!==dzieli) dobrze=false; });
+    var s=String(n).split('').reduce(function(a,c){return a+(+c)},0);
+    document.getElementById('twyn').innerHTML = (dobrze?'<b style="color:var(--mint-ink)">Dobrze!</b> ':'<b style="color:var(--rose-ink)">Prawie.</b> ')+'Suma cyfr: '+s+', dwie ostatnie cyfry: '+String(n).slice(-2)+'. Zielone = dzielniki.';
+    document.getElementById('tspr').hidden=true;
+    if (i<LICZBY.length-1) document.getElementById('tdal').hidden=false; else zalicz(4);
+  });
+  document.getElementById('tdal').addEventListener('click', function(){ i++; pokaz(); });
+  pokaz();
+
+  // zadanie CKE
+  document.querySelectorAll('.opcje').forEach(function(o){ o.querySelectorAll('.opt').forEach(function(b){ b.addEventListener('click', function(){
+    o.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('ok','zle'); });
+    if (b.dataset.v===o.dataset.ok){ b.classList.add('ok'); } else b.classList.add('zle'); }); }); });
+
+  // sprawdzian
+  var P=[
+   ['I.5','Ile to jest XLIV?',['44','46','64','54'],0,'I. System rzymski'],
+   ['II.6','Która liczba dzieli się przez 9?','3 456|2 345|1 234|4 567'.split('|'),0,'II. Cechy podzielności'],
+   ['II.7, II.12','Która liczba jest pierwsza?',['51','57','91','97'],3,'III. Liczby pierwsze'],
+   ['II.14','Rozkład liczby 84 na czynniki pierwsze to:',['2 · 2 · 3 · 7','2 · 42','4 · 21','2 · 3 · 14'],0,'III. Rozkład na czynniki'],
+   ['II.11','NWW(6, 8) =',['2','14','24','48'],2,'III. NWD i NWW'],
+   ['II.15','Reszta z dzielenia 100 przez 7 to:',['1','2','3','5'],1,'IV. Dzielenie z resztą'],
+   ['I.4','3 465 zaokrąglone do setek to:',['3 400','3 460','3 500','3 000'],2,'V. Zaokrąglanie'],
+   ['IV.11','2,3846 zaokrąglone do części setnych to:',['2,39','2,38','2,4','2,385'],1,'V. Zaokrąglanie ułamków'],
+   ['II.10','6 biletów po 7,85 zł kosztuje około:',['36 zł','42 zł','48 zł','54 zł'],2,'V. Szacowanie'],
+   ['II.13','Ile jest liczb dwucyfrowych o sumie cyfr 5?',['4','5','6','9'],1,'VI. Cyfry liczby'],
+   ['ogólne IV','Które uzasadnienie, że suma trzech kolejnych liczb naturalnych dzieli się przez 3, jest poprawne?',['1 + 2 + 3 = 6, a 6 dzieli się przez 3','<i>n</i> + (<i>n</i>+1) + (<i>n</i>+2) = 3(<i>n</i>+1), więc dzieli się przez 3','4 + 5 + 6 = 15 i 7 + 8 + 9 = 24 dzielą się przez 3','bo co trzecia liczba dzieli się przez 3'],1,'VII. Uzasadnij']];
+  var sp=document.getElementById('spr');
+  P.forEach(function(p,k){ var d=document.createElement('div'); d.className='pyt';
+    d.innerHTML='<p><b>'+(k+1)+'.</b> '+p[1]+' <span class="kod">'+p[0]+'</span></p><div class="opcje" role="group">'+p[2].map(function(o,j){return '<button class="opt" type="button" data-j="'+j+'">'+'ABCD'[j]+'. '+o+'</button>';}).join('')+'</div>';
+    d.querySelectorAll('.opt').forEach(function(b){ b.addEventListener('click', function(){ d.querySelectorAll('.opt').forEach(function(x){x.classList.remove('ok','zle'); x.style.borderColor='';}); b.style.borderColor='var(--navy)'; d.dataset.w=b.dataset.j; }); });
+    sp.appendChild(d); });
+  document.getElementById('sprb').addEventListener('click', function(){
+    var pkt=0, wiersze='';
+    sp.querySelectorAll('.pyt').forEach(function(d,k){ var ok=P[k][3], w=d.dataset.w, dobrze=(w!==undefined && +w===ok);
+      d.querySelectorAll('.opt').forEach(function(b){ b.style.borderColor=''; if (+b.dataset.j===ok) b.classList.add('ok'); else if (b.dataset.j===w) b.classList.add('zle'); });
+      if (dobrze) pkt++;
+      wiersze+='<tr><td><span class="kod">'+P[k][0]+'</span></td><td>'+P[k][4]+'</td><td class="'+(dobrze?'st-ok':'st-zle')+'">'+(dobrze?'opanowane':'do powtórki')+'</td></tr>'; });
+    document.getElementById('sprw').innerHTML='<p style="margin:0 0 8px">Wynik: <b>'+pkt+' / '+P.length+'</b>. '+(pkt>=9?'Temat zaliczony.':'Powtórz rozdziały oznaczone „do powtórki”.')+'</p><div class="tabw"><table class="wym"><tr><th>Wymaganie</th><th>Rozdział karty</th><th>Stan</th></tr>'+wiersze+'</table></div><p style="margin:8px 0 0;color:var(--muted);font-size:13px">W prawdziwym kursie ta tabela trafi do „Mój gabinet” ucznia i nauczyciela.</p>';
+    zalicz(7);
+  });
+})();
+</script>
+</body>
+</html>

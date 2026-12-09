@@ -6,94 +6,86 @@
 <title>Voloshko Iryna · Matematyka</title>
 <meta name="description" content="Matematyka w polskiej szkole: egzamin ósmoklasisty, matura i materiały do lekcji — zadania według tematów i arkusze z wynikiem. Voloshko Iryna.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
-/* Компактна головна (Ірина, 2026-11-02): лише вибір розділу великими картками, решта — на окремих сторінках.
-   спокійний стиль (2026-11-05) (motyw.css дописує build.py): кремовий фон, чорні рамки, жорсткі тіні, синій/лайм/корал.
-   Zadanie dnia прибрано, Arkusz miesiąca — на сторінці arkusze/. */
+/* Головна в стилі «Granat» (Ірина, 2026-11-10): будова як у підручнику — сторінка-аркуш, «Przykład» крок за кроком,
+   розділи нумерованим списком з a) b) c); кольори й шрифт — motyw.css (темно-синій, жовтий, охра, Manrope). */
 :root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px) }
 * { box-sizing: border-box }
-body { margin: 0; color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5 }
+body { margin: 0; color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55 }
 a { color: inherit }
-:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px }
-header.site .logo span { color: var(--blue) }
-
-main.wybor { max-width: 1080px; margin: 0 auto; padding: 44px 20px 64px }
-.hero { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px 40px; align-items: end; margin-bottom: 34px }
-.kicker { display: inline-block; background: var(--blue-soft); color: var(--blue); font-size: 14px; font-weight: 700; border-radius: 999px; padding: 6px 14px }
-main.wybor h1 { font-size: clamp(38px, 5.6vw, 62px); line-height: 1.15; margin: 16px 0 0 }
-main.wybor h1 em { font-style: normal; background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%); padding: 0 .06em }
-.lead { margin: 0 0 18px; color: var(--muted); font-size: 18px; line-height: 1.55 }
+main.arkusz { max-width: 1100px; margin: 28px auto 20px; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 44px 48px 52px }
+.tytul { font-weight: 800; font-size: clamp(34px, 4.6vw, 52px); letter-spacing: -.03em; line-height: 1.05; margin: 0 }
+.tytul em { font-style: normal; color: var(--navy); border-bottom: 6px solid var(--yellow) }
+.hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 36px; align-items: center; margin-top: 26px }
+.kicker { display: inline-block; background: var(--blue-soft); color: var(--navy); font-size: 14px; font-weight: 700; border-radius: 999px; padding: 6px 14px }
+.hero h2 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.1; margin: 16px 0 12px; font-weight: 800 }
+.hero h2 span { color: var(--navy) }
+.lead { margin: 0 0 20px; color: var(--muted); font-size: 17px }
 .hero-b { display: flex; gap: 10px; flex-wrap: wrap }
-.hero-b a { display: inline-flex; align-items: center; min-height: 50px; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; transition: transform .15s, box-shadow .15s }
+.hero-b a { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 999px; font-weight: 700; font-size: 15.5px; text-decoration: none; transition: transform .15s }
 .hero-b a:hover { transform: translateY(-2px) }
-.hero-b .p { background: var(--blue); color: #fff; box-shadow: 0 10px 24px rgba(59,59,255,.28) } .hero-b .s { background: #fff; color: var(--ink); box-shadow: var(--shadow) }
-/* формули, що плавають (Ірина, 2026-11-05) */
-.fl { position: absolute; z-index: -1; font-family: Georgia, serif; font-style: italic; font-weight: 700; pointer-events: none; opacity: .5; animation: plyw 7s ease-in-out infinite }
-@keyframes plyw { 50% { transform: translateY(-14px) rotate(6deg) } }
-.f1 { right: 4%; top: -18px; font-size: 40px; color: var(--blue) } .f2 { left: 46%; top: 4px; font-size: 32px; color: #e9b400; animation-delay: -2s }
-.f3 { right: 40%; bottom: -26px; font-size: 30px; color: #ff6f91; animation-delay: -4s } .f4 { left: -6px; bottom: -40px; font-size: 28px; color: #1fae74; animation-delay: -3s }
+.hero-b .p { background: var(--navy); color: #fff } .hero-b .s { background: var(--yellow); color: var(--navy) }
+.przyklad { background: var(--blue-soft); border-radius: 18px; padding: 20px 22px; font-size: 15px }
+.etk { display: inline-block; background: var(--navy); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px; margin-bottom: 10px }
+.krok { display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; gap: 8px; margin: 8px 0 }
+.krok svg { width: 40px; height: 20px } .m { font-family: "Times New Roman", serif; font-style: italic; font-size: 17px }
+.przyklad p { margin: 0 }
 
-/* пошук тем (Ірина, 2026-11-05, частина 4) */
-.szukaj { position: relative; margin: 0 0 30px; z-index: 5 }
-.szukaj label { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 20px; padding: 6px 8px 6px 20px; box-shadow: 0 14px 36px rgba(20,20,60,.10); border: 2px solid transparent; transition: border-color .15s }
-.szukaj label:focus-within { border-color: var(--blue) }
-.szukaj svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--muted); stroke-width: 2.2; stroke-linecap: round }
-.szukaj input { flex: 1; min-width: 0; border: 0 !important; box-shadow: none !important; background: none; font: inherit; font-size: 18px; min-height: 52px; outline: 0; padding: 0 }
+.szukaj { position: relative; margin: 26px 0 0; z-index: 5 }
+.szukaj label { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 999px; padding: 4px 8px 4px 20px; border: 1.5px solid var(--line); transition: border-color .15s }
+.szukaj label:focus-within { border-color: var(--navy) }
+.szukaj svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--muted); stroke-width: 2.2; stroke-linecap: round }
+.szukaj input { flex: 1; min-width: 0; border: 0 !important; box-shadow: none !important; background: none; font: inherit; font-size: 17px; min-height: 50px; outline: 0; padding: 0 }
 .szukaj input:focus-visible { outline: none !important }
-.wyniki { position: absolute; left: 0; right: 0; top: 76px; background: #fff; border-radius: 20px; box-shadow: 0 20px 50px rgba(20,20,60,.18); padding: 8px; max-height: min(60vh, 460px); overflow-y: auto }
-.wyniki a { display: flex; flex-direction: column; gap: 1px; padding: 11px 14px; border-radius: 14px; text-decoration: none; color: var(--ink) }
+.wyniki { position: absolute; left: 0; right: 0; top: 66px; background: #fff; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(20,25,50,.16); padding: 8px; max-height: min(60vh, 460px); overflow-y: auto }
+.wyniki a { display: flex; flex-direction: column; gap: 1px; padding: 11px 14px; border-radius: 12px; text-decoration: none; color: var(--ink) }
 .wyniki a:hover, .wyniki a.on { background: var(--blue-soft) } .wyniki b { font-weight: 700 } .wyniki small { color: var(--muted); font-size: 14px }
-.wyniki mark { background: #fff1b8; color: inherit; border-radius: 4px }
+.wyniki mark { background: var(--lime); color: inherit; border-radius: 4px }
 .wyniki p { margin: 0; padding: 12px 14px; color: var(--muted) }
-.szybkie { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px } .szybkie button { font: inherit; font-size: 14.5px; font-weight: 600; border: 0; background: #fff; color: var(--ink); border-radius: 999px; padding: 8px 14px; min-height: 40px; box-shadow: var(--shadow); cursor: pointer }
-.szybkie button:hover { background: var(--blue-soft); color: var(--blue) }
-.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px }
-.k { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 6px; min-height: 186px; padding: 22px; border-radius: 24px; box-shadow: var(--shadow); text-decoration: none; color: var(--ink); background: #fff; transition: transform .18s, box-shadow .18s }
-a.k:hover { transform: translateY(-4px); box-shadow: var(--shadow-h) }
-a.k:active { transform: translateY(0) }
-.k.w3 { grid-column: span 3 } .k.w2 { grid-column: span 2 } .k.w4 { grid-column: span 4 }
-.k .ic { width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; font-weight: 800; font-size: 22px; margin-bottom: auto }
-.k b { font-weight: 800; font-size: 21px; line-height: 1.2; margin-top: 14px; letter-spacing: -.01em }
-.k small { font-size: 15px; line-height: 1.45; color: var(--muted) }
-.k .num { position: absolute; right: 18px; top: 6px; font-weight: 800; font-size: 76px; line-height: 1; opacity: .12; pointer-events: none }
-.k .badge { position: absolute; right: 16px; top: 16px; font-size: 13px; font-weight: 700; background: var(--line); color: var(--muted); border-radius: 999px; padding: 4px 12px }
-.k.glowna { background: linear-gradient(135deg, #3b3bff, #6a4cff); color: #fff } .k.glowna small { color: rgba(255,255,255,.88) } .k.glowna .ic { background: rgba(255,255,255,.2); color: #fff }
-.i-blue { background: var(--blue-soft); color: var(--blue) } .i-coral { background: #ffece6; color: #e0552f } .i-mint { background: #e2f8ee; color: #119160 }
-.i-lav { background: #efe8ff; color: #7b4ce0 } .i-yel { background: #fff4cc; color: #a77b00 } .i-grey { background: var(--line); color: var(--muted) }
-.k.wk { box-shadow: none; background: rgba(255,255,255,.6); outline: 2px dashed #dcdce8; outline-offset: -2px }
+.szybkie { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px } .szybkie button { font: inherit; font-size: 14.5px; font-weight: 600; border: 1.5px solid var(--line); background: #fff; color: var(--ink); border-radius: 999px; padding: 7px 14px; min-height: 40px; cursor: pointer }
+.szybkie button:hover { border-color: var(--navy) }
 
-.poznaj { margin-top: 30px; display: grid; grid-template-columns: 150px 1fr auto; gap: 24px; align-items: center; background: #fff; border-radius: 24px; box-shadow: var(--shadow); padding: 18px 26px 18px 18px; text-decoration: none; color: var(--ink) }
-.poznaj img { width: 150px; height: 150px; object-fit: cover; border-radius: 18px; display: block }
-.poznaj small { font-weight: 700; color: var(--blue); font-size: 14px } .poznaj b { display: block; font-size: 22px; font-weight: 800; margin: 2px 0 6px; letter-spacing: -.01em } .poznaj p { margin: 0; color: var(--muted) }
-.poznaj .go { font-weight: 700; background: var(--blue-soft); color: var(--blue); border-radius: 999px; padding: 12px 20px; white-space: nowrap }
-@media (max-width: 760px) { .poznaj { grid-template-columns: 84px 1fr; gap: 14px; padding: 14px } .poznaj img { width: 84px; height: 84px; border-radius: 14px } .poznaj b { font-size: 18px } .poznaj p { font-size: 14.5px } .poznaj .go { grid-column: span 2; text-align: center } }
-.cta { margin-top: 30px; background: var(--ink); color: #fff; border-radius: 24px; padding: 26px 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap }
-.cta b { font-size: 22px; line-height: 1.25; font-weight: 800 }
-.cta-b { display: flex; gap: 10px; flex-wrap: wrap }
-.cta a { display: inline-flex; align-items: center; min-height: 48px; background: var(--yellow); color: var(--ink); font-weight: 700; font-size: 15.5px; text-decoration: none; border-radius: 999px; padding: 10px 22px }
-.cta a.jasny { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.5) }
-footer { margin-top: 20px }
-footer .in2 { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; padding: 18px 20px 36px; font-size: 14.5px; color: var(--muted) }
-footer a { text-underline-offset: 3px }
+.dzialy { margin-top: 38px; border-top: 1px solid var(--line); padding-top: 26px }
+.dzialy h2 { font-size: 22px; margin: 0 0 8px }
+.poz { display: grid; grid-template-columns: 64px 1fr; gap: 0 12px; padding: 20px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink) }
+.poz:last-child { border-bottom: 0 }
+.nr { font-weight: 800; font-size: 26px; line-height: 1.1; color: var(--ochre) }
+.poz h3 { margin: 0; font-size: 20px; font-weight: 800 }
+.poz h3 a { text-decoration: none } .poz h3 a:hover { color: var(--navy); text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; text-underline-offset: 4px }
+.poz p { margin: 3px 0 6px; color: var(--muted) }
+.pod { display: flex; flex-wrap: wrap; gap: 4px 22px } .pod a { font-weight: 700; text-decoration: none } .pod a:hover { color: var(--navy); text-decoration: underline }
+.pod a i { font-style: normal; color: var(--ochre) }
+.metka { display: inline-block; font-size: 12px; font-weight: 700; background: var(--blue-soft); color: var(--navy); border-radius: 999px; padding: 2px 10px; margin-left: 8px; vertical-align: middle }
+.metka.wk { background: var(--lime); color: #7a5410 }
+.poz.wkr .nr, .poz.wkr h3 { color: #a3a6b8 }
 
+.dwie { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 30px }
+.kto { background: var(--blue-soft); border-radius: 18px; padding: 20px 22px; display: grid; grid-template-columns: 120px 1fr; gap: 0 18px; align-items: center; text-decoration: none; color: var(--ink) }
+.kto .etk { grid-column: span 2; justify-self: start }
+.kto img { width: 120px; height: 140px; object-fit: cover; border-radius: 6px; border: 4px solid #fff; display: block }
+.kto b { font-size: 20px; font-weight: 800 } .kto p { margin: 4px 0 8px; color: var(--muted); font-size: 15px } .kto .go { color: var(--ochre); font-weight: 700 }
+.razem { background: var(--lime); border-radius: 18px; padding: 20px 22px }
+.razem p { margin: 0 0 16px }
+.razem a { display: inline-flex; align-items: center; min-height: 48px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; border-radius: 999px; padding: 0 22px; margin: 0 8px 8px 0 }
+.razem a.jasny { background: #fff; color: var(--navy) }
+footer .in2 { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; padding: 14px 20px 36px; font-size: 14.5px; color: var(--muted) }
+footer { border: 0 !important } footer a { text-underline-offset: 3px }
+@media (max-width: 1099px) { main.arkusz { margin: 0; border: 0; border-radius: 0; padding: 26px 18px 30px } }
 @media (max-width: 760px) {
-  main.wybor { padding-top: 26px }
-  .hero { grid-template-columns: 1fr; gap: 12px; margin-bottom: 24px }
-  .lead { font-size: 17px }
+  .hero, .dwie { grid-template-columns: 1fr; gap: 18px }
   .hero-b a { flex: 1 1 auto; justify-content: center }
-  .f2, .f3 { display: none } .f1 { top: -6px; font-size: 32px } .f4 { left: auto; right: 6%; bottom: auto; top: 70px }
-  .bento { grid-template-columns: 1fr 1fr; gap: 12px }
-  .k.w3, .k.w4, .k.w2 { grid-column: span 2 } .k.half { grid-column: span 1 }
-  .k { min-height: 0; padding: 18px; gap: 4px }
-  .k .ic { width: 46px; height: 46px; font-size: 19px }
-  .k b { font-size: 18px; margin-top: 12px } .k small { font-size: 14.5px }
-  .k .num { font-size: 58px }
-  .cta b { font-size: 19px } .cta-b, .cta a { flex: 1 1 auto; justify-content: center }
+  .poz { grid-template-columns: 44px 1fr; padding: 16px 0 } .nr { font-size: 22px } .poz h3 { font-size: 18px }
+  .kto { grid-template-columns: 90px 1fr } .kto img { width: 90px; height: 108px }
   footer .in2 { flex-direction: column }
 }
-@media (prefers-reduced-motion: reduce) { .fl { animation: none } .k, .hero-b a { transition: none } a.k:hover, .hero-b a:hover { transform: none } }
-
+@media (prefers-reduced-motion: reduce) { .hero-b a { transition: none } .hero-b a:hover { transform: none } }
+</style>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in"><a class="logo" href="./">VOLOSHKO<span>/</span>MATH</a><nav class="pills" aria-label="Strona"><a href="./" aria-current="page">Start</a><a href="e8/">Egzamin ósmoklasisty</a><a href="kurs-e8/">Kurs E8</a><a href="matura/">Matura</a><a href="konspekty/">Konspekty</a><a href="arkusze/">Arkusze</a><a href="trenazery/">Trenażery</a><a href="konto/">Mój gabinet</a><a href="o-mnie/">O mnie</a></nav><a class="join" href="konto/">Załóż konto</a></div></header><nav class="tabbar" aria-label="Menu"><a href="./" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Start</span></a><a href="e8/"><b>8</b><span>E8</span></a><a href="matura/"><b>√</b><span>Matura</span></a><a href="trenazery/"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><span>Trenażery</span></a><a href="kurs-e8/" data-u hidden><b>K</b><span>Kurs</span></a><a href="arkusze/" data-u hidden><b>A</b><span>Arkusze</span></a><a href="konto/"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Gabinet</span></a></nav><style>a[hidden]{display:none!important}
 /* Motyw «Wołoszko/Math» (обрала Ірина 2026-10-31): широкий гротеск Unbounded, чорні рамки, кольорові блоки, жорсткі тіні.
    build.py дописує цей файл у кінець стилів кожної сторінки, тож він перекриває старі значення. */
 :root {
@@ -299,25 +291,223 @@ header.site { view-transition-name: menu; }
   @view-transition { navigation: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
-</style>
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-</head>
-<body>
-<header class="site"><div class="in"><a class="logo" href="./">VOLOSHKO<span>/</span>MATH</a><nav class="pills" aria-label="Strona"><a href="./" aria-current="page">Start</a><a href="e8/">Egzamin ósmoklasisty</a><a href="matura/">Matura</a><a href="arkusze/">Arkusze</a><a href="trenazery/">Trenażery</a><a href="materialy/">Materiały</a><a href="konto/">Mój gabinet</a><a href="o-mnie/">O mnie</a></nav><a class="join" href="konto/">Załóż konto</a></div></header><nav class="tabbar" aria-label="Menu"><a href="./" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Start</span></a><a href="e8/"><b>8</b><span>E8</span></a><a href="matura/"><b>√</b><span>Matura</span></a><a href="trenazery/"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><span>Trenażery</span></a><a href="konto/"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Gabinet</span></a></nav>
 
-<main class="wybor">
+/* ===== Стиль «Granat» (обрала Ірина 2026-11-10, варіант V3 після макетів «під підручник»): шрифт Manrope,
+   темно-синє меню, жовтий і охра як акценти, тонкі лінії замість тіней, без кислотного синього і значків-символів.
+   Перекриває «спокійний» стиль вище. ===== */
+:root {
+  --cream: #f4f2ee; --card: #ffffff; --ink: #161a2b; --muted: #5c6173; --line: #e6e2da;
+  --blue: #1f2a55; --blue-soft: #eef0f5; --navy: #1f2a55; --yellow: #f2c94c; --ochre: #b5762a;
+  --lime: #fbf3d9; --sage: #fbf3d9; --coral: #b5762a; --mint: #e7f3ec; --lav: #eef0f5; --pink: #f8ebe4;
+  --display: "Manrope", system-ui, sans-serif; --body: "Manrope", system-ui, sans-serif;
+  --shadow: 0 1px 2px rgba(20, 25, 50, .05); --shadow-h: 0 14px 30px -14px rgba(20, 25, 50, .28);
+}
+body { background: var(--cream); font-family: var(--body) }
+h1, h2, h3 { letter-spacing: -.025em }
+::selection { background: var(--yellow) }
+:focus-visible { outline-color: var(--yellow) !important }
+header.site .logo span { color: var(--yellow) }
+header.site .pills a[aria-current] { background: var(--blue-soft); color: var(--navy) }
+@media (min-width: 1100px) {
+  header.site { background: var(--navy); border-right: 0 }
+  header.site .logo { color: #fff }
+  header.site .pills a { color: #aeb5cc; font-weight: 600 }
+  header.site .pills a:hover { background: rgba(255, 255, 255, .06); color: #fff }
+  header.site .pills a[aria-current] { background: rgba(255, 255, 255, .1); color: #fff }
+  header.site .join, header.site .authbar .primary { background: var(--yellow); color: var(--navy) }
+  header.site .authbar .btn-s:not(.primary), header.site .authbar button:not(.primary) { background: rgba(255, 255, 255, .08); color: #fff; box-shadow: none }
+  header.site .authbar a.btn-s { color: #fff }
+}
+@media (max-width: 1099px) {
+  header.site { background: rgba(244, 242, 238, .94) }
+  header.site .join { background: var(--navy); color: #fff }
+  .tabbar { border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(20, 25, 50, .12) }
+  .tabbar a[aria-current] { background: var(--navy); color: #fff }
+}
+.tile, .task, .prog, .notice, .ark, .summary, .card, .box, dialog, .uczen, .slabe .sl { border: 1px solid var(--line) !important; box-shadow: var(--shadow); border-radius: 18px }
+.btn.primary, .btn-s.primary, button.primary { background: var(--navy); color: #fff; box-shadow: none }
+.btn:not(.primary), .btn-s:not(.primary) { box-shadow: inset 0 0 0 1px var(--line) }
+.chip[aria-pressed="true"], .opt[aria-pressed="true"] { background: var(--navy) }
+.opt:hover { box-shadow: inset 0 0 0 2px var(--navy) }
+.od-iryny { background: var(--lime); color: #7a5410 }
+:where(main, footer, p) a:where(:not([class])) { color: var(--navy); text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 3px }
+.karta, .tr-kafel { border: 1px solid var(--line) !important; box-shadow: var(--shadow) !important; border-radius: 18px }
+a.karta:hover, a.tr-kafel:hover { transform: translateY(-3px) !important; box-shadow: var(--shadow-h) !important }
+.tr-podglad { border-bottom: 1px solid var(--line) !important } .karta .ic, .tr-kafel .ic, .badge { border-color: var(--line) !important }
+
+/* Сторінки тем E8/матури (Ірина, 2026-11-13): «Spis tematów» ліворуч, заголовок теми, «Powtórz wiadomości» + «Przykład», закриті — однією рамкою */
+.uklad { max-width: 1180px; margin: 0 auto; padding: 18px max(18px, env(safe-area-inset-right, 0px)) 30px max(18px, env(safe-area-inset-left, 0px)); display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 34px; align-items: start }
+.uklad .tresc { min-width: 0; scroll-margin-top: 16px }
+.spis { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; font-size: 14px; padding-right: 4px }
+.spis-t { font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 4px 0 8px }
+.spis summary { cursor: pointer; font-weight: 800; padding: 10px 0 8px; border-bottom: 1px solid var(--line); list-style: none; color: var(--ink) }
+.spis summary::-webkit-details-marker { display: none } .spis summary::after { content: " ▾"; color: var(--muted) } .spis details:not([open]) summary::after { content: " ▸" }
+.spis .sp { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 26px 1fr 34px; gap: 6px; align-items: center; padding: 7px 8px; border-radius: 9px; color: var(--muted); cursor: pointer; line-height: 1.3 }
+.spis .sp:hover { background: var(--blue-soft); color: var(--ink) } .spis .sp:focus-visible { outline: 3px solid var(--yellow) }
+.spis .sp.on { background: var(--navy); color: #fff } .spis .sp.on .n { color: var(--yellow) }
+.spis .sp .n { font-weight: 800; color: var(--ochre) }
+.spis .sp.wsz { grid-template-columns: 1fr auto; font-weight: 700; color: var(--ink); margin-bottom: 4px } .spis .sp.wsz.on { color: #fff } .spis .n2 { opacity: .6; font-weight: 600 }
+.spis .pr { height: 5px; border-radius: 9px; background: linear-gradient(90deg, var(--yellow) var(--p), #e6e2da var(--p)) }
+.mtemat { display: none }
+.th { display: flex; align-items: center; gap: 14px; margin: 4px 0 0 }
+.th .ch { display: inline-grid; place-items: center; min-width: 52px; height: 52px; padding: 0 8px; border-radius: 14px; background: var(--navy); color: #fff; font-weight: 800; font-size: 28px }
+.tt { margin: 0; font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1 }
+.tt em { font-style: normal; border-bottom: 5px solid var(--yellow) }
+.th-o { margin: 12px 0 0; color: var(--muted); font-size: 14.5px }
+.teoria { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px }
+.ramka { border-radius: 18px; padding: 18px 20px; font-size: 15px; line-height: 1.6 } .ramka p { margin: 0 0 8px } .ramka ul { margin: 0 0 8px; padding-left: 18px } .ramka li { margin: 2px 0 }
+.ramka.powtorz { background: var(--blue-soft) } .ramka.przyklad { background: var(--lime) }
+.ramka .etk { display: inline-block; background: var(--navy); color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px; margin-bottom: 10px }
+.ramka .wz { display: inline-block; background: #fff; border-radius: 9px; padding: 2px 9px; margin: 1px 0; font-family: "Times New Roman", serif; font-size: 16.5px; white-space: nowrap }
+.ramka .wz i { font-style: italic } .ramka .karta { display: inline-block; margin-top: 4px; color: var(--ochre); font-weight: 700; text-decoration: none }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.1; font-size: .9em; margin: 0 2px } .fr > span:first-child { border-bottom: 1px solid currentColor; padding: 0 2px }
+.rozw { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 22px } .rozw h2 { margin: 0; font-size: 24px; font-weight: 800 }
+.uklad main { padding-block: 16px 10px }
+.task-h .nrz { font-weight: 800; font-size: 22px; color: var(--ochre); margin-right: 4px; line-height: 1 }
+.zamk { background: var(--blue-soft); border-radius: 18px; padding: 18px 20px; display: grid; gap: 4px }
+.zamk > b { font-size: 18px; font-weight: 800 } .zamk .locked { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; min-height: 0 !important; display: grid; gap: 8px; justify-items: start }
+.zamk .locked > b { display: none }
+.nast { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line) }
+.nast button { all: unset; cursor: pointer; color: var(--muted); font-weight: 600; font-size: 14.5px } .nast button.dalej { color: var(--navy); font-weight: 800 }
+.nast button:hover { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 4px }
+@media (max-width: 900px) {
+  .uklad { grid-template-columns: 1fr; gap: 0; padding-top: 6px }
+  .spis { display: none }
+  .mtemat { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-weight: 700; font-size: 14px; color: var(--muted) }
+  .mtemat select { flex: 1; min-height: 48px; font: inherit; font-weight: 700; color: var(--ink); border: 1.5px solid var(--line); border-radius: 14px; padding: 0 12px; background: #fff }
+  .teoria { grid-template-columns: 1fr }
+  .th .ch { min-width: 42px; height: 42px; font-size: 22px; border-radius: 12px }
+}
+header.top:has(+ .uklad) .wrap { max-width: 1180px }
+
+/* Відлік до іспитів (2026-11-13): темно-синя плашка, жовті числа — головна, /e8/, /matura/ */
+.odl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px 36px; align-items: center;
+  background: var(--navy); color: #fff; border-radius: 14px; padding: 22px 26px; margin: 22px 0 6px }
+.odl[hidden] { display: none }
+.odl .etk { display: inline-block; background: var(--yellow); color: var(--navy); font-size: 12px; font-weight: 800;
+  letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px }
+.odl-cele { display: flex; flex-wrap: wrap; gap: 6px 34px; margin-top: 10px }
+.odl-n { display: flex; align-items: baseline; gap: 10px }
+.odl-n b { font-size: clamp(48px, 7vw, 72px); line-height: 1; font-weight: 800; color: var(--yellow); letter-spacing: -.02em; font-variant-numeric: tabular-nums }
+.odl-n span { font-size: 20px; font-weight: 700 }
+.odl-m { margin: 6px 0 0; font-size: 14px; color: rgba(255,255,255,.78) }
+.odl-dni { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; overflow: hidden }
+.odl-dni li { padding: 10px 12px; font-size: 14px; font-weight: 700; line-height: 1.3 }
+.odl-dni li + li { border-left: 1px solid rgba(255,255,255,.22) }
+.odl-dni li span { display: block; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.65); text-transform: uppercase; letter-spacing: .04em }
+.odl-dni li.mat { background: rgba(242,201,76,.14) }
+.odl-dni li.mat span { color: var(--yellow) }
+.odl-plan { margin: 12px 0 0; font-size: 15px; line-height: 1.5 }
+.odl-plan b { color: var(--yellow) }
+.odl a { color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px }
+.odl-dod { display: block; margin-top: 4px; font-size: 14px; color: rgba(255,255,255,.78) }
+.odl-z { margin: 8px 0 0; font-size: 12px; color: rgba(255,255,255,.55) }
+header.top .odl { margin-top: 18px; max-width: 980px }
+@media (max-width: 760px) {
+  .odl { grid-template-columns: 1fr; padding: 18px 16px }
+  .odl-dni li { padding: 8px; font-size: 13px }
+}
+.odl-cele:has(.odl-c + .odl-c) .odl-n b { font-size: clamp(44px, 5.5vw, 60px) }
+
+/* Сторінка «Dla nauczycieli» з оплатою WayForPay (2026-11-13): пункти 01–06 ліворуч, темно-синя картка ціни праворуч */
+.of-uklad { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 34px; align-items: start; padding-block: 22px 40px }
+.of-lista { display: grid; border-top: 1px solid var(--line) }
+.of-p { display: grid; grid-template-columns: 54px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line) }
+.of-n { font-weight: 800; font-size: 22px; color: var(--ochre); line-height: 1.2 }
+.of-p h3 { margin: 0 0 4px; font-size: 19px; font-weight: 800 } .of-p p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55 }
+.of-cena { position: sticky; top: 18px; background: var(--navy); color: #fff; border-radius: 18px; padding: 24px; display: grid; gap: 14px }
+.of-etk { justify-self: start; background: var(--yellow); color: var(--navy); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px }
+.of-kw { display: flex; align-items: baseline; gap: 10px } .of-kw b { font-size: clamp(44px, 6vw, 58px); font-weight: 800; color: var(--yellow); letter-spacing: -.03em; line-height: 1 } .of-kw span { font-weight: 700; color: rgba(255,255,255,.8) }
+.of-cena .of-kup { background: var(--yellow); color: var(--navy); box-shadow: none; font-size: 16px; min-height: 52px; text-decoration: none; width: 100% }
+.of-cena .of-kup:disabled { opacity: .6; cursor: default }
+.of-m { margin: 0; font-size: 14px; color: rgba(255,255,255,.75) }
+.of-link { all: unset; cursor: pointer; color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px }
+.of-info { margin: 0; background: rgba(242,201,76,.14); border-radius: 12px; padding: 10px 12px; font-size: 14.5px; line-height: 1.5 }
+.of-info a { color: #fff; font-weight: 700; text-decoration-color: var(--yellow) }
+.of-war { margin: 4px 0 0; padding: 14px 0 0 18px; border-top: 1px solid rgba(255,255,255,.18); display: grid; gap: 6px; font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,.8) }
+@media (max-width: 900px) { .of-uklad { grid-template-columns: 1fr; gap: 20px } .of-cena { position: static; order: -1 } }
+/* Пакети на /dla-nauczycieli/ (2026-12-07): E8, матура, пакет разом */
+.of-cena { gap: 12px }
+.of-plany { display: grid; gap: 10px }
+.of-plan { position: relative; display: grid; gap: 6px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 14px 16px }
+.of-plan.pol { background: rgba(242,201,76,.12); border-color: var(--yellow) }
+.of-pol { position: absolute; top: -10px; right: 14px; background: var(--yellow); color: var(--navy); font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px }
+.of-pn { font-size: 17px; font-weight: 800 } .of-po { font-size: 13px; color: rgba(255,255,255,.72) }
+.of-plan .of-kw b { font-size: 34px }
+.of-plan .of-kup { min-height: 44px; font-size: 15px }
+.of-plan:not(.pol) .of-kup { background: rgba(255,255,255,.1); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3) }
+.gab-add small { font-weight: 600; opacity: .7 }
+</style><script>(function(){var z;try{z=localStorage.getItem("tryb-ucznia")}catch(e){}if(z!=="e8"&&z!=="mp")return;
+var OK=z==="e8"?["e8","kurs-e8","arkusze","konto","karta-wzorow","test-e8"]:["matura","konto"];
+var dobry=function(p){return /\.(pdf|jpe?g|png)$/i.test(p)||OK.indexOf(p.replace(/^\/+/,"").split("/")[0])>=0};
+var root=new URL(document.querySelector("header.site .logo").getAttribute("href"),location.href);
+var gab=new URL("konto/",root).href;
+if(!dobry(location.pathname))return location.replace(gab);
+document.querySelector("header.site .logo").setAttribute("href",gab);
+function filtr(){document.querySelectorAll("a[href]").forEach(function(a){if(a.dataset.u!==undefined){a.hidden=z!=="e8";return}var u;try{u=new URL(a.href)}catch(e){return}
+if(u.origin!==location.origin||u.pathname===location.pathname)return;if(!dobry(u.pathname))a.hidden=true})}
+filtr();new MutationObserver(filtr).observe(document.documentElement,{childList:true,subtree:true})})();</script>
+
+<main class="arkusz">
+  <h1 class="tytul"><em>Matematyka</em> bez paniki</h1>
   <section class="hero">
-    <span class="fl f1" aria-hidden="true">x²</span><span class="fl f2" aria-hidden="true">π</span><span class="fl f3" aria-hidden="true">√2</span><span class="fl f4" aria-hidden="true">∑</span>
     <div>
-      <span class="kicker">Matematyka bez paniki</span>
-      <h1>Od czego <em>zaczynamy?</em></h1>
-    </div>
-    <div>
-      <p class="lead">Wybierz, do czego się przygotowujesz. Każdy dział ma zadania według tematów i wynik od razu.</p>
+      <span class="kicker">Od czego zaczynamy?</span>
+      <h2>Zadania jak w&nbsp;dobrym <span>podręczniku</span> — z&nbsp;wynikiem od razu</h2>
+      <p class="lead">Wybierz dział i rozwiązuj zadania według tematów. Każde ma odpowiedź, a CKE — oryginalną punktację.</p>
       <div class="hero-b"><a class="p" href="test-e8/">Bezpłatny test E8 →</a><a class="s" href="https://t.me/voloshko_tutor_math" target="_blank" rel="noopener">Zapisz się na zajęcia</a></div>
     </div>
+    <div class="przyklad" aria-label="Przykład">
+      <span class="etk">Przykład</span>
+      <p>Oblicz 15% liczby 240.</p>
+      <div class="krok"><span>Zamieniamy procent na ułamek.</span><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M2 7h26V2l10 8-10 8v-5H2z" fill="#fff" stroke="#1f2a55" stroke-width="1.4"/></svg><span class="m">15% = 0,15</span></div>
+      <div class="krok"><span>Mnożymy przez liczbę.</span><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M2 7h26V2l10 8-10 8v-5H2z" fill="#fff" stroke="#1f2a55" stroke-width="1.4"/></svg><span class="m">0,15 · 240 = 36</span></div>
+      <p><b>Odp.</b> 15% liczby 240 to 36.</p>
+    </div>
   </section>
+
+  <!-- Відлік до іспитів (Ірина, 2026-11-13). Дати — комунікати CKE від 20.08.2026 (E8: 10/11/12.05.2027, wyniki 6.07;
+     matura: polski 4.05, matematyka podst. 5.05, rozsz. 11.05, wyniki 9.07.2027). На новий рік змінити ODL_CFG у build.py.
+     build.py вставляє цей файл на місце мітки ODLICZANIE і підставляє конфіг замість /*ODL*/ (головна, /e8/, /matura/). -->
+<section class="odl" id="odl" aria-label="Odliczanie do egzaminu" hidden>
+  <div class="odl-l">
+    <span class="etk" id="odl-etk"></span>
+    <div class="odl-cele" id="odl-cele"></div>
+  </div>
+  <div class="odl-r">
+    <ol class="odl-dni" id="odl-lista"></ol>
+    <p class="odl-plan" id="odl-plan"></p>
+    <p class="odl-z" id="odl-z"></p>
+  </div>
+</section>
+<script>
+(() => {
+  const C = {"etk": "Do egzaminu ósmoklasisty", "cele": [{"n": "Matematyka", "d": "2027-05-11", "opis": "wtorek, 11 maja 2027, godz. 9:00"}], "lista": [["pon 10.05", "Język polski", 0], ["wt 11.05", "Matematyka", 1], ["śr 12.05", "Język obcy", 0]], "wyniki": ["2027-07-06", "6 lipca 2027"], "tematy": 31, "ark": "arkusze/", "start": "e8/#t=Cyfry%2C%20podzielno%C5%9B%C4%87%20i%20zaokr%C4%85glanie%20liczb", "dodatek": [["Matura podstawowa", "2027-05-05", "matura/"], ["Matura rozszerzona", "2027-05-11", ""]]}, el = document.getElementById("odl"); if (!C || !el) return;
+  const $ = id => document.getElementById(id);
+  const pl = (n, a, b, c) => n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? b : c;
+  // календарні дні за варшавським часом: сьогодні не рахуємо, день іспиту — рахуємо
+  const dzis = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Warsaw" })); dzis.setHours(0, 0, 0, 0);
+  const ile = d => { const [r, m, dd] = d.split("-").map(Number); return Math.round((new Date(r, m - 1, dd) - dzis) / 864e5); };
+  const cele = C.cele.filter(c => ile(c.d) >= 0);
+  $("odl-etk").textContent = C.etk;
+  $("odl-lista").innerHTML = C.lista.map(([k, n, w]) => `<li${w ? ' class="mat"' : ""}><span>${k}</span>${n}</li>`).join("");
+  $("odl-z").textContent = "Terminy według komunikatu CKE · wyniki " + C.wyniki[1];
+  if (cele.length) {
+    $("odl-cele").innerHTML = cele.map(c => { const n = ile(c.d);
+      return `<div class="odl-c"><div class="odl-n">${n ? `<b>${n}</b><span>${pl(n, "dzień", "dni", "dni")}</span>` : `<b>Dziś</b><span>Powodzenia!</span>`}</div><p class="odl-m">${c.n}: ${c.opis}</p></div>`; }).join("");
+    const tyg = Math.floor(ile(cele[0].d) / 7);
+    if (C.tematy && tyg >= 1) { const t = Math.max(1, Math.ceil(C.tematy / tyg));
+      $("odl-plan").innerHTML = `To ${tyg} ${pl(tyg, "tydzień", "tygodnie", "tygodni")}. Wystarczy <b>${t} ${pl(t, "temat", "tematy", "tematów")} w tygodniu</b>, żeby powtórzyć wszystkie ${C.tematy}.` + (C.start ? ` <a href="${C.start}">Zacznij od pierwszego →</a>` : "");
+    } else if (C.ark) $("odl-plan").innerHTML = `Ostatnia prosta! Rozwiąż jeszcze jeden <a href="${C.ark}">arkusz CKE →</a>`;
+    if (C.dodatek) $("odl-plan").insertAdjacentHTML("beforeend", `<span class="odl-dod">${C.dodatek.map(([n, d, link]) => { const x = ile(d); return x >= 0 ? `${link ? `<a href="${link}">${n}</a>` : n}: za ${x} ${pl(x, "dzień", "dni", "dni")}` : ""; }).filter(Boolean).join(" · ")}</span>`);
+    el.hidden = false;
+  } else if (ile(C.wyniki[0]) >= 0) {
+    $("odl-cele").innerHTML = `<div class="odl-c"><div class="odl-n"><b>${C.wyniki[1].split(" ").slice(0, 2).join(" ")}</b></div><p class="odl-m">Egzamin za nami. Wyniki: ${C.wyniki[1]}.</p></div>`;
+    el.hidden = false;
+  }
+})();
+</script>
+
 
   <div class="szukaj" role="search">
     <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -326,26 +516,32 @@ header.site { view-transition-name: menu; }
     <div class="szybkie"><button type="button">Procenty</button><button type="button">Potęgi</button><button type="button">Pierwiastki</button><button type="button">Równania</button><button type="button">Pola figur</button><button type="button">Prawdopodobieństwo</button></div>
   </div>
 
-  <nav class="bento" aria-label="Działy">
-    <a class="k w3 glowna" href="e8/"><span class="num" aria-hidden="true">8</span><span class="ic" aria-hidden="true">8</span><b>Egzamin ósmo&shy;klasisty</b><small>31 tematów · 596 zadań · 22 arkuszy CKE</small></a>
-    <a class="k w3" href="matura/"><span class="ic i-coral" aria-hidden="true">√</span><b>Matura podstawowa</b><small>5 tematów · 148 zadań maturalnych</small></a>
-    <a class="k w2 half" href="test-e8/"><span class="ic i-blue" aria-hidden="true">✓</span><b>Test E8</b><small>21 zadań · 125 min · za darmo</small></a>
-    <a class="k w2 half" href="trenazery/"><span class="ic i-mint" aria-hidden="true">▶</span><b>Trenażery</b><small>Gry, sprinty i testy</small></a>
-    <a class="k w2" href="materialy/"><span class="ic i-lav" aria-hidden="true">π</span><b>Materiały do lekcji</b><small>Liceum i technikum · 8 materiałów</small></a>
-    <div class="k w2 half wk"><span class="badge">wkrótce</span><span class="ic i-grey" aria-hidden="true">∫</span><b>Matura rozszerzona</b><small>Zadania według tematów</small></div>
-    <div class="k w4 half wk"><span class="badge">wkrótce</span><span class="ic i-grey" aria-hidden="true">◉</span><b>Webinary</b><small>Dla uczniów i nauczycieli</small></div>
-  </nav>
+  <section class="dzialy" aria-label="Działy">
+    <h2>Wybierz dział</h2>
+    <div class="poz"><span class="nr">1.</span><div><h3><a href="e8/">Egzamin ósmoklasisty</a><span class="metka">CKE</span></h3><p>31 tematów · 667 zadań · 22 arkuszy CKE</p>
+      <div class="pod"><a href="e8/"><i>a)</i> zadania według tematów</a><a href="arkusze/"><i>b)</i> arkusze CKE</a><a href="karta-wzorow/"><i>c)</i> karta wzorów</a></div></div></div>
+    <div class="poz"><span class="nr">2.</span><div><h3><a href="matura/">Matura podstawowa</a></h3><p>34 tematów · 1008 zadań maturalnych</p>
+      </div></div>
+    <div class="poz"><span class="nr">3.</span><div><h3><a href="konspekty/">Konspekty</a><span class="metka">PDF</span></h3><p>Teoria, przykłady i zadania do nauki — otwórz albo pobierz.</p>
+      <div class="pod"><a href="konspekty/#rozszerzona"><i>a)</i> matura rozszerzona: dowody w geometrii</a></div></div></div>
+    <div class="poz"><span class="nr">4.</span><div><h3><a href="test-e8/">Test E8</a></h3><p>21 zadań · 125 minut · za darmo. Sprawdź, na ile punktów jesteś gotowy.</p></div></div>
+    <div class="poz"><span class="nr">5.</span><div><h3><a href="trenazery/">Trenażery</a></h3><p>Gry, sprinty i testy — krótkie powtórki na 5 minut.</p></div></div>
+    <div class="poz"><span class="nr">6.</span><div><h3><a href="materialy/">Materiały do lekcji</a></h3><p>Karty pracy, kartkówki i słowniczki PL–UA według klas · 9 materiałów.</p></div></div>
+    <div class="poz wkr"><span class="nr">7.</span><div><h3>Matura rozszerzona<span class="metka wk">wkrótce</span></h3><p>Zadania według tematów.</p></div></div>
+    <div class="poz wkr"><span class="nr">8.</span><div><h3>Webinary<span class="metka wk">wkrótce</span></h3><p>Dla uczniów i nauczycieli.</p></div></div>
+  </section>
 
-  <a class="poznaj" href="o-mnie/"><img src="o-mnie/iryna.jpg" alt="Iryna Voloshko" width="150" height="150" loading="lazy"><span><small>Kto uczy</small><b>Iryna Voloshko</b><p>5 lat z polskim programem · E8, matura i studia · lekcje online po 55 minut</p></span><span class="go">Poznaj mnie →</span></a>
-
-  <div class="cta"><b>Chcesz przerobić wszystko ze mną?</b><span class="cta-b"><a class="jasny" href="o-mnie/">O mnie</a><a href="https://t.me/voloshko_tutor_math" target="_blank" rel="noopener">Napisz na Telegramie →</a></span></div>
+  <div class="dwie">
+    <a class="kto" href="o-mnie/"><span class="etk">Kto uczy</span><img src="o-mnie/iryna.jpg" alt="Iryna Voloshko" width="120" height="140" loading="lazy"><span><b>Iryna Voloshko</b><p>5 lat z polskim programem · E8, matura i studia · lekcje online po 55 minut</p><span class="go">Poznaj mnie →</span></span></a>
+    <div class="razem"><span class="etk">Powtórz ze mną</span><p>Chcesz przerobić wszystko razem? Napisz — ustalimy plan do egzaminu.</p><a href="https://t.me/voloshko_tutor_math" target="_blank" rel="noopener">Napisz na Telegramie →</a><a class="jasny" href="o-mnie/">O mnie</a></div>
+  </div>
 </main>
 
 <footer><div class="in2"><span>© Voloshko Iryna</span><a href="dla-nauczycieli/">Dla nauczycieli: gabinet z subskrypcją</a><a href="https://t.me/voloshko_tutor_math" target="_blank" rel="noopener">Telegram · voloshko_tutor_math</a><a href="https://www.instagram.com/iryna.voloshko/" target="_blank" rel="noopener">Instagram · iryna.voloshko</a></div></footer>
 <script>
 // пошук: теми E8 і матури, аркуші, тренажери, матеріали; без діакритики й регістру
 (() => {
-  const DANE = [{"t": "Cyfry, podzielność i zaokrąglanie liczb", "s": "E8 · temat 1 · 26 zadań", "u": "e8/#temat=Cyfry%2C%20podzielno%C5%9B%C4%87%20i%20zaokr%C4%85glanie%20liczb"}, {"t": "Oś liczbowa", "s": "E8 · temat 2 · 15 zadań", "u": "e8/#temat=O%C5%9B%20liczbowa"}, {"t": "Działania na ułamkach", "s": "E8 · temat 3 · 25 zadań", "u": "e8/#temat=Dzia%C5%82ania%20na%20u%C5%82amkach"}, {"t": "Procenty", "s": "E8 · temat 4 · 30 zadań", "u": "e8/#temat=Procenty"}, {"t": "Sprzedaż, ceny, rabaty, zniżki", "s": "E8 · temat 5 · 8 zadań", "u": "e8/#temat=Sprzeda%C5%BC%2C%20ceny%2C%20rabaty%2C%20zni%C5%BCki"}, {"t": "Potęgi", "s": "E8 · temat 6 · 30 zadań", "u": "e8/#temat=Pot%C4%99gi"}, {"t": "Pierwiastki", "s": "E8 · temat 7 · 24 zadań", "u": "e8/#temat=Pierwiastki"}, {"t": "Wyrażenia algebraiczne", "s": "E8 · temat 8 · 25 zadań", "u": "e8/#temat=Wyra%C5%BCenia%20algebraiczne"}, {"t": "Wyrażenia algebraiczne na rysunkach", "s": "E8 · temat 9 · 10 zadań", "u": "e8/#temat=Wyra%C5%BCenia%20algebraiczne%20na%20rysunkach"}, {"t": "Obliczanie wartości, przekształcanie i interpretowanie wzorów", "s": "E8 · temat 10 · 13 zadań", "u": "e8/#temat=Obliczanie%20warto%C5%9Bci%2C%20przekszta%C5%82canie%20i%20interpretowanie%20wzor%C3%B3w"}, {"t": "Równania liniowe", "s": "E8 · temat 11 · 3 zadań", "u": "e8/#temat=R%C3%B3wnania%20liniowe"}, {"t": "Zadania tekstowe", "s": "E8 · temat 12 · 35 zadań", "u": "e8/#temat=Zadania%20tekstowe"}, {"t": "Podział proporcjonalny", "s": "E8 · temat 13 · 11 zadań", "u": "e8/#temat=Podzia%C5%82%20proporcjonalny"}, {"t": "Prędkość, droga, czas", "s": "E8 · temat 14 · 27 zadań", "u": "e8/#temat=Pr%C4%99dko%C5%9B%C4%87%2C%20droga%2C%20czas"}, {"t": "Odkrywanie reguł i związków liczbowych", "s": "E8 · temat 15 · 9 zadań", "u": "e8/#temat=Odkrywanie%20regu%C5%82%20i%20zwi%C4%85zk%C3%B3w%20liczbowych"}, {"t": "Układ współrzędnych", "s": "E8 · temat 16 · 12 zadań", "u": "e8/#temat=Uk%C5%82ad%20wsp%C3%B3%C5%82rz%C4%99dnych"}, {"t": "Kąty w figurach", "s": "E8 · temat 17 · 25 zadań", "u": "e8/#temat=K%C4%85ty%20w%20figurach"}, {"t": "Długości w figurach", "s": "E8 · temat 18 · 16 zadań", "u": "e8/#temat=D%C5%82ugo%C5%9Bci%20w%20figurach"}, {"t": "Obwody figur", "s": "E8 · temat 19 · 19 zadań", "u": "e8/#temat=Obwody%20figur"}, {"t": "Pola figur", "s": "E8 · temat 20 · 39 zadań", "u": "e8/#temat=Pola%20figur"}, {"t": "Długości przedmiotów i odległości w terenie", "s": "E8 · temat 21 · 5 zadań", "u": "e8/#temat=D%C5%82ugo%C5%9Bci%20przedmiot%C3%B3w%20i%20odleg%C5%82o%C5%9Bci%20w%20terenie"}, {"t": "Udowodnij, uzasadnij, wykaż na płaszczyźnie", "s": "E8 · temat 22 · 7 zadań", "u": "e8/#temat=Udowodnij%2C%20uzasadnij%2C%20wyka%C5%BC%20na%20p%C5%82aszczy%C5%BAnie"}, {"t": "Sześcian, prostopadłościan", "s": "E8 · temat 23 · 31 zadań", "u": "e8/#temat=Sze%C5%9Bcian%2C%20prostopad%C5%82o%C5%9Bcian"}, {"t": "Graniastosłup, ostrosłup", "s": "E8 · temat 24 · 34 zadań", "u": "e8/#temat=Graniastos%C5%82up%2C%20ostros%C5%82up"}, {"t": "Odczytywanie danych z tabel, wykresów, diagramów", "s": "E8 · temat 25 · 36 zadań", "u": "e8/#temat=Odczytywanie%20danych%20z%20tabel%2C%20wykres%C3%B3w%2C%20diagram%C3%B3w"}, {"t": "Średnia arytmetyczna", "s": "E8 · temat 26 · 15 zadań", "u": "e8/#temat=%C5%9Arednia%20arytmetyczna"}, {"t": "Liczenie obiektów lub sytuacji o danych właściwościach", "s": "E8 · temat 27 · 23 zadań", "u": "e8/#temat=Liczenie%20obiekt%C3%B3w%20lub%20sytuacji%20o%20danych%20w%C5%82a%C5%9Bciwo%C5%9Bciach"}, {"t": "Prawdopodobieństwo", "s": "E8 · temat 28 · 21 zadań", "u": "e8/#temat=Prawdopodobie%C5%84stwo"}, {"t": "Godziny, minuty i sekundy", "s": "E8 · temat 29 · 9 zadań", "u": "e8/#temat=Godziny%2C%20minuty%20i%20sekundy"}, {"t": "Dni, tygodnie, miesiące", "s": "E8 · temat 30 · 5 zadań", "u": "e8/#temat=Dni%2C%20tygodnie%2C%20miesi%C4%85ce"}, {"t": "Różne", "s": "E8 · temat 31 · 8 zadań", "u": "e8/#temat=R%C3%B3%C5%BCne"}, {"t": "Procenty", "s": "Matura podstawowa · 45 zadań", "u": "matura/#temat=Procenty"}, {"t": "Potęgi i pierwiastki", "s": "Matura podstawowa · 78 zadań", "u": "matura/#temat=Pot%C4%99gi%20i%20pierwiastki"}, {"t": "Wartość bezwzględna", "s": "Matura podstawowa · 12 zadań", "u": "matura/#temat=Warto%C5%9B%C4%87%20bezwzgl%C4%99dna"}, {"t": "Błąd względny i bezwzględny", "s": "Matura podstawowa · 5 zadań", "u": "matura/#temat=B%C5%82%C4%85d%20wzgl%C4%99dny%20i%20bezwzgl%C4%99dny"}, {"t": "Kapitalizacja odsetek", "s": "Matura podstawowa · 8 zadań", "u": "matura/#temat=Kapitalizacja%20odsetek"}, {"t": "Arkusz czerwiec 2026", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#czerwiec-2026"}, {"t": "Arkusz maj 2026", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#maj-2026"}, {"t": "Arkusz styczeń 2026", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#styczen-2026"}, {"t": "Arkusz czerwiec 2025", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#czerwiec-2025"}, {"t": "Arkusz maj 2025", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#maj-2025"}, {"t": "Arkusz grudzień 2024", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#grudzien-2024"}, {"t": "Arkusz czerwiec 2024", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#czerwiec-2024"}, {"t": "Arkusz maj 2024", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#maj-2024"}, {"t": "Arkusz czerwiec 2023", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#czerwiec-2023"}, {"t": "Arkusz maj 2023", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#maj-2023"}, {"t": "Arkusz czerwiec 2022", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#czerwiec-2022"}, {"t": "Arkusz maj 2022", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#maj-2022"}, {"t": "Arkusz czerwiec 2021", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#czerwiec-2021"}, {"t": "Arkusz maj 2021", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#maj-2021"}, {"t": "Arkusz marzec 2021", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#marzec-2021"}, {"t": "Arkusz czerwiec 2020", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#czerwiec-2020"}, {"t": "Arkusz kwiecień 2020", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#kwiecien-2020"}, {"t": "Arkusz marzec 2020", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#marzec-2020"}, {"t": "Arkusz czerwiec 2019", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#czerwiec-2019"}, {"t": "Arkusz kwiecień 2019", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#kwiecien-2019"}, {"t": "Arkusz grudzień 2018", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#grudzien-2018"}, {"t": "Arkusz grudzień 2017", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#grudzien-2017"}, {"t": "Rajd Miarki", "s": "Trenażer · Jednostki długości: zamiana w prawo i w lewo", "u": "trenazery/rajd-miarki/"}, {"t": "Wyrażenia dwumianowane", "s": "Trenażer · 3,2 m = 3 m 20 cm i z powrotem · klasa 5", "u": "trenazery/wyrazenia-dwumianowane/"}, {"t": "Liczbowe łowy", "s": "Trenażer · Wielokrotności, dzielniki, cechy podzielności · klasa 5", "u": "trenazery/liczbowe-lowy/"}, {"t": "Ułamki na osi", "s": "Trenażer · Oś liczbowa, porównywanie, kolejność, dodawanie", "u": "trenazery/ulamki-na-osi/"}, {"t": "Rozgrzewka z potęg", "s": "Trenażer · Potęgi, pierwiastki i ułamki na start lekcji", "u": "trenazery/rozgrzewka-z-poteg/"}, {"t": "Pierwiastki", "s": "Trenażer · Trening ósmoklasisty · klasa 8", "u": "trenazery/pierwiastki/"}, {"t": "Wyrażenia i równania", "s": "Trenażer · Redukcja, nawiasy, wartość, równania, proporcje · PL/UA", "u": "trenazery/wyrazenia-i-rownania/"}, {"t": "Detektyw figur", "s": "Trenażer · Własności trójkątów i czworokątów, kąty, pola · słowniczek PL–UA", "u": "trenazery/detektyw-figur/"}, {"t": "Test wzorów figur E8", "s": "Trenażer · Czy znasz wzory z karty wzorów? Bez liczenia", "u": "trenazery/test-wzorow-figur/"}, {"t": "Szlak Wzorów E8", "s": "Trenażer · 10 odcinków jak na karcie wzorów, po 8 zadań", "u": "trenazery/szlak-wzorow/"}, {"t": "Ostrosłupy w 3D", "s": "Trenażer · Model do tablicy: obracaj, rozkładaj siatkę", "u": "trenazery/ostroslupy-3d/"}, {"t": "Ostrosłupowy sprint", "s": "Trenażer · 60 sekund na ostrosłupy · kartkówka", "u": "trenazery/ostroslupowy-sprint/"}, {"t": "Wzory skróconego mnożenia", "s": "Trenażer · Trening · klasa 1 liceum", "u": "trenazery/wzory-skroconego-mnozenia/"}, {"t": "Potęgowy sprint", "s": "Trenażer · 60 sekund na potęgi · matura podstawowa", "u": "trenazery/potegowy-sprint/"}, {"t": "Polowy sprint", "s": "Trenażer · 60 sekund na pola figur · matura", "u": "trenazery/polowy-sprint/"}, {"t": "Znajdź błąd w dowodzie", "s": "Trenażer · Bądź w jury: co jest nie tak z rozwiązaniem? · OMJ", "u": "trenazery/znajdz-blad-w-dowodzie/"}, {"t": "Lekcja próbna – powtórzenie z klasy 1 (z przypomnieniem i przykładami)", "s": "Materiał do lekcji · Liczby ujemne, ułamki, potęgi, pierwiastki, logarytmy, procenty, funkcja liniowa i kwadratowa", "u": "materialy/"}, {"t": "Lekcja próbna – powtórzenie z klasy 1 (tylko zadania)", "s": "Materiał do lekcji · Ta sama lekcja diagnostyczna, wersja bez teorii, z miejscem na rozwiązania", "u": "materialy/"}, {"t": "Działania na potęgach – kartkówka, grupa B", "s": "Materiał do lekcji · Poziom podstawowy. Potęgi o wykładniku całkowitym i wymiernym: obliczanie i upraszczanie wyrażeń", "u": "materialy/"}, {"t": "Przekątna kwadratu. Wysokość trójkąta równobocznego", "s": "Materiał do lekcji · Rozgrzewka z pierwiastków, wzory d = a√2 i h = a√3/2, pole trójkąta równobocznego, figury złożone", "u": "materialy/"}, {"t": "Proporcje", "s": "Materiał do lekcji · Rozgrzewka z równań i skracania ułamków, co to jest proporcja, równania w postaci proporcji", "u": "materialy/"}, {"t": "Wielkości wprost proporcjonalne", "s": "Materiał do lekcji · Co to są wielkości wprost proporcjonalne, zadania tekstowe z proporcją, zastosowania", "u": "materialy/"}, {"t": "Trójkąty o kątach 90°, 45°, 45° oraz 90°, 30°, 60°", "s": "Materiał do lekcji · Rozgrzewka z pierwiastków, boki trójkątów 45-45-90 i 30-60-90, figury złożone", "u": "materialy/"}, {"t": "Logarytmy: suma, różnica i liczba przed logarytmem", "s": "Materiał do lekcji · Powtórka z potęg i pierwiastków, definicja logarytmu, suma i różnica logarytmów, zadania maturalne", "u": "materialy/"}], q = document.getElementById("q"), out = document.getElementById("wyniki");
+  const DANE = [{"t": "Cyfry, podzielność i zaokrąglanie liczb", "s": "E8 · temat 1 · 26 zadań", "u": "e8/#temat=Cyfry%2C%20podzielno%C5%9B%C4%87%20i%20zaokr%C4%85glanie%20liczb"}, {"t": "Oś liczbowa", "s": "E8 · temat 2 · 15 zadań", "u": "e8/#temat=O%C5%9B%20liczbowa"}, {"t": "Działania na ułamkach", "s": "E8 · temat 3 · 25 zadań", "u": "e8/#temat=Dzia%C5%82ania%20na%20u%C5%82amkach"}, {"t": "Procenty", "s": "E8 · temat 4 · 32 zadań", "u": "e8/#temat=Procenty"}, {"t": "Sprzedaż, ceny, rabaty, zniżki", "s": "E8 · temat 5 · 8 zadań", "u": "e8/#temat=Sprzeda%C5%BC%2C%20ceny%2C%20rabaty%2C%20zni%C5%BCki"}, {"t": "Potęgi", "s": "E8 · temat 6 · 30 zadań", "u": "e8/#temat=Pot%C4%99gi"}, {"t": "Pierwiastki", "s": "E8 · temat 7 · 24 zadań", "u": "e8/#temat=Pierwiastki"}, {"t": "Wyrażenia algebraiczne", "s": "E8 · temat 8 · 25 zadań", "u": "e8/#temat=Wyra%C5%BCenia%20algebraiczne"}, {"t": "Wyrażenia algebraiczne na rysunkach", "s": "E8 · temat 9 · 10 zadań", "u": "e8/#temat=Wyra%C5%BCenia%20algebraiczne%20na%20rysunkach"}, {"t": "Obliczanie wartości, przekształcanie i interpretowanie wzorów", "s": "E8 · temat 10 · 13 zadań", "u": "e8/#temat=Obliczanie%20warto%C5%9Bci%2C%20przekszta%C5%82canie%20i%20interpretowanie%20wzor%C3%B3w"}, {"t": "Równania liniowe", "s": "E8 · temat 11 · 3 zadań", "u": "e8/#temat=R%C3%B3wnania%20liniowe"}, {"t": "Zadania tekstowe", "s": "E8 · temat 12 · 35 zadań", "u": "e8/#temat=Zadania%20tekstowe"}, {"t": "Podział proporcjonalny", "s": "E8 · temat 13 · 12 zadań", "u": "e8/#temat=Podzia%C5%82%20proporcjonalny"}, {"t": "Prędkość, droga, czas", "s": "E8 · temat 14 · 27 zadań", "u": "e8/#temat=Pr%C4%99dko%C5%9B%C4%87%2C%20droga%2C%20czas"}, {"t": "Odkrywanie reguł i związków liczbowych", "s": "E8 · temat 15 · 9 zadań", "u": "e8/#temat=Odkrywanie%20regu%C5%82%20i%20zwi%C4%85zk%C3%B3w%20liczbowych"}, {"t": "Układ współrzędnych", "s": "E8 · temat 16 · 16 zadań", "u": "e8/#temat=Uk%C5%82ad%20wsp%C3%B3%C5%82rz%C4%99dnych"}, {"t": "Kąty w figurach", "s": "E8 · temat 17 · 25 zadań", "u": "e8/#temat=K%C4%85ty%20w%20figurach"}, {"t": "Długości w figurach", "s": "E8 · temat 18 · 21 zadań", "u": "e8/#temat=D%C5%82ugo%C5%9Bci%20w%20figurach"}, {"t": "Obwody figur", "s": "E8 · temat 19 · 22 zadań", "u": "e8/#temat=Obwody%20figur"}, {"t": "Pola figur", "s": "E8 · temat 20 · 95 zadań", "u": "e8/#temat=Pola%20figur"}, {"t": "Długości przedmiotów i odległości w terenie", "s": "E8 · temat 21 · 5 zadań", "u": "e8/#temat=D%C5%82ugo%C5%9Bci%20przedmiot%C3%B3w%20i%20odleg%C5%82o%C5%9Bci%20w%20terenie"}, {"t": "Udowodnij, uzasadnij, wykaż na płaszczyźnie", "s": "E8 · temat 22 · 7 zadań", "u": "e8/#temat=Udowodnij%2C%20uzasadnij%2C%20wyka%C5%BC%20na%20p%C5%82aszczy%C5%BAnie"}, {"t": "Sześcian, prostopadłościan", "s": "E8 · temat 23 · 31 zadań", "u": "e8/#temat=Sze%C5%9Bcian%2C%20prostopad%C5%82o%C5%9Bcian"}, {"t": "Graniastosłup, ostrosłup", "s": "E8 · temat 24 · 34 zadań", "u": "e8/#temat=Graniastos%C5%82up%2C%20ostros%C5%82up"}, {"t": "Odczytywanie danych z tabel, wykresów, diagramów", "s": "E8 · temat 25 · 36 zadań", "u": "e8/#temat=Odczytywanie%20danych%20z%20tabel%2C%20wykres%C3%B3w%2C%20diagram%C3%B3w"}, {"t": "Średnia arytmetyczna", "s": "E8 · temat 26 · 15 zadań", "u": "e8/#temat=%C5%9Arednia%20arytmetyczna"}, {"t": "Liczenie obiektów lub sytuacji o danych właściwościach", "s": "E8 · temat 27 · 23 zadań", "u": "e8/#temat=Liczenie%20obiekt%C3%B3w%20lub%20sytuacji%20o%20danych%20w%C5%82a%C5%9Bciwo%C5%9Bciach"}, {"t": "Prawdopodobieństwo", "s": "E8 · temat 28 · 21 zadań", "u": "e8/#temat=Prawdopodobie%C5%84stwo"}, {"t": "Godziny, minuty i sekundy", "s": "E8 · temat 29 · 9 zadań", "u": "e8/#temat=Godziny%2C%20minuty%20i%20sekundy"}, {"t": "Dni, tygodnie, miesiące", "s": "E8 · temat 30 · 5 zadań", "u": "e8/#temat=Dni%2C%20tygodnie%2C%20miesi%C4%85ce"}, {"t": "Różne", "s": "E8 · temat 31 · 8 zadań", "u": "e8/#temat=R%C3%B3%C5%BCne"}, {"t": "Procenty", "s": "Matura podstawowa · 45 zadań", "u": "matura/#temat=Procenty"}, {"t": "Potęgi i pierwiastki", "s": "Matura podstawowa · 78 zadań", "u": "matura/#temat=Pot%C4%99gi%20i%20pierwiastki"}, {"t": "Wyrażenia algebraiczne i wzory skróconego mnożenia", "s": "Matura podstawowa · 49 zadań", "u": "matura/#temat=Wyra%C5%BCenia%20algebraiczne%20i%20wzory%20skr%C3%B3conego%20mno%C5%BCenia"}, {"t": "Wartość bezwzględna", "s": "Matura podstawowa · 12 zadań", "u": "matura/#temat=Warto%C5%9B%C4%87%20bezwzgl%C4%99dna"}, {"t": "Błąd względny i bezwzględny", "s": "Matura podstawowa · 5 zadań", "u": "matura/#temat=B%C5%82%C4%85d%20wzgl%C4%99dny%20i%20bezwzgl%C4%99dny"}, {"t": "Kapitalizacja odsetek", "s": "Matura podstawowa · 8 zadań", "u": "matura/#temat=Kapitalizacja%20odsetek"}, {"t": "Proporcjonalność prosta i odwrotna", "s": "Matura podstawowa · 5 zadań", "u": "matura/#temat=Proporcjonalno%C5%9B%C4%87%20prosta%20i%20odwrotna"}, {"t": "Własności funkcji", "s": "Matura podstawowa · 40 zadań", "u": "matura/#temat=W%C5%82asno%C5%9Bci%20funkcji"}, {"t": "Przesuwanie wykresu funkcji", "s": "Matura podstawowa · 13 zadań", "u": "matura/#temat=Przesuwanie%20wykresu%20funkcji"}, {"t": "Własności funkcji liniowej na podstawie wzoru", "s": "Matura podstawowa · 32 zadań", "u": "matura/#temat=W%C5%82asno%C5%9Bci%20funkcji%20liniowej%20na%20podstawie%20wzoru"}, {"t": "Własności funkcji liniowej na podstawie wykresu", "s": "Matura podstawowa · 18 zadań", "u": "matura/#temat=W%C5%82asno%C5%9Bci%20funkcji%20liniowej%20na%20podstawie%20wykresu"}, {"t": "Funkcja liniowa z parametrem", "s": "Matura podstawowa · 26 zadań", "u": "matura/#temat=Funkcja%20liniowa%20z%20parametrem"}, {"t": "Proste równoległe", "s": "Matura podstawowa · 24 zadań", "u": "matura/#temat=Proste%20r%C3%B3wnoleg%C5%82e"}, {"t": "Proste prostopadłe", "s": "Matura podstawowa · 24 zadań", "u": "matura/#temat=Proste%20prostopad%C5%82e"}, {"t": "Równania i nierówności liniowe", "s": "Matura podstawowa · 34 zadań", "u": "matura/#temat=R%C3%B3wnania%20i%20nier%C3%B3wno%C5%9Bci%20liniowe"}, {"t": "Układy równań liniowych", "s": "Matura podstawowa · 31 zadań", "u": "matura/#temat=Uk%C5%82ady%20r%C3%B3wna%C5%84%20liniowych"}, {"t": "Funkcja kwadratowa", "s": "Matura podstawowa · 97 zadań", "u": "matura/#temat=Funkcja%20kwadratowa"}, {"t": "Praktyczne zastosowanie funkcji kwadratowej", "s": "Matura podstawowa · 6 zadań", "u": "matura/#temat=Praktyczne%20zastosowanie%20funkcji%20kwadratowej"}, {"t": "Równania kwadratowe i wyższych stopni", "s": "Matura podstawowa · 7 zadań", "u": "matura/#temat=R%C3%B3wnania%20kwadratowe%20i%20wy%C5%BCszych%20stopni"}, {"t": "Nierówności kwadratowe", "s": "Matura podstawowa · 12 zadań", "u": "matura/#temat=Nier%C3%B3wno%C5%9Bci%20kwadratowe"}, {"t": "Równania z iloczynem nawiasów", "s": "Matura podstawowa · 24 zadań", "u": "matura/#temat=R%C3%B3wnania%20z%20iloczynem%20nawias%C3%B3w"}, {"t": "Wielomiany", "s": "Matura podstawowa · 16 zadań", "u": "matura/#temat=Wielomiany"}, {"t": "Funkcja wymierna", "s": "Matura podstawowa · 13 zadań", "u": "matura/#temat=Funkcja%20wymierna"}, {"t": "Równania wymierne", "s": "Matura podstawowa · 16 zadań", "u": "matura/#temat=R%C3%B3wnania%20wymierne"}, {"t": "Funkcja wykładnicza", "s": "Matura podstawowa · 9 zadań", "u": "matura/#temat=Funkcja%20wyk%C5%82adnicza"}, {"t": "Logarytmy", "s": "Matura podstawowa · 63 zadań", "u": "matura/#temat=Logarytmy"}, {"t": "Wzór ogólny ciągu", "s": "Matura podstawowa · 32 zadań", "u": "matura/#temat=Wz%C3%B3r%20og%C3%B3lny%20ci%C4%85gu"}, {"t": "Ciąg arytmetyczny", "s": "Matura podstawowa · 57 zadań", "u": "matura/#temat=Ci%C4%85g%20arytmetyczny"}, {"t": "Ciąg geometryczny", "s": "Matura podstawowa · 58 zadań", "u": "matura/#temat=Ci%C4%85g%20geometryczny"}, {"t": "Definicje funkcji trygonometrycznych", "s": "Matura podstawowa · 5 zadań", "u": "matura/#temat=Definicje%20funkcji%20trygonometrycznych"}, {"t": "Sinus, cosinus i tangens w trójkącie prostokątnym", "s": "Matura podstawowa · 25 zadań", "u": "matura/#temat=Sinus%2C%20cosinus%20i%20tangens%20w%20tr%C3%B3jk%C4%85cie%20prostok%C4%85tnym"}, {"t": "Związki pomiędzy funkcjami trygonometrycznymi", "s": "Matura podstawowa · 56 zadań", "u": "matura/#temat=Zwi%C4%85zki%20pomi%C4%99dzy%20funkcjami%20trygonometrycznymi"}, {"t": "Wierzchołki, kąty, przekątne figur na płaszczyźnie", "s": "Matura podstawowa · 12 zadań", "u": "matura/#temat=Wierzcho%C5%82ki%2C%20k%C4%85ty%2C%20przek%C4%85tne%20figur%20na%20p%C5%82aszczy%C5%BAnie"}, {"t": "Kąty w okręgu", "s": "Matura podstawowa · 56 zadań", "u": "matura/#temat=K%C4%85ty%20w%20okr%C4%99gu"}, {"t": "Arkusz czerwiec 2026", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#czerwiec-2026"}, {"t": "Arkusz maj 2026", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#maj-2026"}, {"t": "Arkusz styczeń 2026", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#styczen-2026"}, {"t": "Arkusz czerwiec 2025", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#czerwiec-2025"}, {"t": "Arkusz maj 2025", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#maj-2025"}, {"t": "Arkusz grudzień 2024", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#grudzien-2024"}, {"t": "Arkusz czerwiec 2024", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#czerwiec-2024"}, {"t": "Arkusz maj 2024", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#maj-2024"}, {"t": "Arkusz czerwiec 2023", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#czerwiec-2023"}, {"t": "Arkusz maj 2023", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#maj-2023"}, {"t": "Arkusz czerwiec 2022", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#czerwiec-2022"}, {"t": "Arkusz maj 2022", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#maj-2022"}, {"t": "Arkusz czerwiec 2021", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#czerwiec-2021"}, {"t": "Arkusz maj 2021", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#maj-2021"}, {"t": "Arkusz marzec 2021", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#marzec-2021"}, {"t": "Arkusz czerwiec 2020", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#czerwiec-2020"}, {"t": "Arkusz kwiecień 2020", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#kwiecien-2020"}, {"t": "Arkusz marzec 2020", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#marzec-2020"}, {"t": "Arkusz czerwiec 2019", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#czerwiec-2019"}, {"t": "Arkusz kwiecień 2019", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#kwiecien-2019"}, {"t": "Arkusz grudzień 2018", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#grudzien-2018"}, {"t": "Arkusz grudzień 2017", "s": "Arkusz egzaminacyjny E8", "u": "arkusze/#grudzien-2017"}, {"t": "Rajd Miarki", "s": "Trenażer · Jednostki długości: zamiana w prawo i w lewo", "u": "trenazery/rajd-miarki/"}, {"t": "Wyrażenia dwumianowane", "s": "Trenażer · 3,2 m = 3 m 20 cm i z powrotem · klasa 5", "u": "trenazery/wyrazenia-dwumianowane/"}, {"t": "Liczbowe łowy", "s": "Trenażer · Wielokrotności, dzielniki, cechy podzielności · klasa 5", "u": "trenazery/liczbowe-lowy/"}, {"t": "Ułamki na osi", "s": "Trenażer · Oś liczbowa, porównywanie, kolejność, dodawanie", "u": "trenazery/ulamki-na-osi/"}, {"t": "Rozgrzewka z potęg", "s": "Trenażer · Potęgi, pierwiastki i ułamki na start lekcji", "u": "trenazery/rozgrzewka-z-poteg/"}, {"t": "Pierwiastki", "s": "Trenażer · Trening ósmoklasisty · klasa 8", "u": "trenazery/pierwiastki/"}, {"t": "Wyrażenia i równania", "s": "Trenażer · Redukcja, nawiasy, wartość, równania, proporcje · PL/UA", "u": "trenazery/wyrazenia-i-rownania/"}, {"t": "Detektyw figur", "s": "Trenażer · Własności trójkątów i czworokątów, kąty, pola · słowniczek PL–UA", "u": "trenazery/detektyw-figur/"}, {"t": "Test wzorów figur E8", "s": "Trenażer · Czy znasz wzory z karty wzorów? Bez liczenia", "u": "trenazery/test-wzorow-figur/"}, {"t": "Szlak Wzorów E8", "s": "Trenażer · 10 odcinków jak na karcie wzorów, po 8 zadań", "u": "trenazery/szlak-wzorow/"}, {"t": "Ostrosłupy w 3D", "s": "Trenażer · Model do tablicy: obracaj, rozkładaj siatkę", "u": "trenazery/ostroslupy-3d/"}, {"t": "Trójkąty 45° i 30°–60°", "s": "Trenażer · Boki trójkątów 45°–45°–90° i 30°–60°–90°, z wysokością · klasa 8 i matura", "u": "trenazery/trojkaty-specjalne/"}, {"t": "Ostrosłupowy sprint", "s": "Trenażer · 60 sekund na ostrosłupy · kartkówka", "u": "trenazery/ostroslupowy-sprint/"}, {"t": "Wzory skróconego mnożenia", "s": "Trenażer · Trening · klasa 1 liceum", "u": "trenazery/wzory-skroconego-mnozenia/"}, {"t": "Potęgowy sprint", "s": "Trenażer · 60 sekund na potęgi · matura podstawowa", "u": "trenazery/potegowy-sprint/"}, {"t": "Polowy sprint", "s": "Trenażer · 60 sekund na pola figur · matura", "u": "trenazery/polowy-sprint/"}, {"t": "Znajdź błąd w dowodzie", "s": "Trenażer · Bądź w jury: co jest nie tak z rozwiązaniem? · OMJ", "u": "trenazery/znajdz-blad-w-dowodzie/"}, {"t": "Arkusz maturalny Sierpień 2026", "s": "Matura podstawowa · Matura poprawkowa · PDF", "u": "matura/arkusze/#podstawowa"}, {"t": "Arkusz maturalny Czerwiec 2026", "s": "Matura podstawowa · Termin dodatkowy · PDF", "u": "matura/arkusze/#podstawowa"}, {"t": "Arkusz maturalny Maj 2026", "s": "Matura podstawowa · Termin główny · PDF", "u": "matura/arkusze/#podstawowa"}, {"t": "Arkusz maturalny Marzec 2026", "s": "Matura podstawowa · Matura próbna CKE · PDF", "u": "matura/arkusze/#podstawowa"}, {"t": "Arkusz maturalny Sierpień 2025", "s": "Matura podstawowa · Matura poprawkowa · PDF", "u": "matura/arkusze/#podstawowa"}, {"t": "Arkusz maturalny Czerwiec 2023", "s": "Matura podstawowa · Termin dodatkowy · PDF", "u": "matura/arkusze/#podstawowa"}, {"t": "Arkusz maturalny Maj 2023", "s": "Matura podstawowa · Termin główny · PDF", "u": "matura/arkusze/#podstawowa"}, {"t": "Lekcja 1. Cyfry, podzielność i zaokrąglanie liczb", "s": "Konspekt PDF · Egzamin ósmoklasisty · Kurs E8 · karta pracy", "u": "konspekty/#e8"}, {"t": "Wzory skróconego mnożenia na maturze", "s": "Konspekt PDF · Matura podstawowa · Liceum · matura podstawowa", "u": "konspekty/#podstawowa"}, {"t": "Przedziały liczbowe i nierówność liniowa", "s": "Konspekt PDF · Matura podstawowa · Liceum · matura podstawowa", "u": "konspekty/#podstawowa"}, {"t": "Dowody w geometrii: wykaż, udowodnij, uzasadnij", "s": "Konspekt PDF · Matura rozszerzona · Liceum · matura rozszerzona", "u": "konspekty/#rozszerzona"}, {"t": "Lekcja 1. Cyfry, podzielność i zaokrąglanie", "s": "Kurs E8 · karta pracy, trenażer, zadania CKE, sprawdzian", "u": "kurs-e8/lekcja-1/"}, {"t": "Karta wzorów E8", "s": "Kliknij wzór: przykład i zadania z egzaminu", "u": "karta-wzorow/"}, {"t": "Działania na potęgach – kartkówka, grupa B", "s": "Materiał do lekcji · Poziom podstawowy. Potęgi o wykładniku całkowitym i wymiernym: obliczanie i upraszczanie wyrażeń", "u": "materialy/"}, {"t": "Przekątna kwadratu. Wysokość trójkąta równobocznego", "s": "Materiał do lekcji · Rozgrzewka z pierwiastków, wzory d = a√2 i h = a√3/2, pole trójkąta równobocznego, figury złożone", "u": "materialy/"}, {"t": "Proporcje", "s": "Materiał do lekcji · Rozgrzewka z równań i skracania ułamków, co to jest proporcja, równania w postaci proporcji", "u": "materialy/"}, {"t": "Wielkości wprost proporcjonalne", "s": "Materiał do lekcji · Co to są wielkości wprost proporcjonalne, zadania tekstowe z proporcją, zastosowania", "u": "materialy/"}, {"t": "Trójkąty o kątach 90°, 45°, 45° oraz 90°, 30°, 60°", "s": "Materiał do lekcji · Rozgrzewka z pierwiastków, boki trójkątów 45-45-90 i 30-60-90, figury złożone", "u": "materialy/"}, {"t": "Logarytmy: suma, różnica i liczba przed logarytmem", "s": "Materiał do lekcji · Powtórka z potęg i pierwiastków, definicja logarytmu, suma i różnica logarytmów, zadania maturalne", "u": "materialy/"}, {"t": "Funkcja kwadratowa", "s": "Materiał do lekcji · Postać ogólna i kanoniczna, przesuwanie wykresu, zbiór wartości, monotoniczność, wyróżnik, miejsca zerowe, postać iloczynowa", "u": "materialy/"}, {"t": "Twierdzenie Pitagorasa", "s": "Materiał do lekcji · Rozgrzewka z potęg i pierwiastków, przeciwprostokątna, przyprostokątna, zastosowania", "u": "materialy/"}, {"t": "Suma początkowych wyrazów ciągu arytmetycznego", "s": "Materiał do lekcji · ", "u": "materialy/"}], q = document.getElementById("q"), out = document.getElementById("wyniki");
   const norm = x => x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
   const esc = x => x.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   DANE.forEach(d => d.n = norm(d.t + " " + d.s));

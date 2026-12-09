@@ -1,0 +1,1347 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Generator zadań · Voloshko Iryna</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: те саме, що головна (стиль Instagram iryna.voloshko): кремовий папір, антиква, барвінковий акцент. Стрічка завдань по одному, з фільтрами зверху. */
+:root {
+  color-scheme: light;
+  --cream: #f7f4ee; --card: #fbfaf6; --ink: #26201c; --muted: #6b645d; --line: #e4ded3;
+  --blue: #5468f0; --blue-soft: #e9ebfd; --sage: #b9bfae; --flag: #d7263d;
+  --ok: #2f8a57; --ok-soft: #e3f3e9; --bad: #c8323a; --bad-soft: #fbe6e7;
+  --shadow: 0 10px 24px -12px rgba(60, 45, 30, .28), 0 2px 6px rgba(60, 45, 30, .06);
+  --display: "Fraunces", Georgia, serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px) }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55 }
+img { max-width: 100% }
+[hidden] { display: none !important }
+.wrap { max-width: 900px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)) }
+
+nav.site .wrap { display: flex; gap: 6px; flex-wrap: wrap; padding-block: 16px 0 }
+nav.site a { padding: 6px 14px; border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600 }
+nav.site a[aria-current] { background: var(--card); box-shadow: var(--shadow) }
+nav.site a:not([aria-current]):hover { background: var(--card) }
+
+header.top .wrap { padding-block: 28px 18px; display: grid; gap: 12px }
+.pill { justify-self: start; font-size: 12.5px; font-weight: 600; padding: 5px 14px; border-radius: 999px; background: var(--sage); color: #3d4235 }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 6.5vw, 60px); line-height: 1.02; margin: 0; text-wrap: balance }
+.sub { display: flex; align-items: center; gap: 10px; color: var(--muted) }
+.flag { display: inline-block; width: 16px; height: 9px; background: linear-gradient(#fff 50%, var(--flag) 50%); box-shadow: 0 0 0 1px var(--line); border-radius: 1px }
+.tiles { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px }
+.tile { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 12px 18px; min-width: 112px; text-align: center }
+.tile b { display: block; font-family: var(--display); font-weight: 700; color: var(--blue); font-size: 30px; line-height: 1.1 }
+.tile span { font-size: 12.5px; font-weight: 600 }
+
+.filters { display: grid; gap: 10px; padding-block: 8px 4px }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.row .lbl { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 4px }
+.chip { font: inherit; font-size: 13.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer }
+.chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff }
+.chip .n { opacity: .65; font-weight: 500; margin-left: 4px }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding-block: 10px 0; font-size: 14px; color: var(--muted) }
+.tools button { font: inherit; font-size: 13.5px; font-weight: 600; background: none; border: 0; color: var(--blue); cursor: pointer; padding: 4px 0 }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
+
+main { display: grid; gap: 22px; padding-block: 20px 40px }
+.task { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 18px; display: grid; gap: 14px; min-width: 0 }
+.task-h { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12.5px; color: var(--muted) }
+.task-h .t { font-weight: 700; color: var(--blue); background: var(--blue-soft); padding: 3px 10px; border-radius: 999px }
+.task-h .done { margin-left: auto; font-weight: 700 }
+.task-h .done.ok { color: var(--ok) } .task-h .done.bad { color: var(--bad) }
+.sheet { background: #fff; border-radius: 10px; padding: 10px; overflow-x: auto }
+.sheet img { display: block; height: auto; margin: 0 auto }
+
+.ans { display: grid; gap: 10px }
+.q { font-size: 13px; font-weight: 700; color: var(--muted) }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.opt { font: inherit; font-weight: 700; font-size: 15px; min-width: 46px; height: 42px; padding: 0 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); cursor: pointer }
+.opt:hover { border-color: var(--blue) }
+.opt[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue) }
+.opt.right { border-color: var(--ok); background: var(--ok-soft); color: var(--ok) }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); color: var(--bad) }
+.opt:disabled { cursor: default }
+.go { font: inherit; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; color: var(--ink); cursor: pointer; padding: 0; justify-self: start }
+.go::before { content: "→"; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 17px; box-shadow: 0 6px 14px -6px var(--blue) }
+.go:disabled { opacity: .45; cursor: default }
+.fb { font-size: 14px; font-weight: 600 }
+.fb.ok { color: var(--ok) } .fb.bad { color: var(--bad) }
+.open-in { font: inherit; padding: 9px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); min-width: 0; flex: 1 1 200px }
+.key { background: var(--blue-soft); border-radius: 12px; padding: 10px 14px; font-weight: 600 }
+.more { justify-self: center; font: inherit; font-weight: 700; padding: 10px 22px; border-radius: 999px; border: 0; background: var(--ink); color: var(--cream); cursor: pointer }
+.empty { text-align: center; color: var(--muted); padding: 40px 0 }
+
+.prog { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 14px 18px; margin-bottom: 10px }
+.prog summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; list-style: none }
+.prog summary::-webkit-details-marker { display: none }
+.prog summary::after { content: "▾"; margin-left: auto; color: var(--muted) }
+.prog[open] summary::after { content: "▴" }
+.prog summary b { font-family: var(--display); font-size: 22px }
+.prog summary span { font-size: 13.5px; color: var(--muted) }
+.prog .sync { font-size: 12.5px; color: var(--muted); margin: 8px 0 0 }
+.pt { display: grid; gap: 4px; margin-top: 12px }
+.pr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line) }
+.pr button { font: inherit; font-size: 14px; font-weight: 600; text-align: left; background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer; overflow-wrap: anywhere }
+.pr button:hover { color: var(--blue) }
+.pr .st { font-size: 13px; color: var(--muted); white-space: nowrap; text-align: right }
+.pr .st .ok { color: var(--ok); font-weight: 700 } .pr .st .bad { color: var(--bad); font-weight: 700 }
+.pr .pc { font-weight: 800; color: var(--ink); margin-left: 6px }
+.bar { grid-column: 1 / -1; display: flex; height: 8px; border-radius: 999px; background: var(--line); overflow: hidden }
+.bar i { display: block; height: 100% } .bar .ok { background: var(--ok) } .bar .bad { background: var(--bad) }
+@media (max-width: 520px) { .pr { grid-template-columns: 1fr } .pr .st { text-align: left } }
+
+footer .wrap { padding-block: 10px 44px; display: grid; gap: 10px; justify-items: center; text-align: center; color: var(--muted); font-size: 13px }
+.sign { display: flex; align-items: center; gap: 14px; color: var(--ink); font-size: 16px }
+.sign::before, .sign::after { content: ""; width: 60px; height: 1px; background: var(--ink) }
+@media (max-width: 520px) { .task { padding: 12px; border-radius: 16px } .sheet { padding: 4px } }
+
+.authbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-left: auto; font-size: 13.5px; color: var(--muted) }
+.authbar button, .btn-s { font: inherit; font-size: 13.5px; font-weight: 700; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer }
+.authbar .primary, .btn-s.primary { background: var(--blue); border-color: var(--blue); color: #fff }
+.notice { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between }
+.notice p { margin: 0; max-width: 60ch }
+.locked { display: grid; gap: 10px; justify-items: start; padding: 22px; border: 1.5px dashed var(--line); border-radius: 14px; background: repeating-linear-gradient(135deg, transparent 0 12px, rgba(84,104,240,.04) 12px 24px) }
+.locked b { font-family: var(--display); font-size: 19px }
+.locked span { color: var(--muted); font-size: 14px }
+dialog { border: 0; border-radius: 22px; padding: 0; box-shadow: 0 30px 60px -20px rgba(40,30,20,.45); background: var(--card); color: var(--ink); width: min(420px, calc(100vw - 32px)) }
+dialog::backdrop { background: rgba(38, 32, 28, .35) }
+.dlg { padding: 24px; display: grid; gap: 12px }
+.dlg h2 { font-family: var(--display); margin: 0; font-size: 26px }
+.dlg label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted) }
+.dlg input { font: inherit; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; color: var(--ink) }
+.dlg .alt { display: flex; gap: 6px; font-size: 13.5px; color: var(--muted) }
+.dlg .alt button { font: inherit; font-weight: 700; color: var(--blue); background: none; border: 0; padding: 0; cursor: pointer }
+.dlg .err { color: var(--bad); font-size: 13.5px; min-height: 1em }
+.gbtn { font: inherit; font-weight: 700; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); cursor: pointer }
+.or { text-align: center; font-size: 12px; color: var(--muted) }
+
+/* Аркуші: список карток і режим розв'язування з підсумком */
+.ark-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px }
+.ark { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 18px; display: grid; gap: 8px; align-content: start }
+.ark h3 { font-family: var(--display); font-size: 26px; margin: 0; line-height: 1.1 }
+.ark .meta { font-size: 13px; color: var(--muted) }
+.ark .wynik { font-size: 13.5px; font-weight: 700; color: var(--ok); background: var(--ok-soft); border-radius: 999px; padding: 3px 10px; justify-self: start }
+.ark .btn-s, .sheetbar .btn-s { justify-self: start; margin-top: 6px; text-decoration: none }
+.ark.locked-a { opacity: .75 }
+.year { grid-column: 1 / -1; font-family: var(--display); font-size: 20px; margin: 10px 0 -4px; color: var(--muted) }
+.sheetbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--cream) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line) }
+.sheetbar .wrap { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding-block: 10px }
+.sheetbar .clock { font-variant-numeric: tabular-nums; font-weight: 700 }
+.sheetbar .cnt { color: var(--muted); font-size: 14px }
+.sheetbar .sp { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap }
+.summary { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 22px; display: grid; gap: 12px }
+.summary .big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px }
+.summary .big b { font-family: var(--display); font-size: clamp(40px, 8vw, 64px); line-height: 1; color: var(--blue) }
+.summary .big span { font-size: 18px; font-weight: 700 }
+.summary .bar { height: 12px }
+.nums { display: flex; flex-wrap: wrap; gap: 6px }
+.nums a { min-width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; font-size: 13.5px; font-weight: 700; text-decoration: none; color: var(--ink); background: #fff; border: 1.5px solid var(--line) }
+.nums a.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok) }
+.nums a.bad { background: var(--bad-soft); border-color: var(--bad); color: var(--bad) }
+.nums a.part { background: #f6ecd9; border-color: #c99a45; color: #8a5a12 }
+.nums a.todo { border-style: dashed }
+.ark-wyniki { display: grid; gap: 14px }
+.ark-wynik { display: grid; gap: 8px; padding-top: 12px; border-top: 1.5px dashed var(--line) }
+.ark-wynik .nums a:not([href]) { cursor: default }
+.self { display: grid; gap: 8px; background: var(--blue-soft); border-radius: 12px; padding: 12px 14px }
+.self .q { color: var(--ink) }
+.task { scroll-margin-top: 70px }
+.pts { margin-left: auto; font-weight: 700 }
+.etap { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 6px; white-space: nowrap }
+.etap.wait { background: #ece8df; color: var(--muted) } .etap.mid { background: #f6ecd9; color: #8a5a12 } .etap.okp { background: var(--ok-soft); color: var(--ok) }
+.muted-s { color: var(--muted); font-size: 13px; font-weight: 400 }
+.pr .st .btn-s { padding: 3px 12px; font-size: 12.5px }
+.pts.ok { color: var(--ok) } .pts.bad { color: var(--bad) } .pts.part { color: #8a5a12 }
+</style>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in"><a class="logo" href="../">VOLOSHKO<span>/</span>MATH</a><nav class="pills" aria-label="Strona"><a href=".././">Start</a><a href="../e8/">Egzamin ósmoklasisty</a><a href="../kurs-e8/">Kurs E8</a><a href="../matura/">Matura</a><a href="../konspekty/">Konspekty</a><a href="../arkusze/">Arkusze</a><a href="../trenazery/">Trenażery</a><a href="../konto/">Mój gabinet</a><a href="../o-mnie/">O mnie</a></nav><div class="authbar" id="authbar"></div></div></header><nav class="tabbar" aria-label="Menu"><a href=".././"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Start</span></a><a href="../e8/"><b>8</b><span>E8</span></a><a href="../matura/"><b>√</b><span>Matura</span></a><a href="../trenazery/"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><span>Trenażery</span></a><a href="../kurs-e8/" data-u hidden><b>K</b><span>Kurs</span></a><a href="../arkusze/" data-u hidden><b>A</b><span>Arkusze</span></a><a href="../konto/"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Gabinet</span></a></nav><style>a[hidden]{display:none!important}
+/* Motyw «Wołoszko/Math» (обрала Ірина 2026-10-31): широкий гротеск Unbounded, чорні рамки, кольорові блоки, жорсткі тіні.
+   build.py дописує цей файл у кінець стилів кожної сторінки, тож він перекриває старі значення. */
+:root {
+  --cream: #f4efe4; --card: #fffdf8; --ink: #1c1712; --muted: #5f5850;
+  --blue: #5157d6; --blue-soft: #e3e4fa; --sage: #cdd38a; --lime: #cdd38a; --coral: #f0a78c;
+  --display: "Unbounded", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --shadow: 5px 5px 0 var(--ink);
+  /* легкий фон із формулами (x², √, π…) — ледь видно, картки його перекривають */
+  --doodles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440' viewBox='0 0 440 440'%3E%3Cg fill='%231c1712' fill-opacity='.06' font-family='Georgia,serif' font-style='italic'%3E%3Ctext x='24' y='52' font-size='30'%3Ex%C2%B2%3C/text%3E%3Ctext x='170' y='38' font-size='22' transform='rotate(-8 170 38)'%3Ea%C2%B2%2Bb%C2%B2=c%C2%B2%3C/text%3E%3Ctext x='352' y='70' font-size='34'%3E%CF%80%3C/text%3E%3Ctext x='60' y='150' font-size='26' transform='rotate(6 60 150)'%3E%E2%88%9A2%3C/text%3E%3Ctext x='250' y='132' font-size='20'%3Ey=ax%2Bb%3C/text%3E%3Ctext x='388' y='190' font-size='28'%3E%E2%88%9E%3C/text%3E%3Ctext x='20' y='262' font-size='22' transform='rotate(-6 20 262)'%3E2%E2%81%BF%3C/text%3E%3Ctext x='150' y='236' font-size='34'%3E%E2%88%91%3C/text%3E%3Ctext x='270' y='290' font-size='20' transform='rotate(5 270 290)'%3Esin %CE%B1%3C/text%3E%3Ctext x='96' y='340' font-size='24'%3E%C2%B3%E2%88%9A8=2%3C/text%3E%3Ctext x='300' y='384' font-size='26'%3E%C2%BD%3C/text%3E%3Ctext x='30' y='420' font-size='22' transform='rotate(-4 30 420)'%3E%CE%94=b%C2%B2%E2%88%924ac%3C/text%3E%3Ctext x='236' y='428' font-size='24'%3E%25%3C/text%3E%3Ctext x='380' y='308' font-size='24'%3E%C3%B7%3C/text%3E%3C/g%3E%3Cg fill='none' stroke='%231c1712' stroke-opacity='.06' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M330 222 l40 0 l-20 -34 z'/%3E%3Cpath d='M196 174 v60 M186 224 h80'/%3E%3Cpath d='M200 228 q24 -60 50 -10'/%3E%3Ccircle cx='120' cy='206' r='14'/%3E%3Cpath d='M106 206 h28'/%3E%3Cpath d='M360 400 l22 -22 l22 22'/%3E%3C/g%3E%3C/svg%3E");
+}
+body { background: var(--cream) var(--doodles) repeat; background-size: 440px }
+@media (max-width: 760px) { body { background-size: 330px } }
+h1 { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; line-height: .95; font-size: clamp(30px, 6.4vw, 68px) }
+h2, h3 { font-family: var(--display); letter-spacing: -.02em }
+
+/* спільне меню: логотип, пігулки, вхід */
+header.site { border-bottom: 1.5px solid var(--ink); background: var(--cream) }
+header.site .in { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 8px; padding: 14px max(18px, env(safe-area-inset-left, 0px)) }
+header.site .logo { font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: .02em; color: var(--ink); text-decoration: none; margin-right: auto; white-space: nowrap }
+header.site .pills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none }
+header.site .pills a { font-weight: 600; font-size: 13px; text-decoration: none; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 999px; padding: 5px 12px; white-space: nowrap }
+header.site .pills a[aria-current] { background: var(--ink); color: var(--cream) }
+header.site .authbar { margin-left: 6px }
+@media (max-width: 760px) {
+  header.site .in { flex-wrap: wrap; padding-inline: 16px }
+  header.site .pills { order: 3; width: 100%; padding-bottom: 2px }
+}
+
+/* картки: чорна рамка й жорстка тінь замість м'якої */
+.tile, .task, .prog, .notice, .ark, .summary, .card, .box, dialog { border: 1.5px solid var(--ink); box-shadow: var(--shadow); border-radius: 16px }
+.tile b, .summary .big b, .stats b { font-family: var(--display); font-weight: 800; color: var(--ink) }
+.pill { background: var(--lime); color: var(--ink); border: 1.5px solid var(--ink) }
+.chip { border: 1.5px solid var(--ink); background: var(--card) }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--cream) }
+.opt { border-color: var(--ink) }
+.opt[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff }
+.task-h .t { background: var(--ink); color: var(--cream) }
+.btn-s, .authbar button, .btn { border: 1.5px solid var(--ink) }
+.btn-s.primary, .authbar .primary, button.primary, .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff }
+.go::before { box-shadow: none }
+.sheet { border: 1.5px solid var(--line) }
+.sheetbar { border-bottom: 1.5px solid var(--ink) }
+.ark h3 { font-weight: 800; font-size: 22px }
+.year { font-family: var(--display); color: var(--ink) }
+.more { background: var(--ink) }
+.sign { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .04em }
+.sign::before, .sign::after { display: none }
+header.site .join { margin-left: 6px; font-weight: 700; font-size: 13px; text-decoration: none; white-space: nowrap; background: var(--blue); color: #fff; border: 1.5px solid var(--blue); border-radius: 999px; padding: 6px 14px }
+header.top { border-bottom: 1.5px solid var(--ink) }
+
+/* режим уроку з учнем і кабінет вчителя */
+.lekcja { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; align-items: center; background: var(--blue); color: #fff; padding: 9px max(18px, env(safe-area-inset-left, 0px)); font-size: 14px }
+.lekcja a { color: #fff; font-weight: 700 }
+.uczniowie { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 18px; margin: 18px 0 }
+.uczen { background: var(--card); border: 1.5px solid var(--ink); box-shadow: var(--shadow); border-radius: 16px; padding: 16px 18px; display: grid; gap: 8px; text-decoration: none; color: var(--ink) }
+.uczen h3 { margin: 0; font-size: 20px; line-height: 1.2 }
+.uczen h3 span { font-family: var(--body, inherit); font-size: 15px; font-weight: 600 }
+.uczen:hover { transform: translate(-2px, -2px) }
+.uczen .u-top { display: flex; justify-content: space-between; align-items: center }
+.uczen .avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; font-family: var(--display); font-weight: 700; font-size: 17px; border: 1.5px solid var(--ink) }
+.uczen .klasa { font-weight: 700; font-size: 13px; background: #cdd38a; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 10px }
+.uczen .u-wynik { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-size: 13.5px }
+.uczen .u-wynik b { font-family: var(--display); font-size: 26px }
+.uczen .bar, .tem .bar { display: flex; height: 8px; border-radius: 999px; background: var(--line, #e4ded3); overflow: hidden }
+.uczen .bar i, .tem .bar i { display: block; height: 100% } .bar i.ok { background: var(--ok) } .bar i.bad { background: var(--bad) }
+.tematy-u { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px 22px }
+.tem { display: grid; gap: 4px }
+.tem a { font-weight: 700; color: var(--ink) }
+.tem b.ok { color: var(--ok) } .tem b.bad { color: var(--bad) }
+.ark-wynik .tag { font-size: 12px; font-weight: 700; background: var(--blue-soft, #e9ebfd); color: var(--blue); border-radius: 999px; padding: 2px 9px }
+.uczen .muted-s, .muted-s { color: var(--muted); font-size: 13px }
+.form-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end }
+.form-row label { display: grid; gap: 3px; font-size: 12.5px; font-weight: 600 }
+.form-row input, .form-row select, textarea.notatki { font: inherit; font-size: 14px; padding: 8px 10px; border: 1.5px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink) }
+textarea.notatki { width: 100%; min-height: 90px; resize: vertical }
+table.proby { width: 100%; border-collapse: collapse; font-size: 14px }
+table.proby th, table.proby td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line, #e4ded3) }
+table.proby td.num { font-variant-numeric: tabular-nums; white-space: nowrap }
+.akcje { display: flex; flex-wrap: wrap; gap: 8px }
+.akcje a.btn-s { text-decoration: none }
+/* praca domowa (кабінет учня й вчителя) і слабкі теми */
+.prace { display: grid }
+.pd { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1.5px dashed var(--line, #e4ded3) }
+.pd:first-child { border-top: 0 }
+.pd .pd-t { display: grid; gap: 2px }
+.pd .pd-r { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.pd .pd-r a.btn-s { text-decoration: none }
+.pd .pd-w { flex-basis: 100%; display: grid; gap: 6px; font-size: 13.5px } .pd .pd-w .ok { color: var(--ok); font-weight: 700 } .pd .pd-w .bad { color: var(--bad); font-weight: 700 }
+.pd .pd-w .nums a.ok, .pd .pd-w .nums a.bad { font-weight: 700 } .pd .pd-w .nums a { cursor: default }
+.pd-st { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #f6ecd9; color: #8a5a12; white-space: nowrap }
+.pd-st.ok { background: var(--ok-soft); color: var(--ok) } .pd-st.bad { background: var(--bad-soft); color: var(--bad) }
+.slabe { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px }
+.slabe .sl { border: 1.5px solid var(--ink); border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; background: var(--card) }
+.slabe .sl a.t { font-weight: 700; color: var(--ink) }
+.slabe .sl b.p { font-family: var(--display); font-size: 26px; color: var(--bad) }
+.uczen .u-pd { font-size: 12.5px; font-weight: 700 } .uczen .u-pd.bad { color: var(--bad) }
+button.link-del { background: none; border: 0; color: #b3261e; font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline }
+header.site .authbar { flex-wrap: nowrap; gap: 6px }
+header.site .authbar .btn-s, header.site .authbar button { font-size: 12.5px; padding: 5px 11px; white-space: nowrap }
+@media (max-width: 1240px) {
+  header.site .in { flex-wrap: wrap }
+  header.site .pills { order: 3; width: 100%; padding-bottom: 2px }
+}
+
+
+/* ===== Стиль «спокійний» (Ірина, 2026-11-05; варіант 3 після B): шрифт Plus Jakarta Sans, без чорних рамок,
+   білі картки з м'якою тінню, один головний колір (синій) + жовтий для виділення. Читабельність і зручність:
+   текст 16.5px, кнопки й поля ≥44px, чіткий фокус. Комп'ютер: меню в лівій колонці. Телефон: нижня панель як у застосунку. ===== */
+:root {
+  --cream: #fbfaf7; --card: #ffffff; --ink: #14142b; --muted: #55556d; --line: #ececf3;
+  --blue: #3b3bff; --blue-soft: #ececff; --lime: #fff1b8; --sage: #fff1b8; --coral: #ff7a59; --yellow: #ffd23f;
+  --mint: #e2f8ee; --lav: #efe8ff; --pink: #ffe3ea;
+  --display: "Plus Jakarta Sans", system-ui, sans-serif; --body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --shadow: 0 8px 28px rgba(20, 20, 60, .08); --shadow-h: 0 16px 40px rgba(20, 20, 60, .14);
+}
+html { -webkit-text-size-adjust: 100% }
+body { font-size: 16.5px; line-height: 1.6; color: var(--ink); -webkit-font-smoothing: antialiased }
+p, li { max-width: 72ch }
+h1 { font-weight: 800; line-height: 1.1; letter-spacing: -.025em }
+h2, h3 { font-weight: 800; letter-spacing: -.015em; line-height: 1.2 }
+small, .muted, .muted-s, .lead { color: var(--muted) }
+:focus-visible { outline: 3px solid var(--blue) !important; outline-offset: 3px }
+::selection { background: var(--yellow) }
+
+/* меню */
+header.site { border-bottom: 1px solid var(--line); background: rgba(251, 250, 247, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 40 }
+header.site .logo { font-weight: 800; font-size: 17px; letter-spacing: 0 }
+header.site .logo span { color: var(--blue) }
+header.site .pills { gap: 4px }
+header.site .pills a { border: 0; font-size: 15px; font-weight: 600; padding: 9px 14px; border-radius: 12px; min-height: 42px; display: flex; align-items: center; transition: background .15s }
+header.site .pills a:hover { background: var(--blue-soft) }
+header.site .pills a[aria-current] { background: var(--blue-soft); color: var(--blue) }
+header.site .join, header.site .authbar .btn-s, header.site .authbar button { border: 0; font-size: 14.5px; padding: 9px 16px; min-height: 42px; border-radius: 999px }
+header.site .join, header.site .authbar .primary { background: var(--blue); color: #fff }
+header.site .authbar .btn-s:not(.primary), header.site .authbar button:not(.primary) { background: var(--card); color: var(--ink); box-shadow: var(--shadow) }
+.tabbar { display: none }
+
+/* комп'ютер: меню — ліва колонка */
+@media (min-width: 1100px) {
+  body { padding-left: 248px }
+  header.site { position: fixed; left: 0; top: 0; bottom: 0; width: 248px; border-bottom: 0; border-right: 1px solid var(--line); background: var(--card); overflow-y: auto }
+  header.site .in { height: 100%; max-width: none; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 4px; padding: 24px 14px }
+  header.site .logo { margin: 0 0 22px 12px }
+  header.site .pills { order: 0; width: auto; flex-direction: column; overflow: visible; padding: 0 }
+  header.site .pills a { white-space: normal }
+  header.site .join, header.site .authbar { margin: auto 0 0; }
+  header.site .join { text-align: center; justify-content: center; display: flex; align-items: center }
+  header.site .authbar { display: flex; flex-direction: column; gap: 8px !important; align-items: stretch }
+  header.site .authbar > * { justify-content: center }
+}
+/* телефон і планшет: зверху лише логотип і вхід, розділи — у нижній панелі */
+@media (max-width: 1099px) {
+  header.site .in { flex-wrap: nowrap }
+  header.site .pills { display: none }
+  body { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)) }
+  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; z-index: 50; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); max-width: 560px; margin: 0 auto;
+    background: rgba(255, 255, 255, .96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 22px; box-shadow: 0 10px 36px rgba(20, 20, 60, .18); padding: 6px; view-transition-name: tabbar }
+  .tabbar a { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 54px; border-radius: 16px; text-decoration: none; color: var(--muted); font-size: 11.5px; font-weight: 700 }
+  .tabbar a b { font-size: 19px; line-height: 22px; font-weight: 800 }
+  .tabbar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round }
+  .tabbar a[href$="trenazery/"] svg { fill: currentColor }
+  .tabbar a[aria-current] { background: var(--blue-soft); color: var(--blue) }
+}
+
+/* картки, кнопки, поля: без чорних рамок, м'які тіні, великі зони натискання */
+.tile, .task, .prog, .notice, .ark, .summary, .card, .box, dialog, .uczen, .slabe .sl { border: 0 !important; border-radius: 22px; box-shadow: var(--shadow); background: var(--card) }
+.tile, .ark, .card, .uczen { transition: transform .15s, box-shadow .15s }
+a.tile:hover, a.ark:hover, a.card:hover, .uczen:hover { transform: translateY(-3px); box-shadow: var(--shadow-h) }
+.btn, .btn-s, button.primary, .authbar button { min-height: 44px; border: 0; border-radius: 999px; font-weight: 700; font-size: 15px; padding: 10px 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: transform .15s, box-shadow .15s }
+.btn:not(.primary), .btn-s:not(.primary) { background: var(--card); color: var(--ink); box-shadow: 0 2px 10px rgba(20, 20, 60, .08), inset 0 0 0 1.5px var(--line) }
+.btn.primary, .btn-s.primary, button.primary { background: var(--blue); color: #fff; box-shadow: 0 8px 20px rgba(59, 59, 255, .25) }
+.btn:active, .btn-s:active, button.primary:active { transform: translateY(1px) }
+.chip { border: 0; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); min-height: 40px; font-size: 14.5px; font-weight: 600; padding: 7px 14px }
+.chip[aria-pressed="true"] { background: var(--blue); color: #fff; box-shadow: none }
+.opt { border: 0 !important; box-shadow: inset 0 0 0 2px var(--line); min-height: 48px; font-size: 16px; border-radius: 14px }
+.opt:hover { box-shadow: inset 0 0 0 2px var(--blue) }
+.opt[aria-pressed="true"] { background: var(--blue); color: #fff; box-shadow: none }
+.pill { background: var(--blue-soft); color: var(--blue); border: 0 }
+input, select, textarea, .form-row input, .form-row select { font-size: 16px; min-height: 44px; border: 1.5px solid #dcdce8; border-radius: 12px; background: #fff }
+input:focus, select:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); outline: none }
+.task-h .t { background: var(--blue-soft); color: var(--blue) }
+.uczen .klasa { background: var(--lime); border: 0 }
+.uczen .avatar { border: 0 }
+.sheet { border: 1px solid var(--line) }
+.sheetbar, header.top { border-bottom: 1px solid var(--line) }
+.lekcja { font-size: 15px; padding-block: 11px }
+table.proby { font-size: 15px }
+table.proby th, table.proby td { padding: 10px 8px }
+footer { border-top: 1px solid var(--line) !important }
+.od-iryny { background: #fff1b8; color: #7a5a00; font-weight: 700; border-radius: 999px; padding: 1px 10px }
+.chip:disabled { opacity: .45; cursor: default }
+
+/* Плавні переходи (Ірина, 2026-11-04): сторінка м'яко зникає і з'являється, а не перемикається різко.
+   Між сторінками — @view-transition (Chrome/Edge/Safari 18+); всередині сторінки (наступне завдання, аркуш, учень) — plynnie() у wspolne.js.
+   Меню зверху стоїть на місці. Хто вимкнув анімації в системі — без переходів. */
+@view-transition { navigation: auto; }
+header.site { view-transition-name: menu; }
+::view-transition-old(root) { animation: znikaj .18s ease-in both; }
+::view-transition-new(root) { animation: pojaw .32s ease-out .06s both; }
+@keyframes znikaj { to { opacity: 0; } }
+@keyframes pojaw { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ===== Стиль «Granat» (обрала Ірина 2026-11-10, варіант V3 після макетів «під підручник»): шрифт Manrope,
+   темно-синє меню, жовтий і охра як акценти, тонкі лінії замість тіней, без кислотного синього і значків-символів.
+   Перекриває «спокійний» стиль вище. ===== */
+:root {
+  --cream: #f4f2ee; --card: #ffffff; --ink: #161a2b; --muted: #5c6173; --line: #e6e2da;
+  --blue: #1f2a55; --blue-soft: #eef0f5; --navy: #1f2a55; --yellow: #f2c94c; --ochre: #b5762a;
+  --lime: #fbf3d9; --sage: #fbf3d9; --coral: #b5762a; --mint: #e7f3ec; --lav: #eef0f5; --pink: #f8ebe4;
+  --display: "Manrope", system-ui, sans-serif; --body: "Manrope", system-ui, sans-serif;
+  --shadow: 0 1px 2px rgba(20, 25, 50, .05); --shadow-h: 0 14px 30px -14px rgba(20, 25, 50, .28);
+}
+body { background: var(--cream); font-family: var(--body) }
+h1, h2, h3 { letter-spacing: -.025em }
+::selection { background: var(--yellow) }
+:focus-visible { outline-color: var(--yellow) !important }
+header.site .logo span { color: var(--yellow) }
+header.site .pills a[aria-current] { background: var(--blue-soft); color: var(--navy) }
+@media (min-width: 1100px) {
+  header.site { background: var(--navy); border-right: 0 }
+  header.site .logo { color: #fff }
+  header.site .pills a { color: #aeb5cc; font-weight: 600 }
+  header.site .pills a:hover { background: rgba(255, 255, 255, .06); color: #fff }
+  header.site .pills a[aria-current] { background: rgba(255, 255, 255, .1); color: #fff }
+  header.site .join, header.site .authbar .primary { background: var(--yellow); color: var(--navy) }
+  header.site .authbar .btn-s:not(.primary), header.site .authbar button:not(.primary) { background: rgba(255, 255, 255, .08); color: #fff; box-shadow: none }
+  header.site .authbar a.btn-s { color: #fff }
+}
+@media (max-width: 1099px) {
+  header.site { background: rgba(244, 242, 238, .94) }
+  header.site .join { background: var(--navy); color: #fff }
+  .tabbar { border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(20, 25, 50, .12) }
+  .tabbar a[aria-current] { background: var(--navy); color: #fff }
+}
+.tile, .task, .prog, .notice, .ark, .summary, .card, .box, dialog, .uczen, .slabe .sl { border: 1px solid var(--line) !important; box-shadow: var(--shadow); border-radius: 18px }
+.btn.primary, .btn-s.primary, button.primary { background: var(--navy); color: #fff; box-shadow: none }
+.btn:not(.primary), .btn-s:not(.primary) { box-shadow: inset 0 0 0 1px var(--line) }
+.chip[aria-pressed="true"], .opt[aria-pressed="true"] { background: var(--navy) }
+.opt:hover { box-shadow: inset 0 0 0 2px var(--navy) }
+.od-iryny { background: var(--lime); color: #7a5410 }
+:where(main, footer, p) a:where(:not([class])) { color: var(--navy); text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 3px }
+.karta, .tr-kafel { border: 1px solid var(--line) !important; box-shadow: var(--shadow) !important; border-radius: 18px }
+a.karta:hover, a.tr-kafel:hover { transform: translateY(-3px) !important; box-shadow: var(--shadow-h) !important }
+.tr-podglad { border-bottom: 1px solid var(--line) !important } .karta .ic, .tr-kafel .ic, .badge { border-color: var(--line) !important }
+
+/* Сторінки тем E8/матури (Ірина, 2026-11-13): «Spis tematów» ліворуч, заголовок теми, «Powtórz wiadomości» + «Przykład», закриті — однією рамкою */
+.uklad { max-width: 1180px; margin: 0 auto; padding: 18px max(18px, env(safe-area-inset-right, 0px)) 30px max(18px, env(safe-area-inset-left, 0px)); display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 34px; align-items: start }
+.uklad .tresc { min-width: 0; scroll-margin-top: 16px }
+.spis { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; font-size: 14px; padding-right: 4px }
+.spis-t { font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 4px 0 8px }
+.spis summary { cursor: pointer; font-weight: 800; padding: 10px 0 8px; border-bottom: 1px solid var(--line); list-style: none; color: var(--ink) }
+.spis summary::-webkit-details-marker { display: none } .spis summary::after { content: " ▾"; color: var(--muted) } .spis details:not([open]) summary::after { content: " ▸" }
+.spis .sp { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 26px 1fr 34px; gap: 6px; align-items: center; padding: 7px 8px; border-radius: 9px; color: var(--muted); cursor: pointer; line-height: 1.3 }
+.spis .sp:hover { background: var(--blue-soft); color: var(--ink) } .spis .sp:focus-visible { outline: 3px solid var(--yellow) }
+.spis .sp.on { background: var(--navy); color: #fff } .spis .sp.on .n { color: var(--yellow) }
+.spis .sp .n { font-weight: 800; color: var(--ochre) }
+.spis .sp.wsz { grid-template-columns: 1fr auto; font-weight: 700; color: var(--ink); margin-bottom: 4px } .spis .sp.wsz.on { color: #fff } .spis .n2 { opacity: .6; font-weight: 600 }
+.spis .pr { height: 5px; border-radius: 9px; background: linear-gradient(90deg, var(--yellow) var(--p), #e6e2da var(--p)) }
+.mtemat { display: none }
+.th { display: flex; align-items: center; gap: 14px; margin: 4px 0 0 }
+.th .ch { display: inline-grid; place-items: center; min-width: 52px; height: 52px; padding: 0 8px; border-radius: 14px; background: var(--navy); color: #fff; font-weight: 800; font-size: 28px }
+.tt { margin: 0; font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1 }
+.tt em { font-style: normal; border-bottom: 5px solid var(--yellow) }
+.th-o { margin: 12px 0 0; color: var(--muted); font-size: 14.5px }
+.teoria { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px }
+.ramka { border-radius: 18px; padding: 18px 20px; font-size: 15px; line-height: 1.6 } .ramka p { margin: 0 0 8px } .ramka ul { margin: 0 0 8px; padding-left: 18px } .ramka li { margin: 2px 0 }
+.ramka.powtorz { background: var(--blue-soft) } .ramka.przyklad { background: var(--lime) }
+.ramka .etk { display: inline-block; background: var(--navy); color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px; margin-bottom: 10px }
+.ramka .wz { display: inline-block; background: #fff; border-radius: 9px; padding: 2px 9px; margin: 1px 0; font-family: "Times New Roman", serif; font-size: 16.5px; white-space: nowrap }
+.ramka .wz i { font-style: italic } .ramka .karta { display: inline-block; margin-top: 4px; color: var(--ochre); font-weight: 700; text-decoration: none }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.1; font-size: .9em; margin: 0 2px } .fr > span:first-child { border-bottom: 1px solid currentColor; padding: 0 2px }
+.rozw { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 22px } .rozw h2 { margin: 0; font-size: 24px; font-weight: 800 }
+.uklad main { padding-block: 16px 10px }
+.task-h .nrz { font-weight: 800; font-size: 22px; color: var(--ochre); margin-right: 4px; line-height: 1 }
+.zamk { background: var(--blue-soft); border-radius: 18px; padding: 18px 20px; display: grid; gap: 4px }
+.zamk > b { font-size: 18px; font-weight: 800 } .zamk .locked { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; min-height: 0 !important; display: grid; gap: 8px; justify-items: start }
+.zamk .locked > b { display: none }
+.nast { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line) }
+.nast button { all: unset; cursor: pointer; color: var(--muted); font-weight: 600; font-size: 14.5px } .nast button.dalej { color: var(--navy); font-weight: 800 }
+.nast button:hover { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 4px }
+@media (max-width: 900px) {
+  .uklad { grid-template-columns: 1fr; gap: 0; padding-top: 6px }
+  .spis { display: none }
+  .mtemat { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-weight: 700; font-size: 14px; color: var(--muted) }
+  .mtemat select { flex: 1; min-height: 48px; font: inherit; font-weight: 700; color: var(--ink); border: 1.5px solid var(--line); border-radius: 14px; padding: 0 12px; background: #fff }
+  .teoria { grid-template-columns: 1fr }
+  .th .ch { min-width: 42px; height: 42px; font-size: 22px; border-radius: 12px }
+}
+header.top:has(+ .uklad) .wrap { max-width: 1180px }
+
+/* Відлік до іспитів (2026-11-13): темно-синя плашка, жовті числа — головна, /e8/, /matura/ */
+.odl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px 36px; align-items: center;
+  background: var(--navy); color: #fff; border-radius: 14px; padding: 22px 26px; margin: 22px 0 6px }
+.odl[hidden] { display: none }
+.odl .etk { display: inline-block; background: var(--yellow); color: var(--navy); font-size: 12px; font-weight: 800;
+  letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px }
+.odl-cele { display: flex; flex-wrap: wrap; gap: 6px 34px; margin-top: 10px }
+.odl-n { display: flex; align-items: baseline; gap: 10px }
+.odl-n b { font-size: clamp(48px, 7vw, 72px); line-height: 1; font-weight: 800; color: var(--yellow); letter-spacing: -.02em; font-variant-numeric: tabular-nums }
+.odl-n span { font-size: 20px; font-weight: 700 }
+.odl-m { margin: 6px 0 0; font-size: 14px; color: rgba(255,255,255,.78) }
+.odl-dni { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; overflow: hidden }
+.odl-dni li { padding: 10px 12px; font-size: 14px; font-weight: 700; line-height: 1.3 }
+.odl-dni li + li { border-left: 1px solid rgba(255,255,255,.22) }
+.odl-dni li span { display: block; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.65); text-transform: uppercase; letter-spacing: .04em }
+.odl-dni li.mat { background: rgba(242,201,76,.14) }
+.odl-dni li.mat span { color: var(--yellow) }
+.odl-plan { margin: 12px 0 0; font-size: 15px; line-height: 1.5 }
+.odl-plan b { color: var(--yellow) }
+.odl a { color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px }
+.odl-dod { display: block; margin-top: 4px; font-size: 14px; color: rgba(255,255,255,.78) }
+.odl-z { margin: 8px 0 0; font-size: 12px; color: rgba(255,255,255,.55) }
+header.top .odl { margin-top: 18px; max-width: 980px }
+@media (max-width: 760px) {
+  .odl { grid-template-columns: 1fr; padding: 18px 16px }
+  .odl-dni li { padding: 8px; font-size: 13px }
+}
+.odl-cele:has(.odl-c + .odl-c) .odl-n b { font-size: clamp(44px, 5.5vw, 60px) }
+
+/* Сторінка «Dla nauczycieli» з оплатою WayForPay (2026-11-13): пункти 01–06 ліворуч, темно-синя картка ціни праворуч */
+.of-uklad { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 34px; align-items: start; padding-block: 22px 40px }
+.of-lista { display: grid; border-top: 1px solid var(--line) }
+.of-p { display: grid; grid-template-columns: 54px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line) }
+.of-n { font-weight: 800; font-size: 22px; color: var(--ochre); line-height: 1.2 }
+.of-p h3 { margin: 0 0 4px; font-size: 19px; font-weight: 800 } .of-p p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55 }
+.of-cena { position: sticky; top: 18px; background: var(--navy); color: #fff; border-radius: 18px; padding: 24px; display: grid; gap: 14px }
+.of-etk { justify-self: start; background: var(--yellow); color: var(--navy); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px }
+.of-kw { display: flex; align-items: baseline; gap: 10px } .of-kw b { font-size: clamp(44px, 6vw, 58px); font-weight: 800; color: var(--yellow); letter-spacing: -.03em; line-height: 1 } .of-kw span { font-weight: 700; color: rgba(255,255,255,.8) }
+.of-cena .of-kup { background: var(--yellow); color: var(--navy); box-shadow: none; font-size: 16px; min-height: 52px; text-decoration: none; width: 100% }
+.of-cena .of-kup:disabled { opacity: .6; cursor: default }
+.of-m { margin: 0; font-size: 14px; color: rgba(255,255,255,.75) }
+.of-link { all: unset; cursor: pointer; color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px }
+.of-info { margin: 0; background: rgba(242,201,76,.14); border-radius: 12px; padding: 10px 12px; font-size: 14.5px; line-height: 1.5 }
+.of-info a { color: #fff; font-weight: 700; text-decoration-color: var(--yellow) }
+.of-war { margin: 4px 0 0; padding: 14px 0 0 18px; border-top: 1px solid rgba(255,255,255,.18); display: grid; gap: 6px; font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,.8) }
+@media (max-width: 900px) { .of-uklad { grid-template-columns: 1fr; gap: 20px } .of-cena { position: static; order: -1 } }
+/* Пакети на /dla-nauczycieli/ (2026-12-07): E8, матура, пакет разом */
+.of-cena { gap: 12px }
+.of-plany { display: grid; gap: 10px }
+.of-plan { position: relative; display: grid; gap: 6px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 14px 16px }
+.of-plan.pol { background: rgba(242,201,76,.12); border-color: var(--yellow) }
+.of-pol { position: absolute; top: -10px; right: 14px; background: var(--yellow); color: var(--navy); font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px }
+.of-pn { font-size: 17px; font-weight: 800 } .of-po { font-size: 13px; color: rgba(255,255,255,.72) }
+.of-plan .of-kw b { font-size: 34px }
+.of-plan .of-kup { min-height: 44px; font-size: 15px }
+.of-plan:not(.pol) .of-kup { background: rgba(255,255,255,.1); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3) }
+.gab-add small { font-weight: 600; opacity: .7 }
+</style><script>(function(){var z;try{z=localStorage.getItem("tryb-ucznia")}catch(e){}if(z!=="e8"&&z!=="mp")return;
+var OK=z==="e8"?["e8","kurs-e8","arkusze","konto","karta-wzorow","test-e8"]:["matura","konto"];
+var dobry=function(p){return /\.(pdf|jpe?g|png)$/i.test(p)||OK.indexOf(p.replace(/^\/+/,"").split("/")[0])>=0};
+var root=new URL(document.querySelector("header.site .logo").getAttribute("href"),location.href);
+var gab=new URL("konto/",root).href;
+if(!dobry(location.pathname))return location.replace(gab);
+document.querySelector("header.site .logo").setAttribute("href",gab);
+function filtr(){document.querySelectorAll("a[href]").forEach(function(a){if(a.dataset.u!==undefined){a.hidden=z!=="e8";return}var u;try{u=new URL(a.href)}catch(e){return}
+if(u.origin!==location.origin||u.pathname===location.pathname)return;if(!dobry(u.pathname))a.hidden=true})}
+filtr();new MutationObserver(filtr).observe(document.documentElement,{childList:true,subtree:true})})();</script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<style>
+/* Generator zadań (2026-11-10): ліворуч тема й завдання, праворуч живий аркуш A4; PDF = друк → «Zapisz jako PDF». Лише для вчителів. */
+:root { --paper: #ffffff; --paper-ink: #111111; --paper-muted: #555555; --tex: "KaTeX_Main", "Times New Roman", serif }
+/* Układ: wybór tematu i zadań po lewej, żywy podgląd arkusza A4 po prawej; na telefonie jedno pod drugim. */
+.gwrap { max-width: 1320px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+header.g { padding-block: 28px 18px; display: grid; gap: 6px }
+.lead { margin: 0; color: var(--muted); max-width: 64ch }
+.gl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 24px; align-items: start; padding-bottom: 110px }
+.panel { display: grid; gap: 14px; min-width: 0 }
+.box { background: var(--card); border: 1.5px solid var(--ink); border-radius: 18px; padding: 16px; display: grid; gap: 12px; min-width: 0 }
+.box h2 { font-family: var(--display); font-size: 15px; letter-spacing: -.01em; margin: 0 }
+label.f { display: grid; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted) }
+input[type=text], input[type=search] { font: inherit; color: var(--ink); background: var(--cream); border: 1.5px solid var(--ink); border-radius: 12px; padding: 9px 12px; width: 100% }
+input:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px }
+.tematy { display: flex; flex-wrap: wrap; gap: 8px }
+.chip { font: inherit; font-size: 13.5px; font-weight: 600; border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--cream) }
+.chip small { font-weight: 500; opacity: .75 }
+.chip.wkrotce { border-style: dashed; cursor: default; opacity: .6 }
+.opcje { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 14px }
+.opcje label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer }
+.seg { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden }
+.seg button { font: inherit; font-size: 13.5px; font-weight: 600; border: 0; background: transparent; color: var(--ink); padding: 5px 13px; cursor: pointer }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--cream) }
+.lista-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap }
+.lnk { font: inherit; font-size: 13px; font-weight: 600; color: var(--blue); background: none; border: 0; cursor: pointer; padding: 2px }
+.zad { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--cream); transition: border-color .15s }
+.zad.on { border-color: var(--blue); background: var(--blue-soft) }
+.zad input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--blue); cursor: pointer }
+.zad-h { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap }
+.zad-h b { font-size: 14.5px }
+.zad-h span { font-size: 12.5px; color: var(--muted); white-space: nowrap }
+.zad .pr { grid-column: 2; font-family: var(--tex); font-size: 15.5px; overflow-x: auto; min-width: 0; padding: 2px 0 }
+.zad .pr .cz { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; margin-top: 4px }
+.zad .akcje { grid-column: 2; display: flex; gap: 12px }
+/* podgląd A4 */
+.podglad { position: sticky; top: 14px; display: grid; gap: 10px; min-width: 0 }
+.podglad-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--muted) }
+.kartka-scroll { overflow: auto; max-height: calc(100vh - 80px); border-radius: 6px; border: 1.5px solid var(--ink) ; background: #8a8378 }
+.arkusz { color: var(--paper-ink); font-family: var(--body) }
+.strona { background: var(--paper); width: 210mm; min-height: 297mm; padding: 13mm 14mm 14mm; margin: 0 auto 6mm; box-shadow: 0 2px 10px rgba(0,0,0,.25) }
+.kartka-scroll .arkusz { zoom: .62; padding: 6mm 0 }
+.naglowek { display: grid; grid-template-columns: 1fr auto; gap: 2.5mm 6mm; font-size: 12.5pt; color: var(--paper-muted) }
+.naglowek .r { text-align: right }
+.naglowek .gr { display: inline-block; background: var(--paper-ink); color: var(--paper); font-weight: 700; padding: 0 2.4mm; margin: 0 2mm; line-height: 1.35 }
+.naglowek b { color: var(--paper-ink) }
+.tytul { text-align: center; font-weight: 700; font-size: 12.5pt; margin: 7mm 0 5mm }
+.z { display: grid; grid-template-columns: 7mm minmax(0, 1fr) auto; gap: 0 3mm; margin-bottom: 6mm; break-inside: avoid; font-family: var(--tex); font-size: 12.5pt; line-height: 1.55 }
+.z .nr { background: var(--paper-ink); color: var(--paper); font: 700 10.5pt/1 var(--body); width: 6mm; height: 6mm; display: grid; place-items: center; margin-top: .6mm }
+.z .pk { font: 10pt var(--body); color: var(--paper-muted); white-space: nowrap; padding-top: .6mm }
+.z .cz { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2mm 12mm; margin-top: 2mm }
+.z .cz.pion { display: grid; gap: 1.5mm }
+.z .abcd { display: grid; align-items: baseline; grid-template-columns: repeat(4, max-content); gap: 2mm 12mm; margin-top: 2.5mm }
+.z .abcd.dwa { grid-template-columns: repeat(2, max-content) }
+.z .miejsce { height: 38mm }
+.odp-t { width: 100%; border-collapse: collapse; font-family: var(--tex); font-size: 12pt }
+.odp-t td { border: 1px solid #999; padding: 2mm 3mm; vertical-align: top }
+.odp-t td:first-child { width: 26mm; white-space: nowrap; font: 700 10.5pt var(--body) }
+.stopka { font: 8.5pt var(--body); color: var(--paper-muted); text-align: right; margin-top: 4mm }
+/* pasek akcji */
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1.5px solid var(--ink); padding-bottom: env(safe-area-inset-bottom, 0px) }
+.bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 12px; flex-wrap: wrap }
+.bar .suma b { font-family: var(--display); font-size: 18px }
+.btn { font: 700 15px var(--body); border: 1.5px solid var(--ink); background: var(--blue); color: #fff; border-radius: 999px; padding: 10px 22px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink) }
+.btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none }
+.btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink) }
+.uwaga { font-size: 13px; color: var(--muted); margin: 0 }
+@media (max-width: 600px) { .uwaga#pdf-info { display: none } }
+@media (max-width: 900px) { .gl { grid-template-columns: minmax(0, 1fr) } .podglad { position: static } .kartka-scroll .arkusz { zoom: .42 } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+@page { size: A4; margin: 0 }
+@media print {
+  body { background: #fff }
+  body > *:not(.g-main), .g-main > .panel, .podglad-h, .bar, header.g { display: none !important }
+  .g-main { display: block !important; padding: 0 !important; max-width: none } .podglad { position: static }
+  .kartka-scroll { overflow: visible; max-height: none; border: 0; background: none }
+  .kartka-scroll .arkusz { zoom: 1; padding: 0 }
+  .strona { margin: 0; box-shadow: none; min-height: 0; break-after: page }
+  .strona:last-child { break-after: auto }
+}
+</style>
+<header class="g gwrap" id="g-head">
+  <span class="pill">Gabinet nauczyciela</span>
+  <h1>Generator zadań</h1>
+  <p class="lead">Wybierz temat, zaznacz zadania i pobierz gotowy sprawdzian w PDF. Liczby są losowane z szablonów, więc każda grupa i każde losowanie daje nowy zestaw, zawsze z odpowiedziami.</p>
+</header>
+
+<div class="gwrap" id="g-brak" hidden></div>
+<main class="gwrap gl g-main" id="g-main">
+  <section class="panel">
+    <div class="box">
+      <h2>1. Temat</h2>
+      <input type="search" id="q" placeholder="Wpisz temat, np. funkcja wykładnicza" autocomplete="off" aria-label="Temat">
+      <div class="tematy" id="tematy"></div>
+    </div>
+    <div class="box">
+      <h2>2. Ustawienia sprawdzianu</h2>
+      <label class="f">Tytuł na arkuszu<input type="text" id="tytul"></label>
+      <div class="opcje">
+        <span>Grupy:</span>
+        <span class="seg" id="grupy"><button type="button" data-g="A" aria-pressed="false">Tylko A</button><button type="button" data-g="AB" aria-pressed="true">A i B</button></span>
+        <label><input type="checkbox" id="o-odp" checked> Strona z odpowiedziami</label>
+        <label><input type="checkbox" id="o-miejsce"> Miejsce na rozwiązanie</label>
+      </div>
+    </div>
+    <div class="box">
+      <div class="lista-h"><h2>3. Zadania</h2><span><button type="button" class="lnk" id="wszystkie">Zaznacz wszystkie</button> · <button type="button" class="lnk" id="losuj">↻ Nowe liczby we wszystkich</button></span></div>
+      <div id="lista" style="display:grid;gap:10px"></div>
+    </div>
+  </section>
+
+  <section class="podglad" aria-label="Podgląd arkusza">
+    <div class="podglad-h"><span>Podgląd arkusza A4</span><span id="strony"></span></div>
+    <div class="kartka-scroll"><div class="arkusz" id="arkusz"></div></div>
+  </section>
+</main>
+
+<div class="bar" id="g-bar"><div class="gwrap">
+  <span class="suma" id="suma"></span>
+  <span style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <p class="uwaga" id="pdf-info">W oknie drukowania wybierz „Zapisz jako PDF”.</p>
+    <button type="button" class="btn" id="pdf">Pobierz PDF</button>
+  </span>
+</div></div>
+
+
+
+<dialog id="dlg"><form class="dlg" id="auth-form" method="dialog">
+  <h2 id="dlg-title">Zaloguj się</h2>
+  <button type="button" class="gbtn" id="g-login">Kontynuuj z Google</button>
+  <div class="or">albo e-mailem</div>
+  <label id="name-row" hidden>Imię i nazwisko<input id="f-name" autocomplete="name"></label>
+  <label>E-mail<input id="f-email" type="email" autocomplete="email" required></label>
+  <label>Hasło<input id="f-pass" type="password" autocomplete="current-password" minlength="6" required></label>
+  <div class="err" id="f-err" aria-live="polite"></div>
+  <button class="btn-s primary" id="f-submit" type="submit">Zaloguj się</button>
+  <div class="alt" id="link-row"><span>Nie pamiętasz hasła albo dostałeś zaproszenie?</span><button type="button" id="f-link">Wyślij link do logowania</button></div>
+  <div class="alt"><span id="alt-text">Nie masz konta?</span><button type="button" id="alt-btn">Zarejestruj się</button></div>
+  <div class="alt"><button type="button" id="f-close">Zamknij</button></div>
+</form></dialog>
+
+<footer><div class="wrap">
+  <span class="sign">iryna.voloshko</span>
+  <span>Zadania: Centralna Komisja Egzaminacyjna, zestawienie tematyczne matematykaszkolna.pl.</span>
+  <a href="../dla-nauczycieli/">Dla nauczycieli: gabinet z subskrypcją</a>
+</div></footer>
+
+<script type="module">
+// Спільне для сторінок E8 і аркушів: дані, результати учня, вхід через Firebase і закриті завдання.
+const D = {"tematy": [], "zadania": []};
+const FB = {"apiKey":"AIzaSyB3805-WbIEjbE6R62Di6irvn9-iUzpdxM","authDomain":"polska-matematyka.firebaseapp.com","projectId":"polska-matematyka","storageBucket":"polska-matematyka.firebasestorage.app","messagingSenderId":"325870615029","appId":"1:325870615029:web:aa5237f6d943b9649a88bc"};   // налаштування Firebase (не секретні); null — вхід вимкнено
+// номер теми в порядку навчання (build.py: KOLEJNOSC) — «3. Działania na ułamkach»
+const zNr = t => (t.nr ? t.nr + ". " : "") + t.temat;
+const TYPY = { abcd: "Wybór A–D", pf: "Prawda / fałsz", dwa: "Uzupełnij zdania", tn: "Tak / nie + uzasadnienie", otwarte: "Otwarte" };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// Режим уроку: Ірина (адмін) відкриває сторінку з ?uczen=<id> — відповіді пишуться в картку учня (uczniowie/{id}), а не в її власний прогрес
+const UCZEN = new URLSearchParams(location.search).get("uczen");
+const STORE = "e8-wyniki";
+let res = {}; if (!UCZEN) try { res = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) {}
+let cloud = null;   // зберігання прогресу учня в базі (postepy/{uid}), коли він увійшов
+const save = () => { if (!UCZEN) try { localStorage.setItem(STORE, JSON.stringify(res)); } catch (e) {} cloud?.(); };
+
+const all = D.zadania;                       // закриті завдання тут без змісту, поки не прийдуть з бази
+const byId = Object.fromEntries(all.map(t => [t.id, t]));
+const auth = { user: null, status: "out", fb: null };   // status: out | pending | approved | admin
+
+// Статистика занять для вчителя (Ірина, 2026-11-08): res["dzien:РРРР-ММ-ДД"] = { s: секунди роботи на сайті, z: відповіді на завдання,
+// ok: з них правильні, a: завершені аркуші й тести }. Лежить разом з результатами (postepy / картка учня на уроці), тож правила не міняються.
+// Рахуємо учня (і урок з ?uczen=), а не вчителя, який сам переглядає завдання.
+const dzienKlucz = () => "dzien:" + new Date().toLocaleDateString("sv-SE");
+const liczycAktywnosc = () => UCZEN ? ["admin", "teacher"].includes(auth.status) : !["admin", "teacher"].includes(auth.status);
+function aktywnosc(pole, n = 1) {
+  if (!liczycAktywnosc()) return;
+  const k = dzienKlucz(), d = res[k] && typeof res[k] === "object" ? res[k] : (res[k] = {});
+  d[pole] = (Number(d[pole]) || 0) + n;
+}
+// Щоденний звіт для вчителя (Ірина, 2026-11-20): кожна відповідь дня — res["dzien:…"].l = [{ i: id завдання, o: відповідь учня, ok: 1|0, g: "ГГ:ХХ" }].
+// Не більше 150 відповідей на день; журнали старші за 45 днів прибираємо (лишаються лише підсумки s/z/ok/a), щоб документ не ріс.
+const LOG_MAX = 150, LOG_DNI = 45;
+function dziennik(t, odp, good) {
+  if (!liczycAktywnosc() || !t?.id) return;
+  const k = dzienKlucz(), d = res[k] && typeof res[k] === "object" ? res[k] : (res[k] = {});
+  const l = Array.isArray(d.l) ? d.l : (d.l = []);
+  if (l.length < LOG_MAX) l.push({ i: t.id, o: String(odp ?? "").slice(0, 60), ok: good ? 1 : 0, g: new Date().toTimeString().slice(0, 5) });
+  const granica = "dzien:" + new Date(Date.now() - LOG_DNI * 864e5).toLocaleDateString("sv-SE");
+  for (const [kk, v] of Object.entries(res)) if (kk.startsWith("dzien:") && kk < granica && v && v.l) delete v.l;
+}
+const zrobione = (good, t, odp) => { aktywnosc("z"); if (good) aktywnosc("ok"); if (t) dziennik(t, odp, good); };
+// час: поки вкладка відкрита і учень щось робив за останні 10 хв (задачу часто розв'язують у зошиті, тож поріг великий)
+(() => {
+  let ruch = Date.now(), last = Date.now(), bufor = 0;
+  const flush = () => { if (bufor >= 1 && liczycAktywnosc()) { aktywnosc("s", Math.round(bufor)); save(); } bufor = 0; };
+  ["pointerdown", "pointermove", "keydown", "scroll", "input", "touchstart"].forEach(e => addEventListener(e, () => { ruch = Date.now(); }, { passive: true, capture: true }));
+  setInterval(() => {
+    const now = Date.now(), dt = (now - last) / 1000; last = now;
+    if (!document.hidden && now - ruch < 10 * 60e3 && liczycAktywnosc()) bufor += Math.min(dt, 30);
+    if (bufor >= 60) flush();
+  }, 15000);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); else last = Date.now(); });
+})();
+
+// Числова відповідь у відкритому завданні: приймаємо кому чи крапку, дріб через «/», мішаний дріб «1 1/2», пробіли в тисячах, одиниці.
+function czytajLiczbe(v) {
+  let x = String(v ?? "").toLowerCase().replace(/[−–]/g, "-").replace(/[cdmk]?m\s*[23²³](?!\d)/g, " ").replace(/km\/h|[a-ząćęłńóśźż²³%]+\.?/g, " ").trim();
+  if (/^-?\d{1,3}( \d{3})+([,.]\d+)?$/.test(x)) x = x.replace(/ /g, "");          // 1 200 → 1200
+  let m = /^(-?)(\d+) (\d+)\/(\d+)$/.exec(x);                                         // 1 1/2
+  if (m) return (m[1] ? -1 : 1) * (+m[2] + m[3] / m[4]);
+  m = /^(-?\d+(?:[,.]\d+)?)\s*\/\s*(\d+(?:[,.]\d+)?)$/.exec(x);                      // 3/4, 1,5/2
+  if (m) return parseFloat(m[1].replace(",", ".")) / parseFloat(m[2].replace(",", "."));
+  return /^-?\d+(?:[,.]\d+)?$/.test(x) ? parseFloat(x.replace(",", ".")) : NaN;
+}
+const zgodna = (t, v) => { const x = czytajLiczbe(v); return Number.isFinite(x) && Math.abs(x - t.liczba) < 1e-6 * Math.max(1, Math.abs(t.liczba)); };
+// Те саме, що liczba() у build.py: відкрите завдання з відповіддю-числом отримує поле для числа.
+// Потрібно для закритих завдань із бази, завантажених до того, як build.py почав дописувати liczba.
+function dodajLiczbe(t) {
+  if (t.format !== "otwarte" || t.liczba !== undefined || typeof t.answer !== "string") return;
+  const a = t.answer.trim().replace(/\.$/, ""); let m;
+  if ((m = /^(A|B|Tak|Nie)\s*,?\s*([1-3])$/.exec(a))) {   // «Tak/Nie (A/B), ponieważ 1/2/3» → кнопки з автоперевіркою
+    const ab = m[1].length === 1;
+    return Object.assign(t, { format: "tn", tak: ab ? ["A", "B"] : ["T", "N"], options: ["1", "2", "3"], answer: [ab ? m[1] : m[1][0], m[2]] });
+  }
+  if ((m = /^km (\d+) h$/.exec(a))) return Object.assign(t, { liczba: +m[1], jedn: "km/h" });
+  if ((m = /^(\d+) (\d+)$/.exec(a)) && t.temat === "Prawdopodobieństwo") return Object.assign(t, { liczba: m[1] / m[2], jedn: "", ulamek: `${m[1]}/${m[2]}` });
+  m = /^(?:o )?(-?\d+(?:[,.]\d+)?)\s*(km\/h|zł|cm ?2|cm ?3|cm|dm|mm|m ?2|m ?3|m|km|kg|g|%|min|godz\.?|razy|lat|dni|osób|l)?$/.exec(a);
+  if (m) Object.assign(t, { liczba: parseFloat(m[1].replace(",", ".")), jedn: m[2] ? m[2].replace(/ (\d)$/, "$1").replace("2", "²").replace("3", "³") : "" });
+}
+// Ірина, 2026-11-04: у полі для числа — лише число без одиниць, дріб десятковий через кому, звичайний через «/», приклад одразу в полі
+const LICZBA_PH = "tylko liczba, np. 12 · 3,6 · 3/4";
+const LICZBA_INFO = `<span class="q">Wpisz tylko liczbę, bez jednostek. Ułamek dziesiętny z przecinkiem (3,6), zwykły przez ukośnik (3/4).</span>`;
+const odpLiczba = t => t.ulamek || String(t.liczba).replace(".", ",") + (t.jedn ? " " + t.jedn : "");
+
+const nauczyciel = () => auth.status === "admin" || auth.status === "teacher";
+// розділ сторінки за закритими пакетами (m… — матура, p… — E8) і доступ користувача до нього (users.zakres: all | e8 | mp)
+const SEKCJA = (D.pakiety || [])[0]?.[0] === "m" ? "mp" : "e8";
+const wZakresie = () => auth.status === "admin" || !auth.zakres || auth.zakres === "all" || auth.zakres === SEKCJA;
+const dostep = () => (auth.status === "approved" || nauczyciel()) && wZakresie();
+
+const unlocked = t => !t.zamkniete || t.img;
+const openCount = () => all.filter(unlocked).length;
+
+// Повні аркуші CKE, зібрані з завдань бази за джерелом («maj 2026 - zad. 8»); потрібні сторінкам аркушів і кабінету.
+const MIESIACE = ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"];
+const slugify = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+const ARKUSZE = (() => {
+  const g = {};
+  for (const t of all) {
+    const m = /^(\S+) (\d{4}) - zad\. (\d+)$/.exec(t.zrodlo || "");
+    if (!m || +m[2] < 2017 || !MIESIACE.includes(m[1])) continue;   // з 2017 — формат іспиту восьмикласника
+    const key = `${m[1]} ${m[2]}`;
+    const a = (g[key] ||= { nazwa: key, rok: +m[2], mies: MIESIACE.indexOf(m[1]), zadania: [] });
+    if (!a.zadania.some(z => z.nr === +m[3])) a.zadania.push({ t, nr: +m[3] });   // те саме завдання буває у двох темах
+  }
+  return Object.values(g)
+    .map(a => {
+      a.zadania.sort((x, y) => x.nr - y.nr);
+      const nums = a.zadania.map(z => z.nr);
+      a.braki = Math.max(...nums) - new Set(nums).size;
+      a.slug = slugify(a.nazwa);
+      a.max = a.zadania.reduce((s, z) => s + z.t.pkt, 0);
+      return a;
+    })
+    .filter(a => a.braki <= 1 && a.zadania.length >= 15)
+    .sort((a, b) => b.rok - a.rok || b.mies - a.mies);
+})();
+const bySlug = Object.fromEntries(ARKUSZE.map(a => [a.slug, a]));
+const label = a => a.nazwa[0].toUpperCase() + a.nazwa.slice(1);
+const dostepny = a => a.zadania.every(z => unlocked(z.t));
+
+// Praca domowa (prace/{id karty ucznia}.lista, Ірина 2026-11-04): вчитель задає тему (конкретні завдання ids) або аркуш (slug) з терміном.
+// Зроблено = усі завдання мають результат / аркуш розв'язано після призначення (od, мс). w — результати учня.
+const dzienLok = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const terminTxt = s => new Date(s + "T12:00").toLocaleDateString("pl-PL", { day: "numeric", month: "long" });
+function stanPracy(p, w) {
+  let n = 1, done = 0;
+  if (p.typ === "arkusz") { const r = w["arkusz:" + p.slug]; done = r && (r.data || 0) >= (p.od || 0) ? 1 : 0; }
+  else { n = (p.ids || []).length; done = (p.ids || []).filter(id => w[id]).length; }
+  const zrobione = n > 0 && done >= n;
+  return { n, done, zrobione, spoznione: !zrobione && p.termin < dzienLok() };
+}
+const tytulPracy = p => p.typ === "arkusz" ? `Arkusz ${bySlug[p.slug] ? label(bySlug[p.slug]) : p.slug}` : `${p.temat} · ${(p.ids || []).length} zad.`;
+// завдання матури мають id «mp-…» — посилання веде на /matura/
+const linkPracy = p => p.typ === "arkusz" ? `../arkusze/#${encodeURIComponent(p.slug)}` : `../${(p.ids || [])[0]?.startsWith("mp-") ? "matura" : "e8"}/#zadania=${(p.ids || []).map(encodeURIComponent).join(",")}`;
+// Розділи для кабінетів (konto, nauczyciel): на цих сторінках D — завдання E8, а D.mp — список завдань матури (id, temat) з build.py
+const DZIALY = { e8: { nazwa: "Egzamin ósmoklasisty", krotko: "E8", url: "../e8/", tematy: D.tematy, zadania: all },
+                 mp: { nazwa: "Matura podstawowa", krotko: "matura", url: "../matura/", tematy: D.mp?.tematy || [], zadania: D.mp?.zadania || [] } };
+// cel картки учня (e8 | mp | inne) або users.zakres (e8 | mp | all) → розділи, які учень проходить
+const dzialyDla = c => c === "e8" || c === "mp" ? [c] : ["e8", "mp"];
+const etykietaPracy = s => s.zrobione ? `<span class="pd-st ok">✓ zrobione</span>` : s.spoznione ? `<span class="pd-st bad">⚠ po terminie${s.n > 1 ? ` · ${s.done}/${s.n}` : ""}</span>`
+  : `<span class="pd-st">${s.done ? `w trakcie · ${s.done}/${s.n}` : "do zrobienia"}</span>`;
+// спершу незроблені за терміном, потім зроблені
+const sortPrac = (l, w) => l.slice().sort((a, b) => stanPracy(a, w).zrobione - stanPracy(b, w).zrobione || a.termin.localeCompare(b.termin));
+
+// Arkusz miesiąca: щомісяця всі учні пишуть той самий аркуш (по колу, від найстарішого).
+// Перша спроба, завершена в цьому місяці, зберігається в res["miesiac:РРРР-ММ"] — для порівняння місяців.
+const ym = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+const MIESIAC = ym(new Date());
+const arkuszMiesiaca = (m = MIESIAC) => { const [y, mm] = m.split("-").map(Number), l = ARKUSZE.slice().reverse(); return l[(y * 12 + mm - 1) % l.length]; };
+const nazwaMiesiaca = m => { const [y, mm] = m.split("-").map(Number); return MIESIACE[mm - 1][0].toUpperCase() + MIESIACE[mm - 1].slice(1) + " " + y; };
+const proc = r => Math.round(100 * r.pkt / r.max);
+
+function lockedBody() {
+  if (!FB) return `<div class="locked"><b>Zadanie dla zarejestrowanych</b><span>Dostęp wkrótce.</span></div>`;
+  if (auth.status === "pending") return `<div class="locked"><b>Czekasz na akceptację</b><span>Iryna sprawdzi Twoje konto i otworzy dostęp.</span></div>`;
+  if ((auth.status === "approved" || nauczyciel()) && !wZakresie()) return `<div class="locked"><b>Poza Twoim dostępem</b><span>Twój dostęp obejmuje ${auth.zakres === "mp" ? "maturę" : "egzamin ósmoklasisty"}. Napisz do Iryny, jeśli potrzebujesz też tego działu.</span></div>`;
+  if (dostep()) return `<div class="locked"><b>Ładowanie…</b></div>`;
+  return `<div class="locked"><b>Zadanie dla zarejestrowanych</b><span>Zarejestruj się, a po akceptacji zobaczysz wszystkie zadania.</span><button type="button" class="btn-s primary" data-open-auth="up">Zarejestruj się</button></div>`;
+}
+
+function group(name, opts, q) {
+  return `<div class="opts" role="group" aria-label="${esc(q || "Odpowiedź")}">${q ? `<span class="q">${esc(q)}</span>` : ""}${opts.map(o => `<button type="button" class="opt" data-g="${name}" data-v="${o}" aria-pressed="false">${o}</button>`).join("")}</div>`;
+}
+
+/* ---------- Вхід і закриті завдання (Firebase) ---------- */
+
+function notice() {
+  const w = $("#notice-wrap"), closed = all.length - openCount();
+  if (!FB || !closed) { w.innerHTML = ""; return; }
+  if (auth.status === "out") w.innerHTML = `<div class="notice"><p><b>${closed} zadań</b> jest dostępnych tylko dla zarejestrowanych uczniów. Załóż konto, a po akceptacji otworzą się wszystkie.</p><button type="button" class="btn-s primary" data-open-auth="up">Zarejestruj się</button></div>`;
+  else if (auth.status === "pending") w.innerHTML = `<div class="notice"><p>Konto <b>${esc(auth.user.email)}</b> czeka na akceptację. Gdy Iryna je zatwierdzi, odśwież stronę.</p></div>`;
+  else if (!wZakresie()) w.innerHTML = `<div class="notice"><p>Twój dostęp obejmuje <b>${auth.zakres === "mp" ? "maturę podstawową" : "egzamin ósmoklasisty"}</b>. Tutaj widzisz tylko pierwsze zadania z każdego tematu.</p></div>`;
+  else w.innerHTML = "";
+  w.querySelector("[data-open-auth]")?.addEventListener("click", () => openAuth("up"));
+}
+
+function authbar() {
+  // режим учня (Ірина, 2026-11-17): учень лише з E8 (або лише з матурою) бачить тільки свій розділ — прапорець для меню на всіх сторінках (TRYB_UCZNIA у build.py)
+  try {
+    const z = auth.user && !nauczyciel() && auth.status === "approved" && (auth.zakres === "e8" || auth.zakres === "mp") ? auth.zakres : null;
+    const byl = localStorage.getItem("tryb-ucznia");
+    if (z) localStorage.setItem("tryb-ucznia", z); else localStorage.removeItem("tryb-ucznia");
+    if (z && byl !== z) { location.reload(); return; }   // перший вхід: перемалювати меню вже в режимі учня
+  } catch (e) {}
+  const b = $("#authbar");
+  if (!FB) { b.innerHTML = ""; return; }
+  if (!auth.user) b.innerHTML = `<button type="button" id="ab-in">Zaloguj się</button><button type="button" class="primary" id="ab-up">Zarejestruj się</button>`;
+  // вчитель / адмін: без кнопки з ім'ям (вона вела на «учнівський» кабінет), лише «Moi uczniowie»
+  else b.innerHTML = `${nauczyciel() ? `<a class="btn-s" href="../nauczyciel/">Moi uczniowie</a>` : `<a class="btn-s" href="../konto/">${esc(auth.user.isAnonymous ? auth.imie || "Mój gabinet" : auth.user.displayName || auth.user.email)}</a>`}${auth.status === "admin" ? `<a class="btn-s" href="../admin/">Panel</a>` : ""}<button type="button" id="ab-out">Wyloguj</button>`;
+  $("#ab-in")?.addEventListener("click", () => openAuth("in"));
+  $("#ab-up")?.addEventListener("click", () => openAuth("up"));
+  $("#ab-out")?.addEventListener("click", () => (!auth.user.isAnonymous || confirm("Wylogować się? Żeby wrócić do gabinetu, otwórz ponownie swój link od nauczyciela.")) && auth.fb.signOut(auth.fb.auth).then(() => { try { localStorage.removeItem(STORE); } catch (e) {} location.reload(); }));
+}
+
+let mode = "in";
+function openAuth(m) {
+  mode = m;
+  $("#dlg-title").textContent = m === "up" ? "Załóż konto" : "Zaloguj się";
+  $("#f-submit").textContent = m === "up" ? "Zarejestruj się" : "Zaloguj się";
+  $("#name-row").hidden = m !== "up";
+  $("#f-pass").autocomplete = m === "up" ? "new-password" : "current-password";
+  $("#alt-text").textContent = m === "up" ? "Masz już konto?" : "Nie masz konta?";
+  $("#alt-btn").textContent = m === "up" ? "Zaloguj się" : "Zarejestruj się";
+  $("#f-err").textContent = "";
+  $("#dlg").showModal();
+}
+$("#alt-btn").onclick = () => openAuth(mode === "up" ? "in" : "up");
+$("#f-close").onclick = () => $("#dlg").close();
+
+const ERR = {
+  "auth/invalid-credential": "Nieprawidłowy e-mail lub hasło.", "auth/wrong-password": "Nieprawidłowe hasło.",
+  "auth/user-not-found": "Nie ma konta z tym e-mailem.", "auth/email-already-in-use": "To konto już istnieje. Zaloguj się.",
+  "auth/weak-password": "Hasło musi mieć co najmniej 6 znaków.", "auth/invalid-email": "Sprawdź adres e-mail.",
+  "auth/popup-closed-by-user": "", "auth/too-many-requests": "Za dużo prób. Spróbuj za kilka minut."
+};
+const showErr = e => { $("#f-err").textContent = ERR[e.code] ?? "Coś poszło nie tak. Spróbuj ponownie."; };
+
+async function initFirebase() {
+  if (!FB) { authbar(); return; }
+  const V = "10.12.2", base = `https://www.gstatic.com/firebasejs/${V}/`;
+  const [app, a, fs] = await Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js"), import(base + "firebase-firestore.js")]);
+  const fbApp = app.initializeApp(FB);
+  const fauth = a.getAuth(fbApp), db = fs.getFirestore(fbApp);
+  auth.fb = { auth: fauth, signOut: a.signOut };
+
+  // вхід посиланням на e-mail (Firebase сам надсилає лист): для учнів, яких запросив вчитель, і якщо забули пароль
+  const LINK_URL = location.origin + "/konto/";
+  $("#f-link").onclick = async () => {
+    const email = $("#f-email").value.trim();
+    if (!email) { $("#f-err").textContent = "Wpisz swój e-mail powyżej."; return; }
+    try {
+      await a.sendSignInLinkToEmail(fauth, email, { url: LINK_URL, handleCodeInApp: true });
+      try { localStorage.setItem("email-link", email); } catch (e) {}
+      $("#f-err").textContent = ""; alert(`Wysłaliśmy link do logowania na ${email}. Otwórz e-mail i kliknij link (sprawdź też spam).`); $("#dlg").close();
+    } catch (err) { showErr(err); }
+  };
+  auth.wyslijZaproszenie = email => a.sendSignInLinkToEmail(fauth, email, { url: LINK_URL, handleCodeInApp: true });
+  if (a.isSignInWithEmailLink(fauth, location.href)) {
+    let email = null; try { email = localStorage.getItem("email-link"); } catch (e) {}
+    email ||= prompt("Podaj e-mail, na który przyszedł link:");
+    if (email) await a.signInWithEmailLink(fauth, email.trim(), location.href).then(() => { try { localStorage.removeItem("email-link"); } catch (e) {} },
+      e => alert(e.code === "auth/invalid-action-code" ? "Ten link już wygasł albo został użyty. Wyślij nowy w oknie logowania." : "Nie udało się zalogować linkiem. Sprawdź e-mail i spróbuj ponownie."));
+    history.replaceState(null, "", location.pathname + location.hash);
+  }
+
+  // вхід за особистим посиланням від вчителя (/konto/#k=<токен>), без e-mailу: анонімний акаунт Firebase на цьому пристрої,
+  // прив'язаний до картки через linki/{токен}; вчитель може перегенерувати або вимкнути посилання (тоді доступ зникає)
+  const kLink = new URLSearchParams(location.hash.slice(1)).get("k");
+  if (kLink && /^[a-f0-9]{32,64}$/.test(kLink)) {
+    history.replaceState(null, "", location.pathname + location.search);
+    await fauth.authStateReady();
+    if (fauth.currentUser && !fauth.currentUser.isAnonymous) alert("Jesteś zalogowany na swoje konto. Link ucznia otwórz w innej przeglądarce albo najpierw się wyloguj.");
+    else {
+      try { localStorage.setItem("link-ucznia", kLink); } catch (e) {}
+      auth.nowyLink = kLink;
+      if (!fauth.currentUser) await a.signInAnonymously(fauth).catch(e => alert("Nie udało się otworzyć linku: " + (e.code || e.message)));
+    }
+  }
+
+  $("#g-login").onclick = () => a.signInWithPopup(fauth, new a.GoogleAuthProvider()).then(() => $("#dlg").close(), showErr);
+  $("#auth-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = $("#f-email").value.trim(), pass = $("#f-pass").value;
+    try {
+      if (mode === "up") {
+        const cred = await a.createUserWithEmailAndPassword(fauth, email, pass);
+        const name = $("#f-name").value.trim();
+        if (name) await a.updateProfile(cred.user, { displayName: name });
+      } else await a.signInWithEmailAndPassword(fauth, email, pass);
+      $("#dlg").close();
+    } catch (err) { showErr(err); }
+  });
+
+  a.onAuthStateChanged(fauth, async user => {
+    auth.user = user;
+    if (!user) { auth.status = "out"; authbar(); render(); return; }
+    if (user.isAnonymous) return uczenZLinku(user, fs, db);
+    const ref = fs.doc(db, "users", user.uid);
+    let snap = await fs.getDoc(ref).catch(() => null);
+    if (!snap || !snap.exists()) {
+      await fs.setDoc(ref, { email: user.email, name: user.displayName || $("#f-name").value.trim() || "", approved: false, created: fs.serverTimestamp() }).catch(() => {});
+      snap = await fs.getDoc(ref).catch(() => null);
+    }
+    const isAdmin = await fs.getDocs(fs.query(fs.collection(db, "users"), fs.limit(1))).then(() => true, () => false);
+    // запрошення від вчителя (zaproszenia/{email}): учень сам отримує доступ і прив'язується до картки вчителя (powiazania/{uid})
+    if (!isAdmin && user.emailVerified && user.email) {
+      const em = user.email.toLowerCase(), z = await fs.getDoc(fs.doc(db, "zaproszenia", em)).then(d => d.exists() ? d.data() : null, () => null);
+      if (z) {
+        const zk = z.zakres || "e8";
+        if (!snap?.data()?.approved || snap?.data()?.zakres !== zk) await fs.updateDoc(ref, { approved: true, zakres: zk }).catch(e => console.warn(e));
+        const pref = fs.doc(db, "powiazania", user.uid), p = await fs.getDoc(pref).then(d => d.exists() ? d.data() : null, () => null);
+        if (!p || p.karta !== z.karta || p.owner !== z.owner) await fs.setDoc(pref, { owner: z.owner, karta: z.karta, email: em }).catch(e => console.warn(e));
+        snap = await fs.getDoc(ref).catch(() => snap);
+      }
+    }
+    // підписка вчителя: дата «оплачено до» в його профілі (ставить Ірина в Panel)
+    const doK = snap?.data()?.nauczycielDo;
+    auth.nauczycielDo = doK?.toDate ? doK.toDate() : doK ? new Date(doK) : null;
+    auth.zakres = snap?.data()?.zakres || null;
+    auth.limitUczniow = Number(snap?.data()?.limitUczniow) || null;   // з оплаченого пакета (2026-12-07); немає — без ліміту
+    const isTeacher = !isAdmin && !!auth.nauczycielDo && auth.nauczycielDo > new Date();
+    Object.assign(auth, { db, fs });
+    if (UCZEN && (isAdmin || isTeacher)) {
+      // урок з учнем: беремо його результати і зберігаємо туди ж
+      const uref = fs.doc(db, "uczniowie", UCZEN);
+      const u = await fs.getDoc(uref).then(d => d.exists() ? d.data() : null, () => null);
+      if (u?.nazwisko) u.imie = [u.nazwisko, u.imie, u.ojciec].filter(Boolean).join(" ");   // повне ім'я в смужці уроку й підписах
+      res = u?.wyniki || {};
+      let timer;
+      cloud = () => { clearTimeout(timer); timer = setTimeout(() => fs.setDoc(uref, { wyniki: res, updated: fs.serverTimestamp() }, { merge: true }).catch(e => console.warn(e)), 800); };
+      lekcjaBar(u);
+    } else {
+    // прогрес: зливаємо локальні результати з тими, що на акаунті, і далі зберігаємо в базу
+    const pref = fs.doc(db, "postepy", user.uid);
+    const remote = await fs.getDoc(pref).then(d => d.exists() ? d.data().wyniki || {} : {}, () => null);
+    if (remote) {
+      res = { ...res, ...remote };
+      try { localStorage.setItem(STORE, JSON.stringify(res)); } catch (e) {}
+      let timer;
+      cloud = () => { clearTimeout(timer); timer = setTimeout(() => fs.setDoc(pref, { wyniki: res, updated: fs.serverTimestamp() }).catch(e => console.warn(e)), 1200); };
+      if (Object.keys(res).length !== Object.keys(remote).length) cloud();
+    }
+    }
+    auth.status = isAdmin ? "admin" : isTeacher ? "teacher" : snap?.data()?.approved ? "approved" : "pending";
+    authbar(); render();
+    await wczytajPakiety(fs, db);
+  });
+}
+
+// закриті завдання з бази; dostep() уже враховує розділ: пакети чужого розділу не вантажимо
+async function wczytajPakiety(fs, db) {
+  if (!dostep() || globalThis.BEZ_PAKIETOW) return;
+  try {
+    // лише пакети цього розділу (D.pakiety), щоб сторінка не тягнула закриті завдання інших розділів
+    const packs = D.pakiety ? await Promise.all(D.pakiety.map(id => fs.getDoc(fs.doc(db, "pakiety", id)).catch(() => null)))
+                            : (await fs.getDocs(fs.collection(db, "pakiety"))).docs;
+    packs.forEach(p => p?.exists?.() !== false && JSON.parse(p?.data()?.dane || "[]").forEach(z => { if (byId[z.id]) dodajLiczbe(Object.assign(byId[z.id], z)); }));
+  } catch (e) { console.warn(e); }
+  render();
+}
+
+// учень, що увійшов за посиланням: powiazania/{uid}{owner,karta,token} → linki/{token}{owner,karta,zakres,imie}
+async function uczenZLinku(user, fs, db) {
+  const pref = fs.doc(db, "powiazania", user.uid);
+  let p = await fs.getDoc(pref).then(d => d.exists() ? d.data() : null, () => null);
+  const nowy = auth.nowyLink; auth.nowyLink = null;
+  if (nowy && p?.token !== nowy) {
+    const l = await fs.getDoc(fs.doc(db, "linki", nowy)).then(d => d.exists() ? d.data() : null, () => null);
+    if (l) { p = { owner: l.owner, karta: l.karta, token: nowy }; await fs.setDoc(pref, p).catch(e => console.warn(e)); }
+  }
+  const l = p?.token ? await fs.getDoc(fs.doc(db, "linki", p.token)).then(d => d.exists() ? d.data() : null, () => null) : null;
+  if (!l || l.karta !== p.karta || l.owner !== p.owner) {
+    alert("Ten link do gabinetu już nie działa. Poproś nauczyciela o nowy.");
+    await auth.fb.signOut(auth.fb.auth); return;
+  }
+  Object.assign(auth, { db, fs, zakres: l.zakres || "e8", imie: l.imie || "", status: "approved" });
+  const remote = await fs.getDoc(fs.doc(db, "postepy", user.uid)).then(d => d.exists() ? d.data().wyniki || {} : {}, () => null);
+  if (remote) {
+    res = { ...res, ...remote };
+    try { localStorage.setItem(STORE, JSON.stringify(res)); } catch (e) {}
+    let timer;
+    cloud = () => { clearTimeout(timer); timer = setTimeout(() => fs.setDoc(fs.doc(db, "postepy", user.uid), { wyniki: res, updated: fs.serverTimestamp() }).catch(e => console.warn(e)), 1200); };
+    if (Object.keys(res).length !== Object.keys(remote).length) cloud();
+  }
+  authbar(); render();
+  await wczytajPakiety(fs, db);
+}
+
+// смужка «Lekcja z …» над сторінкою в режимі уроку
+function lekcjaBar(u) {
+  const bar = document.createElement("div");
+  bar.className = "lekcja";
+  bar.innerHTML = u ? `<span>Lekcja z: <b>${esc(u.imie)}</b> · odpowiedzi zapisują się w karcie ucznia</span><a href="../nauczyciel/#${encodeURIComponent(UCZEN)}">Zakończ lekcję →</a>`
+                    : `<span>Nie znaleziono ucznia.</span><a href="../nauczyciel/">Wróć →</a>`;
+  document.body.prepend(bar);
+  auth.uczen = u;
+  // посилання на завдання, аркуші й кабінет усередині сторінки лишаються в режимі уроку
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href]");
+    if (!a || a.closest("header.site, .lekcja") || !/\/(e8|arkusze|matura|konto)\//.test(a.href)) return;
+    const x = new URL(a.href); x.searchParams.set("uczen", UCZEN); a.href = x.href;
+  }, true);
+}
+
+// PDF для домашнього: сторінки A4 у вигляді аркушів matematykaszkolna.pl (заголовок, «Zad. 1 (1 pkt) (джерело)», номер сторінки),
+// складаються на canvas і зберігаються jsPDF як файл. Нумерація завдань — своя, від 1.
+// plik: true — без питання про відповіді, повертає File (для ДЗ у Telegram) замість збереження
+async function drukuj(lista, { sekcja, temat, podpis, plik }) {
+  const l = lista.filter(t => unlocked(t) && t.img);
+  if (!l.length) { alert("Brak dostępnych zadań do pobrania."); return; }
+  const zOdp = !plik && confirm(`PDF: ${l.length} zadań.\n\nDodać na końcu stronę z odpowiedziami (dla nauczyciela)?\nOK — z odpowiedziami, Anuluj — bez odpowiedzi.`);
+  if (!globalThis.jspdf) await new Promise((ok, err) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"; s.onload = ok; s.onerror = err; document.head.append(s); });
+  const W = 1323, H = 1871, M = 71, TOP = 90, BOT = 150;          // A4 при 160 dpi — так само, як вирізані картинки завдань
+  const load = t => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = new URL(t.img, location.href).href; });
+  const imgs = await Promise.all(l.map(load));
+  const strony = []; let c, x, y;
+  const nowa = () => {
+    c = document.createElement("canvas"); c.width = W; c.height = H; x = c.getContext("2d");
+    x.fillStyle = "#fff"; x.fillRect(0, 0, W, H); x.fillStyle = "#000"; x.textBaseline = "alphabetic"; strony.push(c); y = TOP;
+  };
+  const srodek = (txt, font, yy) => { x.font = font; x.fillText(txt, (W - x.measureText(txt).width) / 2, yy); };
+  nowa();
+  srodek(sekcja, "30px 'Times New Roman', Times, serif", y + 30); srodek(temat, "30px 'Times New Roman', Times, serif", y + 68); y += 90;
+  if (podpis) { srodek(podpis, "italic 22px 'Times New Roman', Times, serif", y + 6); y += 30; }
+  y += 16;
+  l.forEach((t, i) => {
+    const im = imgs[i]; if (!im) return;
+    let w = im.naturalWidth, h = im.naturalHeight;
+    const maxH = H - TOP - BOT - 40; if (h > maxH) { w = w * maxH / h; h = maxH; }
+    if (w > W - 2 * M + 30) { h = h * (W - 2 * M + 30) / w; w = W - 2 * M + 30; }
+    if (y + 34 + h > H - BOT) nowa();
+    x.font = "bold 24px 'Times New Roman', Times, serif"; const z = `Zad. ${i + 1}`; x.fillText(z, M, y + 24);
+    let xx = M + x.measureText(z).width;
+    x.font = "24px 'Times New Roman', Times, serif"; x.fillText(` (${t.pkt} pkt)`, xx, y + 24); xx += x.measureText(` (${t.pkt} pkt)`).width;
+    if (t.zrodlo) x.fillText(`   (${t.zrodlo})`, xx, y + 24);
+    x.drawImage(im, M - 15, y + 32, w, h);
+    y += 32 + h + 22;
+  });
+  if (zOdp) {
+    const odp = t => Array.isArray(t.answer) ? t.answer.join(", ") : t.answer ?? "—";
+    nowa(); srodek("Odpowiedzi", "30px 'Times New Roman', Times, serif", y + 30); y += 70;
+    const kol = 4, sz = (W - 2 * M) / kol;
+    l.forEach((t, i) => {
+      const k = i % kol; if (k === 0 && i) y += 44;
+      if (y > H - BOT) { nowa(); }
+      x.font = "bold 22px 'Times New Roman', Times, serif"; x.fillText(`Zad. ${i + 1}`, M + k * sz, y);
+      x.font = "22px 'Times New Roman', Times, serif"; x.fillText(String(odp(t)).slice(0, 18), M + k * sz + 82, y);
+    });
+  }
+  const n = strony.length;
+  strony.forEach((s, i) => { const g = s.getContext("2d"); g.fillStyle = "#000";
+    g.font = "22px 'Times New Roman', Times, serif"; const p = `– ${i + 1} –`; g.fillText(p, (W - g.measureText(p).width) / 2, H - 92);
+    g.font = "18px Inter, Arial, sans-serif"; const v = "Voloshko Iryna · Matematyka"; g.fillText(v, (W - g.measureText(v).width) / 2, H - 62); });
+  const pdf = new jspdf.jsPDF({ unit: "mm", format: "a4" });
+  strony.forEach((s, i) => { if (i) pdf.addPage(); pdf.addImage(s.toDataURL("image/png"), "PNG", 0, 0, 210, 297, undefined, "FAST"); });
+  const nazwa = `${temat} - zadania${zOdp ? " z odpowiedziami" : ""}.pdf`.replace(/[\\/:*?"<>|]/g, "-");
+  if (plik) return new File([pdf.output("blob")], nazwa, { type: "application/pdf" });
+  pdf.save(nazwa);
+}
+
+// плавна зміна вмісту на сторінці (наступне завдання, аркуш, учень): старе м'яко зникає, нове з'являється; без підтримки браузера чи при вимкнених анімаціях — просто одразу
+const plynnie = fn => document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches ? document.startViewTransition(fn) : fn();
+
+// Генератор завдань (Ірина, 2026-11-10): шаблони зі змінними числами й готовою відповіддю.
+// Тема → список шаблонів; кожен шаблон z(rnd) повертає { tresc, pkt, odp } (LaTeX у $…$, KaTeX).
+// rnd — детермінований генератор: та сама «насінина» = ті самі числа (Grupa A/B = різні насінини).
+// Оригінали видавництв не копіюємо: лише тип завдання, числа й формулювання власні.
+
+const GEN = (() => {
+  // --- випадковість і дроби ---
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const R = r => ({ int: (a, b) => a + Math.floor(r() * (b - a + 1)), pick: a => a[Math.floor(r() * a.length)], r,
+    nz(a, b) { let x; do x = this.int(a, b); while (x === 0); return x; },
+    shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; } });
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+  const F = (n, d = 1) => { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); return { n: n / g, d: d / g }; };
+  const fpow = (f, k) => k >= 0 ? F(f.n ** k, f.d ** k) : F(f.d ** -k, f.n ** -k);
+  const fadd = (a, b) => F(a.n * b.d + b.n * a.d, a.d * b.d);
+  // дріб у LaTeX: 3, -\frac{1}{2}, \frac{8}{27}
+  const tf = (f, dfrac = true) => f.d === 1 ? String(f.n) : (f.n < 0 ? "-" : "") + `\\${dfrac ? "dfrac" : "frac"}{${Math.abs(f.n)}}{${f.d}}`;
+  const par = f => f.d === 1 && f.n >= 0 ? String(f.n) : `\\left(${tf(f)}\\right)`;
+  // a + b√s у показнику: «3+2\sqrt{2}», «2\sqrt{2}-3», «\sqrt{5}», «-\sqrt{3}»
+  const ex = (a, b, s) => {
+    const r = b === 0 ? "" : `${b === 1 ? "" : b === -1 ? "-" : b}\\sqrt{${s}}`;
+    if (!r) return String(a);
+    if (a === 0) return r;
+    return b > 0 ? `${r}${a > 0 ? "+" : ""}${a}` : `${a}${r}`;
+  };
+  const lin = (a, b, v = "x") => `${a === 1 ? "" : a === -1 ? "-" : a}${v}${b > 0 ? "+" + b : b < 0 ? b : ""}`;
+  const pol = n => String(n).replace(".", ",");   // польська десяткова кома
+
+  // --- шаблони теми «Funkcja wykładnicza» (ліцей, кл. 3; матура) ---
+  const SQ = [2, 3, 5, 6, 7];
+  const wykladnicza = [
+    { id: "fw-potega", nazwa: "Zapisz jako potęgę o danej podstawie", typ: "obliczenia", pkt: 3,
+      z(r) {
+        const p = r.pick([2, 3, 5]), s = r.pick(SQ), a = r.int(1, 5), b = r.int(1, 4), c = r.int(1, 5);
+        const [u, v] = r.shuffle(SQ).slice(0, 2).sort((x, y) => y - x);
+        return { tresc: `Zapisz wartość wyrażenia w postaci potęgi o podstawie $${p}$.`,
+          czesci: [`$${p}^{${ex(a, -1, s)}}\\cdot ${p}^{${ex(b, 1, s)}}$`,
+                   `$\\left(\\dfrac{1}{${p}}\\right)^{-\\sqrt{${s}}}:${p}^{${ex(c, -1, s)}}$`,
+                   `$\\left(${p * p}^{\\sqrt{${u}}-\\sqrt{${v}}}\\right)^{\\sqrt{${u}}+\\sqrt{${v}}}$`],
+          odp: [`$${p}^{${a + b}}$`, `$${p}^{${ex(-c, 2, s)}}$`, `$${p}^{${2 * (u - v)}}$`] };
+      } },
+    { id: "fw-porownaj", nazwa: "Porównaj dwie potęgi (A–D)", typ: "zamknięte", pkt: 1,
+      z(r) {
+        const q = r.pick([[2, 3], [3, 4], [3, 2], [5, 4], [2, 5], [5, 3], [4, 7]]), f = F(q[0], q[1]);
+        let s, k; let m; do { s = r.pick([2, 3, 5, 6, 7, 8, 10, 11]); k = r.int(1, 3); m = r.int(0, 2); } while (k * k === s || k - m === 0 || k - m === 1);
+        const wiecej = f.n > f.d;
+        const aWieksze = (s > k * k) === wiecej;
+        const opc = [`$a\\cdot b=${par(f)}^{${k}\\sqrt{${s}}}$`, `$a=b$`, `$a>b$`, `$b>a$`];
+        return { tresc: `Dane są liczby $a=${par(f)}^{${ex(-m, 1, s)}}$ i $b=${par(f)}^{${k - m}}$. Prawdą jest, że:`,
+          abcd: opc, odp: aWieksze ? "C" : "D" };
+      } },
+    { id: "fw-t", nazwa: "Dla jakich t zachodzi równość", typ: "obliczenia", pkt: 2,
+      z(r) {
+        const p = r.pick([2, 3, 5]), s = r.pick(SQ), m = r.int(3, 9), n = r.int(1, 4), k = r.int(1, 3), w = r.int(1, 3);
+        return { tresc: `Dla jakich wartości $t$ zachodzi równość?`,
+          czesci: [`$${p}^{${ex(m, -1, s)}}\\cdot t=${p}^{${ex(n, 1, s)}}$`,
+                   `$t:${p}^{${ex(w, 1, s)}}=\\left(\\dfrac{1}{${p}}\\right)^{${ex(k, -1, s)}}$`],
+          odp: [`$t=${p}^{${ex(n - m, 2, s)}}$`, `$t=${p}^{${ex(w - k, 2, s)}}$`] };
+      } },
+    { id: "fw-rownanie", nazwa: "Równanie wykładnicze", typ: "obliczenia", pkt: 2,
+      z(r) {
+        let p, m1, m2, a, b, c, d, x;
+        do {
+          p = r.pick([2, 3, 5]); m1 = r.int(1, 3); m2 = r.int(1, 3); a = r.int(1, 3); c = r.int(1, 3); b = r.nz(-3, 3); d = r.nz(-3, 3);
+          x = F(-(m1 * b + m2 * d), m1 * a + m2 * c);
+        } while (m1 === m2 || Math.abs(x.d) > 6 || (p ** Math.max(m1, m2)) > 125);
+        return { tresc: `Rozwiąż równanie $\\;${p ** m1}^{${lin(a, b)}}=\\left(\\dfrac{1}{${p ** m2}}\\right)^{${lin(c, d)}}$.`,
+          odp: `$x=${tf(x)}$` };
+      } },
+    { id: "fw-nierownosc", nazwa: "Nierówność wykładnicza", typ: "obliczenia", pkt: 2,
+      z(r) {
+        let p, m1, m2, b, d, v;
+        do { p = r.pick([2, 3]); m1 = r.int(1, 3); m2 = r.int(1, 3); b = r.nz(-3, 3); d = r.nz(-3, 3); v = F(m2 * d - m1 * b, m1 + m2); } while (m1 === m2 || v.d > 5);
+        const z = r.pick([">", "\\ge", "<", "\\le"]);
+        // (1/p^m1)^{x+b} z (p^m2)^{x-d}  ⇔  -m1(x+b) z m2(x-d)  ⇔  x (z odwrócony) v
+        const prz = { ">": `$x\\in\\left(-\\infty,\\ ${tf(v)}\\right)$`, "\\ge": `$x\\in\\left(-\\infty,\\ ${tf(v)}\\right]$`,
+                      "<": `$x\\in\\left(${tf(v)},\\ +\\infty\\right)$`, "\\le": `$x\\in\\left[${tf(v)},\\ +\\infty\\right)$` }[z];
+        return { tresc: `Rozwiąż nierówność $\\;\\left(\\dfrac{1}{${p ** m1}}\\right)^{${lin(1, b)}} ${z} ${p ** m2}^{${lin(1, -d)}}$.`, odp: prz };
+      } },
+    { id: "fw-punkt", nazwa: "Wykres przez punkt: wyznacz a", typ: "obliczenia", pkt: 2,
+      z(r) {
+        let a, k, m, v, w;
+        do {
+          a = r.pick([F(2), F(3), F(4), F(5), F(1, 2), F(1, 3), F(1, 4), F(1, 5), F(2, 3), F(3, 2)]);
+          k = r.pick([-3, -2, 2, 3]); m = r.pick([-2, -1, 3, 4]); v = fpow(a, k); w = fpow(a, m);
+        } while (Math.max(v.n, v.d, w.n, w.d) > 250 || m === k);
+        return { tresc: `Wykres funkcji $f(x)=a^x$, gdzie $a>0$ i $a\\ne 1$, przechodzi przez punkt $P=\\left(${k},\\ ${tf(v)}\\right)$.`,
+          czesci: [`Wyznacz $a$.`, `Oblicz $f(${m})$.`, `Czy funkcja $f$ jest rosnąca, czy malejąca?`],
+          odp: [`$a=${tf(a)}$`, `$f(${m})=${tf(w)}$`, a.n > a.d ? "rosnąca" : "malejąca"], pkt: 3 };
+      } },
+    { id: "fw-uporzadkuj", nazwa: "Uporządkuj potęgi malejąco", typ: "obliczenia", pkt: 2,
+      z(r) {
+        let p, n1, n2, n3, h;
+        do { p = r.pick([2, 3, 5]); n1 = r.int(2, 7); n2 = r.int(3, 14); n3 = r.int(8, 40); h = { a: 6 * n1, b: 3 * n2, c: n3 }; }
+        while (new Set(Object.values(h)).size < 3);
+        const kol = Object.keys(h).sort((x, y) => h[y] - h[x]);
+        const wyk = x => pol(h[x] / 2);
+        return { tresc: `Uporządkuj liczby $a=\\left(\\dfrac{1}{${p ** 3}}\\right)^{-${n1}}$, $\\;b=\\left(${p}\\sqrt{${p}}\\right)^{${n2}}$, $\\;c=\\left(\\dfrac{\\sqrt{${p}}}{${p}}\\right)^{-${n3}}$ w kolejności malejącej.`,
+          odp: `$${kol.join(">")}$ $\\;\\left(a=${p}^{${wyk("a")}},\\ b=${p}^{${wyk("b")}},\\ c=${p}^{${wyk("c")}}\\right)$` };
+      } },
+    { id: "fw-przesuniecie", nazwa: "Przesunięty wykres: zbiór wartości, asymptota", typ: "obliczenia", pkt: 3,
+      z(r) {
+        const b = r.pick([F(2), F(3), F(1, 2), F(1, 3)]), p = r.nz(-4, 4), q = r.nz(-5, 5), j = r.pick([-2, -1, 1, 2]);
+        const wart = fadd(fpow(b, j), F(q));
+        return { tresc: `Dana jest funkcja $f(x)=${par(b)}^{${lin(1, -p)}}${q > 0 ? "+" : ""}${q}$.`,
+          czesci: [`Podaj zbiór wartości funkcji $f$.`, `Podaj równanie asymptoty poziomej wykresu funkcji $f$.`, `Oblicz $f(${p + j})$.`],
+          odp: [`$\\left(${q},\\ +\\infty\\right)$`, `$y=${q}$`, `$f(${p + j})=${tf(wart)}$`] };
+      } },
+  ];
+
+  const TEMATY = [
+    { id: "funkcja-wykladnicza", nazwa: "Funkcja wykładnicza", poziom: "Liceum, klasa 3 · matura", szablony: wykladnicza },
+  ];
+
+  // одне завдання: шаблон + насінина + група → готові дані (pkt може залежати від варіанта)
+  const zadanie = (sz, seed, grupa) => {
+    const r = R(rng(seed * 7919 + (grupa === "B" ? 104729 : 0) + sz.id.length * 31 + sz.id.charCodeAt(3)));
+    const z = sz.z(r);
+    return { ...z, pkt: z.pkt || sz.pkt, id: sz.id };
+  };
+  const szukaj = q => {
+    const n = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
+    return TEMATY.filter(t => !q.trim() || n(t.nazwa + " " + t.poziom).includes(n(q.trim())) || n(q).split(/\s+/).some(w => w.length > 3 && n(t.nazwa).includes(w)));
+  };
+  return { TEMATY, zadanie, szukaj };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = GEN;
+
+// Generator zadań (Ірина, 2026-11-10): шаблони з generator_szablony.js (build.py дописує їх перед цим файлом).
+// Доступ: адмін і вчитель з оплаченим кабінетом; іншим — пояснення і вхід.
+globalThis.BEZ_PAKIETOW = true;
+// tekst z $…$ → HTML z KaTeX (tekst szablonów jest nasz, ale i tak escapujemy część bez wzorów)
+const tex = s => String(s).split(/(\$[^$]+\$)/).map(p => p.startsWith("$") && p.length > 2
+  ? katex.renderToString(p.slice(1, -1), { throwOnError: false }) : esc(p)).join("");
+const LIT = "abcdefgh";
+
+const st = { temat: null, wybrane: new Set(), seed: {}, grupy: "AB", tytul: "" };
+const T = () => GEN.TEMATY.find(t => t.id === st.temat);
+const seedOf = id => st.seed[id] ?? (st.seed[id] = 1 + Math.floor(Math.random() * 1e6));
+
+function tematy() {
+  const wyn = GEN.szukaj($("#q").value);
+  $("#tematy").innerHTML = wyn.map(t => `<button type="button" class="chip" data-t="${t.id}" aria-pressed="${t.id === st.temat}">${esc(t.nazwa)} <small>${esc(t.poziom)}</small></button>`).join("")
+    + (wyn.length ? "" : `<span class="uwaga">Tego tematu jeszcze nie ma w generatorze.</span>`)
+    + ["Potęgi i pierwiastki", "Funkcja kwadratowa", "Ciągi"].map(n => `<span class="chip wkrotce" title="W przygotowaniu">${n} <small>wkrótce</small></span>`).join("");
+  $("#tematy").querySelectorAll("[data-t]").forEach(b => b.onclick = () => wybierzTemat(b.dataset.t));
+}
+function wybierzTemat(id) {
+  st.temat = id; const t = T();
+  st.wybrane = new Set(t.szablony.slice(0, 5).map(s => s.id));
+  st.tytul = $("#tytul").value = t.nazwa;
+  tematy(); lista(); arkusz();
+}
+
+function zadHtml(z, i, miejsce) {
+  const cz = z.czesci ? `<div class="cz${z.czesci.some(c => !c.startsWith("$")) ? " pion" : ""}">${z.czesci.map((c, j) => `<span>${LIT[j]}) ${tex(c)}</span>`).join("")}</div>` : "";
+  const ab = z.abcd ? `<div class="abcd${z.abcd.join("").length > 90 ? " dwa" : ""}">${z.abcd.map((o, j) => `<span><b>${"ABCD"[j]}.</b> ${tex(o)}</span>`).join("")}</div>` : "";
+  return `<div class="z"><span class="nr">${i + 1}</span><div>${tex(z.tresc)}${cz}${ab}${miejsce && !z.abcd ? `<div class="miejsce"></div>` : ""}</div><span class="pk">( ... / ${z.pkt} p.)</span></div>`;
+}
+const odpTekst = z => Array.isArray(z.odp) ? z.odp.map((o, j) => `${LIT[j]}) ${tex(o)}`).join("&ensp; ") : tex(z.odp);
+
+function lista() {
+  const t = T();
+  if (!t) { $("#lista").innerHTML = `<p class="uwaga">Najpierw wybierz temat.</p>`; return; }
+  $("#lista").innerHTML = t.szablony.map(sz => {
+    const z = GEN.zadanie(sz, seedOf(sz.id), "A"), on = st.wybrane.has(sz.id);
+    return `<div class="zad${on ? " on" : ""}"><input type="checkbox" id="c-${sz.id}" data-id="${sz.id}" ${on ? "checked" : ""}>
+      <label class="zad-h" for="c-${sz.id}"><b>${esc(sz.nazwa)}</b><span>${z.pkt} p. · ${esc(sz.typ)}</span></label>
+      <div class="pr">${tex(z.tresc)}${z.czesci ? `<div class="cz">${z.czesci.map((c, j) => `<span>${LIT[j]}) ${tex(c)}</span>`).join("")}</div>` : ""}${z.abcd ? `<div class="cz">${z.abcd.map((o, j) => `<span><b>${"ABCD"[j]}.</b> ${tex(o)}</span>`).join("")}</div>` : ""}</div>
+      <div class="akcje"><button type="button" class="lnk" data-los="${sz.id}">↻ Inne liczby</button><span class="uwaga">Odp. (A): ${odpTekst(z)}</span></div></div>`;
+  }).join("");
+  $("#lista").querySelectorAll("input[data-id]").forEach(c => c.onchange = () => { c.checked ? st.wybrane.add(c.dataset.id) : st.wybrane.delete(c.dataset.id); c.closest(".zad").classList.toggle("on", c.checked); arkusz(); });
+  $("#lista").querySelectorAll("[data-los]").forEach(b => b.onclick = () => { st.seed[b.dataset.los] = 1 + Math.floor(Math.random() * 1e6); lista(); arkusz(); });
+}
+
+function arkusz() {
+  const t = T();
+  if (!t) { $("#arkusz").innerHTML = ""; $("#suma").textContent = ""; $("#pdf").disabled = true; return; }
+  const sz = t.szablony.filter(s => st.wybrane.has(s.id)), miejsce = $("#o-miejsce").checked;
+  const grupy = st.grupy === "AB" ? ["A", "B"] : ["A"];
+  const zest = Object.fromEntries(grupy.map(g => [g, sz.map(s => GEN.zadanie(s, seedOf(s.id), g))]));
+  const max = zest.A.reduce((a, z) => a + z.pkt, 0);
+  const stopka = `<div class="stopka">voloshkomath.com · Generator zadań Iryny Voloshko</div>`;
+  let html = grupy.map(g => `<div class="strona">
+    <div class="naglowek"><span>Grupa <span class="gr">${g}</span> Klasa ....................</span><span class="r">Data ............</span>
+      <span>Imię i nazwisko ........................................</span><span class="r">Liczba punktów ...... / <b>${max}</b> &ensp;Ocena ............</span></div>
+    <div class="tytul">${esc(st.tytul || t.nazwa)}</div>
+    ${zest[g].map((z, i) => zadHtml(z, i, miejsce)).join("")}${stopka}</div>`).join("");
+  if ($("#o-odp").checked && sz.length) html += `<div class="strona"><div class="tytul" style="margin-top:0">Odpowiedzi · ${esc(st.tytul || t.nazwa)}</div>
+    ${grupy.map(g => `<p style="font-weight:700;margin:5mm 0 2mm">Grupa ${g}</p><table class="odp-t">${zest[g].map((z, i) => `<tr><td>Zadanie ${i + 1}.</td><td>${odpTekst(z)}</td></tr>`).join("")}</table>`).join("")}${stopka}</div>`;
+  $("#arkusz").innerHTML = html;
+  $("#suma").innerHTML = sz.length ? `Wybrano <b>${sz.length}</b> zad. · <b>${max}</b> pkt` : "Zaznacz co najmniej jedno zadanie";
+  $("#strony").textContent = `${grupy.length > 1 ? "Grupy A i B" : "Grupa A"}${$("#o-odp").checked ? " + odpowiedzi" : ""}`;
+  $("#pdf").disabled = !sz.length;
+}
+
+$("#q").oninput = tematy;
+$("#tytul").oninput = e => { st.tytul = e.target.value; arkusz(); };
+$("#grupy").querySelectorAll("button").forEach(b => b.onclick = () => { st.grupy = b.dataset.g; $("#grupy").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); arkusz(); });
+$("#o-odp").onchange = $("#o-miejsce").onchange = arkusz;
+$("#wszystkie").onclick = () => { if (!T()) return; T().szablony.forEach(s => st.wybrane.add(s.id)); lista(); arkusz(); };
+$("#losuj").onclick = () => { st.seed = {}; lista(); arkusz(); };
+$("#pdf").onclick = () => { const t0 = document.title; document.title = (st.tytul || "sprawdzian").replace(/[^\p{L}\p{N} ]+/gu, "").trim(); window.print(); document.title = t0; };
+
+let GOTOWY = false;
+function render() {
+  const ok = nauczyciel();
+  $("#g-main").hidden = $("#g-bar").hidden = !ok; $("#g-brak").hidden = ok;
+  if (!ok) {
+    $("#g-brak").innerHTML = `<section class="box" style="max-width:640px;margin-bottom:40px"><h2>Generator jest dostępny w gabinecie nauczyciela</h2>
+      <p style="margin:0">${auth.user ? "Twoje konto nie ma jeszcze aktywnego gabinetu nauczyciela." : "Zaloguj się kontem nauczyciela, aby tworzyć sprawdziany."}</p>
+      <div class="akcje" style="display:flex;gap:10px;flex-wrap:wrap">${auth.user ? "" : `<button type="button" class="btn-s primary" data-open-auth="in">Zaloguj się</button>`}<a class="btn-s" href="../dla-nauczycieli/">Zobacz ofertę</a></div></section>`;
+    $("#g-brak").querySelector("[data-open-auth]")?.addEventListener("click", () => openAuth("in"));
+    return;
+  }
+  if (!GOTOWY) { GOTOWY = true; tematy(); wybierzTemat(GEN.TEMATY[0].id); }
+}
+render();
+initFirebase().catch(e => { console.warn("Firebase niedostępny", e); $("#authbar").innerHTML = `<span>Logowanie chwilowo niedostępne</span>`; });
+
+</script>
+</body>
+</html>
