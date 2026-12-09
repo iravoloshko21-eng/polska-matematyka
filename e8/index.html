@@ -73,6 +73,13 @@ main { display: grid; gap: 22px; padding-block: 20px 40px }
 .go:disabled { opacity: .45; cursor: default }
 .fb { font-size: 14px; font-weight: 600 }
 .fb.ok { color: var(--ok) } .fb.bad { color: var(--bad) }
+/* мікроанімація відповіді (2026-12-09): «✓ Dobrze!» м'яко підстрибує, помилка — легкий «ні»; reduced-motion — без руху */
+.fb.ok, .task-h .done.ok, .opt.right { animation: odp-ok .5s cubic-bezier(.3, 1.5, .5, 1) both }
+.fb.bad, .task-h .done.bad { animation: odp-zle .4s ease both }
+.fb.ok { display: inline-block; transform-origin: left center }
+@keyframes odp-ok { 0% { transform: scale(.6); opacity: 0 } 60% { transform: scale(1.08); opacity: 1 } 100% { transform: none } }
+@keyframes odp-zle { 0%, 100% { transform: none } 25% { transform: translateX(-4px) } 50% { transform: translateX(3px) } 75% { transform: translateX(-2px) } }
+@media (prefers-reduced-motion: reduce) { .fb.ok, .fb.bad, .task-h .done.ok, .task-h .done.bad, .opt.right { animation: none } }
 .open-in { font: inherit; padding: 9px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); min-width: 0; flex: 1 1 200px }
 .key { background: var(--blue-soft); border-radius: 12px; padding: 10px 14px; font-weight: 600 }
 .more { justify-self: center; font: inherit; font-weight: 700; padding: 10px 22px; border-radius: 999px; border: 0; background: var(--ink); color: var(--cream); cursor: pointer }
