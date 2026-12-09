@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arkusze maturalne · Voloshko Iryna</title>
+<meta name="description" content="Arkusze maturalne CKE z matematyki: matura podstawowa (maj, czerwiec, sierpień, próbna). PDF do otwarcia i pobrania. Voloshko Iryna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Сторінка «Arkusze maturalne» /matura/arkusze/ (Ірина, 2026-11-14): PDF-аркуші CKE, вкладки podstawowa / rozszerzona,
+   список — ARKUSZE_MATURA у build.py, файли _strona/arkusze-matura/<slug>.pdf. Шаблон скопійовано з konspekty.html.
+   Сторінка «Konspekty» (Ірина, 2026-11-14): PDF-конспекти Ірини, вкладки E8 / matura podstawowa / matura rozszerzona.
+   Список — KONSPEKTY у build.py, файли _strona/konspekty/<slug>.pdf, прев'ю konspekty/podglad/<slug>.jpg. Стилі карток — як на «Trenażery».
+   Компактна головна (Ірина, 2026-11-02): лише вибір розділу великими картками, решта — на окремих сторінках.
+   Стиль Ірини «styl-2» (motyw.css дописує build.py): кремовий фон, чорні рамки, жорсткі тіні, синій/лайм/корал.
+   Zadanie dnia прибрано, Arkusz miesiąca — на сторінці arkusze/. */
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px) }
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5 }
+a { color: inherit }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px }
+header.site .logo span { color: var(--blue) }
+
+main.wybor { max-width: 640px; margin: 0 auto; padding: 44px 16px 60px }
+.kicker { display: inline-block; background: var(--ink); color: var(--cream); font-size: 12px; font-weight: 700; border-radius: 999px; padding: 4px 12px }
+main.wybor h1 { font-size: clamp(32px, 6vw, 56px); line-height: .98; margin: 14px 0 10px }
+main.wybor h1 span { color: var(--blue) }
+.lead { margin: 0 0 30px; color: var(--muted); font-size: 16px; max-width: 46ch }
+
+.lista { display: grid; gap: 14px }
+.karta { display: flex; align-items: center; gap: 18px; text-decoration: none; color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); border-radius: 20px; padding: 16px 18px; box-shadow: 5px 5px 0 var(--ink); transition: transform .15s, box-shadow .15s }
+a.karta:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink) }
+.ic { flex: none; width: 58px; height: 58px; border-radius: 14px; border: 1.5px solid var(--ink); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 22px }
+.t { flex: 1; min-width: 0 }
+.t b { display: block; font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -.01em; line-height: 1.2 }
+.t small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 4px }
+.ar { font-family: var(--display); font-weight: 800; font-size: 20px }
+.i-blue { background: var(--blue); color: #fff } .i-coral { background: var(--coral) } .i-lime { background: var(--lime) } .i-ink { background: var(--ink); color: var(--cream) }
+.badge { font-size: 11.5px; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 10px; white-space: nowrap }
+
+.sep { display: flex; align-items: center; gap: 14px; font-family: var(--display); font-weight: 700; font-size: 13px; margin: 34px 0 14px; letter-spacing: .04em; text-transform: uppercase }
+.sep::before, .sep::after { content: ""; flex: 1; height: 1.5px; background: var(--ink) }
+a.karta.test { background: var(--lime); margin-bottom: 26px }
+.karta.test .badge { background: var(--card) }
+.wkrotce .karta { box-shadow: none; border-style: dashed; background: transparent }
+.wkrotce .ic { border-style: dashed }
+
+.cta { margin-top: 40px; background: var(--ink); color: var(--cream); border-radius: 20px; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap }
+.cta b { font-family: var(--display); font-size: 18px }
+.cta-b { display: flex; gap: 8px; flex-wrap: wrap }
+.cta a.jasny { background: transparent; color: var(--cream); border: 1.5px solid var(--cream) }
+.cta a { background: var(--cream); color: var(--ink); font-weight: 700; font-size: 14px; text-decoration: none; border-radius: 999px; padding: 11px 20px }
+footer { border-top: 1.5px solid var(--ink) }
+footer .in2 { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 16px max(24px, env(safe-area-inset-left, 0px)) 34px; font-size: 12.5px }
+
+@media (max-width: 600px) {
+  main.wybor { padding-top: 32px }
+  .karta { gap: 14px; padding: 14px }
+  .ic { width: 50px; height: 50px; font-size: 19px }
+  .t b { font-size: 16px }
+  footer .in2 { padding-inline: 16px }
+}
+@media (prefers-reduced-motion: reduce) { .karta { transition: none } a.karta:hover { transform: none } }
+
+/* Вкладки й плитки конспектів (2026-11-14) */
+main.wybor.ks { max-width: 1040px }
+.zakladki { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 26px }
+.zakladki button { font: 700 14px/1 var(--body); color: var(--ink); background: transparent; border: 1.5px solid var(--ink); border-radius: 999px; padding: 11px 18px; cursor: pointer }
+.zakladki button[aria-selected="true"] { background: var(--ink); color: var(--cream) }
+.zakladki button small { font-weight: 600; opacity: .7; margin-left: 4px }
+.ks-panel[hidden] { display: none }
+.ks-opis { margin: 0 0 18px; color: var(--muted); max-width: 60ch }
+.ks-siatka { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px }
+.ks-kafel { display: flex; flex-direction: column; color: var(--ink); background: var(--card, #fff); border: 1.5px solid var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 5px 5px 0 var(--ink) }
+.ks-kafel > a.pg { display: block; border-bottom: 1.5px solid var(--ink); background: #fff }
+.ks-kafel img { display: block; width: 100%; height: auto; aspect-ratio: 600 / 420; object-fit: cover; object-position: top }
+.ks-t { padding: 12px 14px 4px }
+.ks-t b { display: block; font-family: var(--display); font-weight: 700; font-size: 17px; line-height: 1.25 }
+.ks-t small { display: block; color: var(--muted); font-size: 13px; margin-top: 4px }
+.ks-b { display: flex; gap: 8px; padding: 10px 14px 14px; margin-top: auto; flex-wrap: wrap }
+.ks-b a { font-weight: 700; font-size: 13.5px; text-decoration: none; border: 1.5px solid var(--ink); border-radius: 999px; padding: 8px 14px }
+.ks-b a.gl { background: var(--blue); color: #fff; border-color: var(--blue) }
+.ks-pusto { border: 1.5px dashed var(--ink); border-radius: 18px; padding: 20px; color: var(--muted) }
+@media (max-width: 600px) { .zakladki button { padding: 10px 13px; font-size: 13px } }
+</style>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="in"><a class="logo" href="../../">VOLOSHKO<span>/</span>MATH</a><nav class="pills" aria-label="Strona"><a href="../.././">Start</a><a href="../../e8/">Egzamin ósmoklasisty</a><a href="../../kurs-e8/">Kurs E8</a><a href="../../matura/" aria-current="page">Matura</a><a href="../../konspekty/">Konspekty</a><a href="../../arkusze/">Arkusze</a><a href="../../trenazery/">Trenażery</a><a href="../../konto/">Mój gabinet</a><a href="../../o-mnie/">O mnie</a></nav><a class="join" href="../../konto/">Załóż konto</a></div></header><nav class="tabbar" aria-label="Menu"><a href="../.././"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Start</span></a><a href="../../e8/"><b>8</b><span>E8</span></a><a href="../../matura/" aria-current="page"><b>√</b><span>Matura</span></a><a href="../../trenazery/"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><span>Trenażery</span></a><a href="../../kurs-e8/" data-u hidden><b>K</b><span>Kurs</span></a><a href="../../arkusze/" data-u hidden><b>A</b><span>Arkusze</span></a><a href="../../konto/"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Gabinet</span></a></nav><style>a[hidden]{display:none!important}
+/* Motyw «Wołoszko/Math» (обрала Ірина 2026-10-31): широкий гротеск Unbounded, чорні рамки, кольорові блоки, жорсткі тіні.
+   build.py дописує цей файл у кінець стилів кожної сторінки, тож він перекриває старі значення. */
+:root {
+  --cream: #f4efe4; --card: #fffdf8; --ink: #1c1712; --muted: #5f5850;
+  --blue: #5157d6; --blue-soft: #e3e4fa; --sage: #cdd38a; --lime: #cdd38a; --coral: #f0a78c;
+  --display: "Unbounded", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --shadow: 5px 5px 0 var(--ink);
+  /* легкий фон із формулами (x², √, π…) — ледь видно, картки його перекривають */
+  --doodles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440' viewBox='0 0 440 440'%3E%3Cg fill='%231c1712' fill-opacity='.06' font-family='Georgia,serif' font-style='italic'%3E%3Ctext x='24' y='52' font-size='30'%3Ex%C2%B2%3C/text%3E%3Ctext x='170' y='38' font-size='22' transform='rotate(-8 170 38)'%3Ea%C2%B2%2Bb%C2%B2=c%C2%B2%3C/text%3E%3Ctext x='352' y='70' font-size='34'%3E%CF%80%3C/text%3E%3Ctext x='60' y='150' font-size='26' transform='rotate(6 60 150)'%3E%E2%88%9A2%3C/text%3E%3Ctext x='250' y='132' font-size='20'%3Ey=ax%2Bb%3C/text%3E%3Ctext x='388' y='190' font-size='28'%3E%E2%88%9E%3C/text%3E%3Ctext x='20' y='262' font-size='22' transform='rotate(-6 20 262)'%3E2%E2%81%BF%3C/text%3E%3Ctext x='150' y='236' font-size='34'%3E%E2%88%91%3C/text%3E%3Ctext x='270' y='290' font-size='20' transform='rotate(5 270 290)'%3Esin %CE%B1%3C/text%3E%3Ctext x='96' y='340' font-size='24'%3E%C2%B3%E2%88%9A8=2%3C/text%3E%3Ctext x='300' y='384' font-size='26'%3E%C2%BD%3C/text%3E%3Ctext x='30' y='420' font-size='22' transform='rotate(-4 30 420)'%3E%CE%94=b%C2%B2%E2%88%924ac%3C/text%3E%3Ctext x='236' y='428' font-size='24'%3E%25%3C/text%3E%3Ctext x='380' y='308' font-size='24'%3E%C3%B7%3C/text%3E%3C/g%3E%3Cg fill='none' stroke='%231c1712' stroke-opacity='.06' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M330 222 l40 0 l-20 -34 z'/%3E%3Cpath d='M196 174 v60 M186 224 h80'/%3E%3Cpath d='M200 228 q24 -60 50 -10'/%3E%3Ccircle cx='120' cy='206' r='14'/%3E%3Cpath d='M106 206 h28'/%3E%3Cpath d='M360 400 l22 -22 l22 22'/%3E%3C/g%3E%3C/svg%3E");
+}
+body { background: var(--cream) var(--doodles) repeat; background-size: 440px }
+@media (max-width: 760px) { body { background-size: 330px } }
+h1 { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; line-height: .95; font-size: clamp(30px, 6.4vw, 68px) }
+h2, h3 { font-family: var(--display); letter-spacing: -.02em }
+
+/* спільне меню: логотип, пігулки, вхід */
+header.site { border-bottom: 1.5px solid var(--ink); background: var(--cream) }
+header.site .in { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 8px; padding: 14px max(18px, env(safe-area-inset-left, 0px)) }
+header.site .logo { font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: .02em; color: var(--ink); text-decoration: none; margin-right: auto; white-space: nowrap }
+header.site .pills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none }
+header.site .pills a { font-weight: 600; font-size: 13px; text-decoration: none; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 999px; padding: 5px 12px; white-space: nowrap }
+header.site .pills a[aria-current] { background: var(--ink); color: var(--cream) }
+header.site .authbar { margin-left: 6px }
+@media (max-width: 760px) {
+  header.site .in { flex-wrap: wrap; padding-inline: 16px }
+  header.site .pills { order: 3; width: 100%; padding-bottom: 2px }
+}
+
+/* картки: чорна рамка й жорстка тінь замість м'якої */
+.tile, .task, .prog, .notice, .ark, .summary, .card, .box, dialog { border: 1.5px solid var(--ink); box-shadow: var(--shadow); border-radius: 16px }
+.tile b, .summary .big b, .stats b { font-family: var(--display); font-weight: 800; color: var(--ink) }
+.pill { background: var(--lime); color: var(--ink); border: 1.5px solid var(--ink) }
+.chip { border: 1.5px solid var(--ink); background: var(--card) }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--cream) }
+.opt { border-color: var(--ink) }
+.opt[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff }
+.task-h .t { background: var(--ink); color: var(--cream) }
+.btn-s, .authbar button, .btn { border: 1.5px solid var(--ink) }
+.btn-s.primary, .authbar .primary, button.primary, .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff }
+.go::before { box-shadow: none }
+.sheet { border: 1.5px solid var(--line) }
+.sheetbar { border-bottom: 1.5px solid var(--ink) }
+.ark h3 { font-weight: 800; font-size: 22px }
+.year { font-family: var(--display); color: var(--ink) }
+.more { background: var(--ink) }
+.sign { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .04em }
+.sign::before, .sign::after { display: none }
+header.site .join { margin-left: 6px; font-weight: 700; font-size: 13px; text-decoration: none; white-space: nowrap; background: var(--blue); color: #fff; border: 1.5px solid var(--blue); border-radius: 999px; padding: 6px 14px }
+header.top { border-bottom: 1.5px solid var(--ink) }
+
+/* режим уроку з учнем і кабінет вчителя */
+.lekcja { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; align-items: center; background: var(--blue); color: #fff; padding: 9px max(18px, env(safe-area-inset-left, 0px)); font-size: 14px }
+.lekcja a { color: #fff; font-weight: 700 }
+.uczniowie { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 18px; margin: 18px 0 }
+.uczen { background: var(--card); border: 1.5px solid var(--ink); box-shadow: var(--shadow); border-radius: 16px; padding: 16px 18px; display: grid; gap: 8px; text-decoration: none; color: var(--ink) }
+.uczen h3 { margin: 0; font-size: 20px; line-height: 1.2 }
+.uczen h3 span { font-family: var(--body, inherit); font-size: 15px; font-weight: 600 }
+.uczen:hover { transform: translate(-2px, -2px) }
+.uczen .u-top { display: flex; justify-content: space-between; align-items: center }
+.uczen .avatar { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; font-family: var(--display); font-weight: 700; font-size: 17px; border: 1.5px solid var(--ink) }
+.uczen .klasa { font-weight: 700; font-size: 13px; background: #cdd38a; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 10px }
+.uczen .u-wynik { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-size: 13.5px }
+.uczen .u-wynik b { font-family: var(--display); font-size: 26px }
+.uczen .bar, .tem .bar { display: flex; height: 8px; border-radius: 999px; background: var(--line, #e4ded3); overflow: hidden }
+.uczen .bar i, .tem .bar i { display: block; height: 100% } .bar i.ok { background: var(--ok) } .bar i.bad { background: var(--bad) }
+.tematy-u { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px 22px }
+.tem { display: grid; gap: 4px }
+.tem a { font-weight: 700; color: var(--ink) }
+.tem b.ok { color: var(--ok) } .tem b.bad { color: var(--bad) }
+.ark-wynik .tag { font-size: 12px; font-weight: 700; background: var(--blue-soft, #e9ebfd); color: var(--blue); border-radius: 999px; padding: 2px 9px }
+.uczen .muted-s, .muted-s { color: var(--muted); font-size: 13px }
+.form-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end }
+.form-row label { display: grid; gap: 3px; font-size: 12.5px; font-weight: 600 }
+.form-row input, .form-row select, textarea.notatki { font: inherit; font-size: 14px; padding: 8px 10px; border: 1.5px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink) }
+textarea.notatki { width: 100%; min-height: 90px; resize: vertical }
+table.proby { width: 100%; border-collapse: collapse; font-size: 14px }
+table.proby th, table.proby td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line, #e4ded3) }
+table.proby td.num { font-variant-numeric: tabular-nums; white-space: nowrap }
+.akcje { display: flex; flex-wrap: wrap; gap: 8px }
+.akcje a.btn-s { text-decoration: none }
+/* praca domowa (кабінет учня й вчителя) і слабкі теми */
+.prace { display: grid }
+.pd { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1.5px dashed var(--line, #e4ded3) }
+.pd:first-child { border-top: 0 }
+.pd .pd-t { display: grid; gap: 2px }
+.pd .pd-r { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.pd .pd-r a.btn-s { text-decoration: none }
+.pd .pd-w { flex-basis: 100%; display: grid; gap: 6px; font-size: 13.5px } .pd .pd-w .ok { color: var(--ok); font-weight: 700 } .pd .pd-w .bad { color: var(--bad); font-weight: 700 }
+.pd .pd-w .nums a.ok, .pd .pd-w .nums a.bad { font-weight: 700 } .pd .pd-w .nums a { cursor: default }
+.pd-st { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #f6ecd9; color: #8a5a12; white-space: nowrap }
+.pd-st.ok { background: var(--ok-soft); color: var(--ok) } .pd-st.bad { background: var(--bad-soft); color: var(--bad) }
+.slabe { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px }
+.slabe .sl { border: 1.5px solid var(--ink); border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; background: var(--card) }
+.slabe .sl a.t { font-weight: 700; color: var(--ink) }
+.slabe .sl b.p { font-family: var(--display); font-size: 26px; color: var(--bad) }
+.uczen .u-pd { font-size: 12.5px; font-weight: 700 } .uczen .u-pd.bad { color: var(--bad) }
+button.link-del { background: none; border: 0; color: #b3261e; font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline }
+header.site .authbar { flex-wrap: nowrap; gap: 6px }
+header.site .authbar .btn-s, header.site .authbar button { font-size: 12.5px; padding: 5px 11px; white-space: nowrap }
+@media (max-width: 1240px) {
+  header.site .in { flex-wrap: wrap }
+  header.site .pills { order: 3; width: 100%; padding-bottom: 2px }
+}
+
+
+/* ===== Стиль «спокійний» (Ірина, 2026-11-05; варіант 3 після B): шрифт Plus Jakarta Sans, без чорних рамок,
+   білі картки з м'якою тінню, один головний колір (синій) + жовтий для виділення. Читабельність і зручність:
+   текст 16.5px, кнопки й поля ≥44px, чіткий фокус. Комп'ютер: меню в лівій колонці. Телефон: нижня панель як у застосунку. ===== */
+:root {
+  --cream: #fbfaf7; --card: #ffffff; --ink: #14142b; --muted: #55556d; --line: #ececf3;
+  --blue: #3b3bff; --blue-soft: #ececff; --lime: #fff1b8; --sage: #fff1b8; --coral: #ff7a59; --yellow: #ffd23f;
+  --mint: #e2f8ee; --lav: #efe8ff; --pink: #ffe3ea;
+  --display: "Plus Jakarta Sans", system-ui, sans-serif; --body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --shadow: 0 8px 28px rgba(20, 20, 60, .08); --shadow-h: 0 16px 40px rgba(20, 20, 60, .14);
+}
+html { -webkit-text-size-adjust: 100% }
+body { font-size: 16.5px; line-height: 1.6; color: var(--ink); -webkit-font-smoothing: antialiased }
+p, li { max-width: 72ch }
+h1 { font-weight: 800; line-height: 1.1; letter-spacing: -.025em }
+h2, h3 { font-weight: 800; letter-spacing: -.015em; line-height: 1.2 }
+small, .muted, .muted-s, .lead { color: var(--muted) }
+:focus-visible { outline: 3px solid var(--blue) !important; outline-offset: 3px }
+::selection { background: var(--yellow) }
+
+/* меню */
+header.site { border-bottom: 1px solid var(--line); background: rgba(251, 250, 247, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 40 }
+header.site .logo { font-weight: 800; font-size: 17px; letter-spacing: 0 }
+header.site .logo span { color: var(--blue) }
+header.site .pills { gap: 4px }
+header.site .pills a { border: 0; font-size: 15px; font-weight: 600; padding: 9px 14px; border-radius: 12px; min-height: 42px; display: flex; align-items: center; transition: background .15s }
+header.site .pills a:hover { background: var(--blue-soft) }
+header.site .pills a[aria-current] { background: var(--blue-soft); color: var(--blue) }
+header.site .join, header.site .authbar .btn-s, header.site .authbar button { border: 0; font-size: 14.5px; padding: 9px 16px; min-height: 42px; border-radius: 999px }
+header.site .join, header.site .authbar .primary { background: var(--blue); color: #fff }
+header.site .authbar .btn-s:not(.primary), header.site .authbar button:not(.primary) { background: var(--card); color: var(--ink); box-shadow: var(--shadow) }
+.tabbar { display: none }
+
+/* комп'ютер: меню — ліва колонка */
+@media (min-width: 1100px) {
+  body { padding-left: 248px }
+  header.site { position: fixed; left: 0; top: 0; bottom: 0; width: 248px; border-bottom: 0; border-right: 1px solid var(--line); background: var(--card); overflow-y: auto }
+  header.site .in { height: 100%; max-width: none; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 4px; padding: 24px 14px }
+  header.site .logo { margin: 0 0 22px 12px }
+  header.site .pills { order: 0; width: auto; flex-direction: column; overflow: visible; padding: 0 }
+  header.site .pills a { white-space: normal }
+  header.site .join, header.site .authbar { margin: auto 0 0; }
+  header.site .join { text-align: center; justify-content: center; display: flex; align-items: center }
+  header.site .authbar { display: flex; flex-direction: column; gap: 8px !important; align-items: stretch }
+  header.site .authbar > * { justify-content: center }
+}
+/* телефон і планшет: зверху лише логотип і вхід, розділи — у нижній панелі */
+@media (max-width: 1099px) {
+  header.site .in { flex-wrap: nowrap }
+  header.site .pills { display: none }
+  body { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)) }
+  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; z-index: 50; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); max-width: 560px; margin: 0 auto;
+    background: rgba(255, 255, 255, .96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 22px; box-shadow: 0 10px 36px rgba(20, 20, 60, .18); padding: 6px; view-transition-name: tabbar }
+  .tabbar a { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 54px; border-radius: 16px; text-decoration: none; color: var(--muted); font-size: 11.5px; font-weight: 700 }
+  .tabbar a b { font-size: 19px; line-height: 22px; font-weight: 800 }
+  .tabbar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round }
+  .tabbar a[href$="trenazery/"] svg { fill: currentColor }
+  .tabbar a[aria-current] { background: var(--blue-soft); color: var(--blue) }
+}
+
+/* картки, кнопки, поля: без чорних рамок, м'які тіні, великі зони натискання */
+.tile, .task, .prog, .notice, .ark, .summary, .card, .box, dialog, .uczen, .slabe .sl { border: 0 !important; border-radius: 22px; box-shadow: var(--shadow); background: var(--card) }
+.tile, .ark, .card, .uczen { transition: transform .15s, box-shadow .15s }
+a.tile:hover, a.ark:hover, a.card:hover, .uczen:hover { transform: translateY(-3px); box-shadow: var(--shadow-h) }
+.btn, .btn-s, button.primary, .authbar button { min-height: 44px; border: 0; border-radius: 999px; font-weight: 700; font-size: 15px; padding: 10px 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: transform .15s, box-shadow .15s }
+.btn:not(.primary), .btn-s:not(.primary) { background: var(--card); color: var(--ink); box-shadow: 0 2px 10px rgba(20, 20, 60, .08), inset 0 0 0 1.5px var(--line) }
+.btn.primary, .btn-s.primary, button.primary { background: var(--blue); color: #fff; box-shadow: 0 8px 20px rgba(59, 59, 255, .25) }
+.btn:active, .btn-s:active, button.primary:active { transform: translateY(1px) }
+.chip { border: 0; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); min-height: 40px; font-size: 14.5px; font-weight: 600; padding: 7px 14px }
+.chip[aria-pressed="true"] { background: var(--blue); color: #fff; box-shadow: none }
+.opt { border: 0 !important; box-shadow: inset 0 0 0 2px var(--line); min-height: 48px; font-size: 16px; border-radius: 14px }
+.opt:hover { box-shadow: inset 0 0 0 2px var(--blue) }
+.opt[aria-pressed="true"] { background: var(--blue); color: #fff; box-shadow: none }
+.pill { background: var(--blue-soft); color: var(--blue); border: 0 }
+input, select, textarea, .form-row input, .form-row select { font-size: 16px; min-height: 44px; border: 1.5px solid #dcdce8; border-radius: 12px; background: #fff }
+input:focus, select:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); outline: none }
+.task-h .t { background: var(--blue-soft); color: var(--blue) }
+.uczen .klasa { background: var(--lime); border: 0 }
+.uczen .avatar { border: 0 }
+.sheet { border: 1px solid var(--line) }
+.sheetbar, header.top { border-bottom: 1px solid var(--line) }
+.lekcja { font-size: 15px; padding-block: 11px }
+table.proby { font-size: 15px }
+table.proby th, table.proby td { padding: 10px 8px }
+footer { border-top: 1px solid var(--line) !important }
+.od-iryny { background: #fff1b8; color: #7a5a00; font-weight: 700; border-radius: 999px; padding: 1px 10px }
+.chip:disabled { opacity: .45; cursor: default }
+
+/* Плавні переходи (Ірина, 2026-11-04): сторінка м'яко зникає і з'являється, а не перемикається різко.
+   Між сторінками — @view-transition (Chrome/Edge/Safari 18+); всередині сторінки (наступне завдання, аркуш, учень) — plynnie() у wspolne.js.
+   Меню зверху стоїть на місці. Хто вимкнув анімації в системі — без переходів. */
+@view-transition { navigation: auto; }
+header.site { view-transition-name: menu; }
+::view-transition-old(root) { animation: znikaj .18s ease-in both; }
+::view-transition-new(root) { animation: pojaw .32s ease-out .06s both; }
+@keyframes znikaj { to { opacity: 0; } }
+@keyframes pojaw { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ===== Стиль «Granat» (обрала Ірина 2026-11-10, варіант V3 після макетів «під підручник»): шрифт Manrope,
+   темно-синє меню, жовтий і охра як акценти, тонкі лінії замість тіней, без кислотного синього і значків-символів.
+   Перекриває «спокійний» стиль вище. ===== */
+:root {
+  --cream: #f4f2ee; --card: #ffffff; --ink: #161a2b; --muted: #5c6173; --line: #e6e2da;
+  --blue: #1f2a55; --blue-soft: #eef0f5; --navy: #1f2a55; --yellow: #f2c94c; --ochre: #b5762a;
+  --lime: #fbf3d9; --sage: #fbf3d9; --coral: #b5762a; --mint: #e7f3ec; --lav: #eef0f5; --pink: #f8ebe4;
+  --display: "Manrope", system-ui, sans-serif; --body: "Manrope", system-ui, sans-serif;
+  --shadow: 0 1px 2px rgba(20, 25, 50, .05); --shadow-h: 0 14px 30px -14px rgba(20, 25, 50, .28);
+}
+body { background: var(--cream); font-family: var(--body) }
+h1, h2, h3 { letter-spacing: -.025em }
+::selection { background: var(--yellow) }
+:focus-visible { outline-color: var(--yellow) !important }
+header.site .logo span { color: var(--yellow) }
+header.site .pills a[aria-current] { background: var(--blue-soft); color: var(--navy) }
+@media (min-width: 1100px) {
+  header.site { background: var(--navy); border-right: 0 }
+  header.site .logo { color: #fff }
+  header.site .pills a { color: #aeb5cc; font-weight: 600 }
+  header.site .pills a:hover { background: rgba(255, 255, 255, .06); color: #fff }
+  header.site .pills a[aria-current] { background: rgba(255, 255, 255, .1); color: #fff }
+  header.site .join, header.site .authbar .primary { background: var(--yellow); color: var(--navy) }
+  header.site .authbar .btn-s:not(.primary), header.site .authbar button:not(.primary) { background: rgba(255, 255, 255, .08); color: #fff; box-shadow: none }
+  header.site .authbar a.btn-s { color: #fff }
+}
+@media (max-width: 1099px) {
+  header.site { background: rgba(244, 242, 238, .94) }
+  header.site .join { background: var(--navy); color: #fff }
+  .tabbar { border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(20, 25, 50, .12) }
+  .tabbar a[aria-current] { background: var(--navy); color: #fff }
+}
+.tile, .task, .prog, .notice, .ark, .summary, .card, .box, dialog, .uczen, .slabe .sl { border: 1px solid var(--line) !important; box-shadow: var(--shadow); border-radius: 18px }
+.btn.primary, .btn-s.primary, button.primary { background: var(--navy); color: #fff; box-shadow: none }
+.btn:not(.primary), .btn-s:not(.primary) { box-shadow: inset 0 0 0 1px var(--line) }
+.chip[aria-pressed="true"], .opt[aria-pressed="true"] { background: var(--navy) }
+.opt:hover { box-shadow: inset 0 0 0 2px var(--navy) }
+.od-iryny { background: var(--lime); color: #7a5410 }
+:where(main, footer, p) a:where(:not([class])) { color: var(--navy); text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 3px }
+.karta, .tr-kafel { border: 1px solid var(--line) !important; box-shadow: var(--shadow) !important; border-radius: 18px }
+a.karta:hover, a.tr-kafel:hover { transform: translateY(-3px) !important; box-shadow: var(--shadow-h) !important }
+.tr-podglad { border-bottom: 1px solid var(--line) !important } .karta .ic, .tr-kafel .ic, .badge { border-color: var(--line) !important }
+
+/* Сторінки тем E8/матури (Ірина, 2026-11-13): «Spis tematów» ліворуч, заголовок теми, «Powtórz wiadomości» + «Przykład», закриті — однією рамкою */
+.uklad { max-width: 1180px; margin: 0 auto; padding: 18px max(18px, env(safe-area-inset-right, 0px)) 30px max(18px, env(safe-area-inset-left, 0px)); display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 34px; align-items: start }
+.uklad .tresc { min-width: 0; scroll-margin-top: 16px }
+.spis { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; font-size: 14px; padding-right: 4px }
+.spis-t { font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 4px 0 8px }
+.spis summary { cursor: pointer; font-weight: 800; padding: 10px 0 8px; border-bottom: 1px solid var(--line); list-style: none; color: var(--ink) }
+.spis summary::-webkit-details-marker { display: none } .spis summary::after { content: " ▾"; color: var(--muted) } .spis details:not([open]) summary::after { content: " ▸" }
+.spis .sp { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 26px 1fr 34px; gap: 6px; align-items: center; padding: 7px 8px; border-radius: 9px; color: var(--muted); cursor: pointer; line-height: 1.3 }
+.spis .sp:hover { background: var(--blue-soft); color: var(--ink) } .spis .sp:focus-visible { outline: 3px solid var(--yellow) }
+.spis .sp.on { background: var(--navy); color: #fff } .spis .sp.on .n { color: var(--yellow) }
+.spis .sp .n { font-weight: 800; color: var(--ochre) }
+.spis .sp.wsz { grid-template-columns: 1fr auto; font-weight: 700; color: var(--ink); margin-bottom: 4px } .spis .sp.wsz.on { color: #fff } .spis .n2 { opacity: .6; font-weight: 600 }
+.spis .pr { height: 5px; border-radius: 9px; background: linear-gradient(90deg, var(--yellow) var(--p), #e6e2da var(--p)) }
+.mtemat { display: none }
+.th { display: flex; align-items: center; gap: 14px; margin: 4px 0 0 }
+.th .ch { display: inline-grid; place-items: center; min-width: 52px; height: 52px; padding: 0 8px; border-radius: 14px; background: var(--navy); color: #fff; font-weight: 800; font-size: 28px }
+.tt { margin: 0; font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1 }
+.tt em { font-style: normal; border-bottom: 5px solid var(--yellow) }
+.th-o { margin: 12px 0 0; color: var(--muted); font-size: 14.5px }
+.teoria { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px }
+.ramka { border-radius: 18px; padding: 18px 20px; font-size: 15px; line-height: 1.6 } .ramka p { margin: 0 0 8px } .ramka ul { margin: 0 0 8px; padding-left: 18px } .ramka li { margin: 2px 0 }
+.ramka.powtorz { background: var(--blue-soft) } .ramka.przyklad { background: var(--lime) }
+.ramka .etk { display: inline-block; background: var(--navy); color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px; margin-bottom: 10px }
+.ramka .wz { display: inline-block; background: #fff; border-radius: 9px; padding: 2px 9px; margin: 1px 0; font-family: "Times New Roman", serif; font-size: 16.5px; white-space: nowrap }
+.ramka .wz i { font-style: italic } .ramka .karta { display: inline-block; margin-top: 4px; color: var(--ochre); font-weight: 700; text-decoration: none }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.1; font-size: .9em; margin: 0 2px } .fr > span:first-child { border-bottom: 1px solid currentColor; padding: 0 2px }
+.rozw { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 22px } .rozw h2 { margin: 0; font-size: 24px; font-weight: 800 }
+.uklad main { padding-block: 16px 10px }
+.task-h .nrz { font-weight: 800; font-size: 22px; color: var(--ochre); margin-right: 4px; line-height: 1 }
+.zamk { background: var(--blue-soft); border-radius: 18px; padding: 18px 20px; display: grid; gap: 4px }
+.zamk > b { font-size: 18px; font-weight: 800 } .zamk .locked { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; min-height: 0 !important; display: grid; gap: 8px; justify-items: start }
+.zamk .locked > b { display: none }
+.nast { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line) }
+.nast button { all: unset; cursor: pointer; color: var(--muted); font-weight: 600; font-size: 14.5px } .nast button.dalej { color: var(--navy); font-weight: 800 }
+.nast button:hover { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 4px }
+@media (max-width: 900px) {
+  .uklad { grid-template-columns: 1fr; gap: 0; padding-top: 6px }
+  .spis { display: none }
+  .mtemat { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-weight: 700; font-size: 14px; color: var(--muted) }
+  .mtemat select { flex: 1; min-height: 48px; font: inherit; font-weight: 700; color: var(--ink); border: 1.5px solid var(--line); border-radius: 14px; padding: 0 12px; background: #fff }
+  .teoria { grid-template-columns: 1fr }
+  .th .ch { min-width: 42px; height: 42px; font-size: 22px; border-radius: 12px }
+}
+header.top:has(+ .uklad) .wrap { max-width: 1180px }
+
+/* Відлік до іспитів (2026-11-13): темно-синя плашка, жовті числа — головна, /e8/, /matura/ */
+.odl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px 36px; align-items: center;
+  background: var(--navy); color: #fff; border-radius: 14px; padding: 22px 26px; margin: 22px 0 6px }
+.odl[hidden] { display: none }
+.odl .etk { display: inline-block; background: var(--yellow); color: var(--navy); font-size: 12px; font-weight: 800;
+  letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px }
+.odl-cele { display: flex; flex-wrap: wrap; gap: 6px 34px; margin-top: 10px }
+.odl-n { display: flex; align-items: baseline; gap: 10px }
+.odl-n b { font-size: clamp(48px, 7vw, 72px); line-height: 1; font-weight: 800; color: var(--yellow); letter-spacing: -.02em; font-variant-numeric: tabular-nums }
+.odl-n span { font-size: 20px; font-weight: 700 }
+.odl-m { margin: 6px 0 0; font-size: 14px; color: rgba(255,255,255,.78) }
+.odl-dni { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; overflow: hidden }
+.odl-dni li { padding: 10px 12px; font-size: 14px; font-weight: 700; line-height: 1.3 }
+.odl-dni li + li { border-left: 1px solid rgba(255,255,255,.22) }
+.odl-dni li span { display: block; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.65); text-transform: uppercase; letter-spacing: .04em }
+.odl-dni li.mat { background: rgba(242,201,76,.14) }
+.odl-dni li.mat span { color: var(--yellow) }
+.odl-plan { margin: 12px 0 0; font-size: 15px; line-height: 1.5 }
+.odl-plan b { color: var(--yellow) }
+.odl a { color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px }
+.odl-dod { display: block; margin-top: 4px; font-size: 14px; color: rgba(255,255,255,.78) }
+.odl-z { margin: 8px 0 0; font-size: 12px; color: rgba(255,255,255,.55) }
+header.top .odl { margin-top: 18px; max-width: 980px }
+@media (max-width: 760px) {
+  .odl { grid-template-columns: 1fr; padding: 18px 16px }
+  .odl-dni li { padding: 8px; font-size: 13px }
+}
+.odl-cele:has(.odl-c + .odl-c) .odl-n b { font-size: clamp(44px, 5.5vw, 60px) }
+
+/* Сторінка «Dla nauczycieli» з оплатою WayForPay (2026-11-13): пункти 01–06 ліворуч, темно-синя картка ціни праворуч */
+.of-uklad { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 34px; align-items: start; padding-block: 22px 40px }
+.of-lista { display: grid; border-top: 1px solid var(--line) }
+.of-p { display: grid; grid-template-columns: 54px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line) }
+.of-n { font-weight: 800; font-size: 22px; color: var(--ochre); line-height: 1.2 }
+.of-p h3 { margin: 0 0 4px; font-size: 19px; font-weight: 800 } .of-p p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55 }
+.of-cena { position: sticky; top: 18px; background: var(--navy); color: #fff; border-radius: 18px; padding: 24px; display: grid; gap: 14px }
+.of-etk { justify-self: start; background: var(--yellow); color: var(--navy); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 12px }
+.of-kw { display: flex; align-items: baseline; gap: 10px } .of-kw b { font-size: clamp(44px, 6vw, 58px); font-weight: 800; color: var(--yellow); letter-spacing: -.03em; line-height: 1 } .of-kw span { font-weight: 700; color: rgba(255,255,255,.8) }
+.of-cena .of-kup { background: var(--yellow); color: var(--navy); box-shadow: none; font-size: 16px; min-height: 52px; text-decoration: none; width: 100% }
+.of-cena .of-kup:disabled { opacity: .6; cursor: default }
+.of-m { margin: 0; font-size: 14px; color: rgba(255,255,255,.75) }
+.of-link { all: unset; cursor: pointer; color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: var(--yellow); text-underline-offset: 3px }
+.of-info { margin: 0; background: rgba(242,201,76,.14); border-radius: 12px; padding: 10px 12px; font-size: 14.5px; line-height: 1.5 }
+.of-info a { color: #fff; font-weight: 700; text-decoration-color: var(--yellow) }
+.of-war { margin: 4px 0 0; padding: 14px 0 0 18px; border-top: 1px solid rgba(255,255,255,.18); display: grid; gap: 6px; font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,.8) }
+@media (max-width: 900px) { .of-uklad { grid-template-columns: 1fr; gap: 20px } .of-cena { position: static; order: -1 } }
+/* Пакети на /dla-nauczycieli/ (2026-12-07): E8, матура, пакет разом */
+.of-cena { gap: 12px }
+.of-plany { display: grid; gap: 10px }
+.of-plan { position: relative; display: grid; gap: 6px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 14px 16px }
+.of-plan.pol { background: rgba(242,201,76,.12); border-color: var(--yellow) }
+.of-pol { position: absolute; top: -10px; right: 14px; background: var(--yellow); color: var(--navy); font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px }
+.of-pn { font-size: 17px; font-weight: 800 } .of-po { font-size: 13px; color: rgba(255,255,255,.72) }
+.of-plan .of-kw b { font-size: 34px }
+.of-plan .of-kup { min-height: 44px; font-size: 15px }
+.of-plan:not(.pol) .of-kup { background: rgba(255,255,255,.1); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3) }
+.gab-add small { font-weight: 600; opacity: .7 }
+</style><script>(function(){var z;try{z=localStorage.getItem("tryb-ucznia")}catch(e){}if(z!=="e8"&&z!=="mp")return;
+var OK=z==="e8"?["e8","kurs-e8","arkusze","konto","karta-wzorow","test-e8"]:["matura","konto"];
+var dobry=function(p){return /\.(pdf|jpe?g|png)$/i.test(p)||OK.indexOf(p.replace(/^\/+/,"").split("/")[0])>=0};
+var root=new URL(document.querySelector("header.site .logo").getAttribute("href"),location.href);
+var gab=new URL("konto/",root).href;
+if(!dobry(location.pathname))return location.replace(gab);
+document.querySelector("header.site .logo").setAttribute("href",gab);
+function filtr(){document.querySelectorAll("a[href]").forEach(function(a){if(a.dataset.u!==undefined){a.hidden=z!=="e8";return}var u;try{u=new URL(a.href)}catch(e){return}
+if(u.origin!==location.origin||u.pathname===location.pathname)return;if(!dobry(u.pathname))a.hidden=true})}
+filtr();new MutationObserver(filtr).observe(document.documentElement,{childList:true,subtree:true})})();</script>
+<main class="wybor ks">
+  <span class="kicker">Matura z matematyki · arkusze CKE</span>
+  <h1>Arkusze maturalne<span>.</span></h1>
+  <p class="lead">Prawdziwe arkusze maturalne CKE (formuła 2023). Wydrukuj albo otwórz na ekranie i rozwiąż w czasie egzaminu: poziom podstawowy to 180 minut. <a href="../">← Zadania maturalne według tematów</a></p>
+<div class="zakladki" role="tablist" aria-label="Poziom"><button type="button" role="tab" id="z-podstawowa" data-k="podstawowa" aria-controls="p-podstawowa" aria-selected="true">Matura podstawowa<small>7</small></button><button type="button" role="tab" id="z-rozszerzona" data-k="rozszerzona" data-pusty aria-controls="p-rozszerzona" aria-selected="false">Matura rozszerzona<small>0</small></button></div>
+<section class="ks-panel" role="tabpanel" id="p-podstawowa" aria-labelledby="z-podstawowa"><p class="ks-opis">Arkusze CKE z poziomu podstawowego, formuła 2023. Czas pracy: 180 minut.</p><div class="ks-siatka"><article class="ks-kafel"><a class="pg" href="2026-sierpien.pdf" target="_blank" rel="noopener"><img src="podglad/2026-sierpien.jpg" alt="Pierwsza strona arkusza: Sierpień 2026" width="600" height="420" loading="lazy"></a><div class="ks-t"><b>Sierpień 2026</b><small>Matura poprawkowa · 32 str. · PDF</small></div><div class="ks-b"><a class="gl" href="2026-sierpien.pdf" target="_blank" rel="noopener">Otwórz</a><a href="2026-sierpien.pdf" download>Pobierz</a></div></article><article class="ks-kafel"><a class="pg" href="2026-czerwiec.pdf" target="_blank" rel="noopener"><img src="podglad/2026-czerwiec.jpg" alt="Pierwsza strona arkusza: Czerwiec 2026" width="600" height="420" loading="lazy"></a><div class="ks-t"><b>Czerwiec 2026</b><small>Termin dodatkowy · 36 str. · PDF</small></div><div class="ks-b"><a class="gl" href="2026-czerwiec.pdf" target="_blank" rel="noopener">Otwórz</a><a href="2026-czerwiec.pdf" download>Pobierz</a></div></article><article class="ks-kafel"><a class="pg" href="2026-maj.pdf" target="_blank" rel="noopener"><img src="podglad/2026-maj.jpg" alt="Pierwsza strona arkusza: Maj 2026" width="600" height="420" loading="lazy"></a><div class="ks-t"><b>Maj 2026</b><small>Termin główny · 36 str. · PDF</small></div><div class="ks-b"><a class="gl" href="2026-maj.pdf" target="_blank" rel="noopener">Otwórz</a><a href="2026-maj.pdf" download>Pobierz</a></div></article><article class="ks-kafel"><a class="pg" href="2026-marzec-probna.pdf" target="_blank" rel="noopener"><img src="podglad/2026-marzec-probna.jpg" alt="Pierwsza strona arkusza: Marzec 2026" width="600" height="420" loading="lazy"></a><div class="ks-t"><b>Marzec 2026</b><small>Matura próbna CKE · 36 str. · PDF</small></div><div class="ks-b"><a class="gl" href="2026-marzec-probna.pdf" target="_blank" rel="noopener">Otwórz</a><a href="2026-marzec-probna.pdf" download>Pobierz</a></div></article><article class="ks-kafel"><a class="pg" href="2025-sierpien.pdf" target="_blank" rel="noopener"><img src="podglad/2025-sierpien.jpg" alt="Pierwsza strona arkusza: Sierpień 2025" width="600" height="420" loading="lazy"></a><div class="ks-t"><b>Sierpień 2025</b><small>Matura poprawkowa · 32 str. · PDF</small></div><div class="ks-b"><a class="gl" href="2025-sierpien.pdf" target="_blank" rel="noopener">Otwórz</a><a href="2025-sierpien.pdf" download>Pobierz</a></div></article><article class="ks-kafel"><a class="pg" href="2023-czerwiec.pdf" target="_blank" rel="noopener"><img src="podglad/2023-czerwiec.jpg" alt="Pierwsza strona arkusza: Czerwiec 2023" width="600" height="420" loading="lazy"></a><div class="ks-t"><b>Czerwiec 2023</b><small>Termin dodatkowy · 36 str. · PDF</small></div><div class="ks-b"><a class="gl" href="2023-czerwiec.pdf" target="_blank" rel="noopener">Otwórz</a><a href="2023-czerwiec.pdf" download>Pobierz</a></div></article><article class="ks-kafel"><a class="pg" href="2023-maj.pdf" target="_blank" rel="noopener"><img src="podglad/2023-maj.jpg" alt="Pierwsza strona arkusza: Maj 2023" width="600" height="420" loading="lazy"></a><div class="ks-t"><b>Maj 2023</b><small>Termin główny · 32 str. · PDF</small></div><div class="ks-b"><a class="gl" href="2023-maj.pdf" target="_blank" rel="noopener">Otwórz</a><a href="2023-maj.pdf" download>Pobierz</a></div></article></div></section>
+<section class="ks-panel" role="tabpanel" id="p-rozszerzona" aria-labelledby="z-rozszerzona" hidden><p class="ks-opis">Arkusze CKE z poziomu rozszerzonego.</p><div class="ks-siatka"><p class=ks-pusto>Wkrótce pojawią się tu arkusze.</p></div></section>
+
+</main>
+
+<footer><div class="in2"><span>© Voloshko Iryna</span><a href="../../dla-nauczycieli/">Dla nauczycieli: gabinet z subskrypcją</a><a href="https://t.me/voloshko_tutor_math" target="_blank" rel="noopener">Telegram · voloshko_tutor_math</a><a href="https://www.instagram.com/iryna.voloshko/" target="_blank" rel="noopener">Instagram · iryna.voloshko</a></div></footer>
+<script>
+// вкладки: #podstawowa / #rozszerzona у адресі, щоб можна було дати посилання на потрібну
+(() => {
+  const btn = [...document.querySelectorAll(".zakladki button")];
+  const pokaz = (id, zapisz) => {
+    if (!btn.some(b => b.dataset.k === id)) id = (btn.find(b => !("pusty" in b.dataset)) || btn[0]).dataset.k;   // domyślnie pierwsza niepusta
+    btn.forEach(b => { const on = b.dataset.k === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; document.getElementById("p-" + b.dataset.k).hidden = !on; });
+    if (zapisz) history.replaceState(null, "", "#" + id);
+  };
+  btn.forEach((b, i) => {
+    b.onclick = () => pokaz(b.dataset.k, true);
+    b.onkeydown = e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { const n = btn[(i + d + btn.length) % btn.length]; n.focus(); pokaz(n.dataset.k, true); } };
+  });
+  pokaz(location.hash.slice(1), false);
+  addEventListener("hashchange", () => pokaz(location.hash.slice(1), false));
+})();
+</script>
+</body>
+</html>

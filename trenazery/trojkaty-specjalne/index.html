@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trójkąty 45° i 30°–60°</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* Trenażer z artefaktu Iryny (2026-12-09): kartka w kratkę, trójkąty 45°–45°–90° i 30°–60°–90° */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcff,#131b2e);--grid:light-dark(#dfe7f5,#1f2a44);--ink:light-dark(#1b2f6b,#e6ecff);--mut:light-dark(#5b6a8f,#9aa8cc);--acc:light-dark(#e2560b,#ff8a4c);--ok:light-dark(#1d8a4a,#5fd08f);--bad:light-dark(#c62828,#ff7a7a);--card:light-dark(#ffffff,#1a2440);--key:light-dark(#eef2fb,#26325a);--line:light-dark(#c9d4ec,#33416b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(4vw,16px) 24px}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.1;margin:4px 0 12px;text-wrap:balance}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.score{font-weight:800;font-size:15px;color:var(--mut)}.score b{color:var(--ink);font-size:18px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-top:12px;box-shadow:0 2px 0 var(--line)}
+.task{font-weight:700;margin:0 0 4px}
+.fig{position:relative;height:clamp(220px,42vw,300px)}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:Kalam,cursive;font-weight:700}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px}
+.fld{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 12px;border:2px solid var(--line);border-radius:14px;cursor:pointer;background:var(--bg)}
+.fld .l{font:700 24px Kalam,cursive;color:var(--acc)}
+.fld .v{flex:1;font-size:24px;font-weight:800;letter-spacing:.5px;min-height:32px;overflow-wrap:anywhere}
+.fld.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.fld.on .v::after{content:"";display:inline-block;width:2px;height:24px;background:var(--acc);vertical-align:-4px;margin-left:2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}@media(prefers-reduced-motion:reduce){.fld.on .v::after{animation:none}}
+.fld.ok{border-color:var(--ok)}.fld.bad{border-color:var(--bad)}
+.fld .m{font-size:20px}
+.msg{min-height:24px;margin:10px 2px 0;font-weight:700}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.hint{margin-top:8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--acc) 12%,var(--card));border:1px dashed var(--acc)}
+.diag{margin-top:8px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--card))}
+.sol{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--key)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 2px}
+.pad{margin-top:12px;padding:10px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.pad button{font:800 22px "Nunito Sans",sans-serif;min-height:52px;border:0;border-radius:12px;background:var(--key);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.pad button:active{transform:translateY(1px)}
+.pad .go{background:var(--ink);color:var(--bg);font-size:17px;grid-column:span 2}
+.pad .sq{color:var(--acc)}
+button:focus-visible,.fld:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+details{margin-top:12px}summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.rules div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+</style><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"></head><body>
+<a href="../" style="position:fixed;z-index:9999;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));background:#151515;color:#fbf6ea;font:700 13px/1 Inter,system-ui,sans-serif;text-decoration:none;border-radius:999px;padding:10px 14px;box-shadow:3px 3px 0 #5157d6">← Trenażery</a>
+<div class="wrap">
+<h1>Trójkąty 45° i 30°–60°</h1>
+<div class="top">
+ <div class="seg" id="mode" role="group" aria-label="Rodzaj trójkąta">
+  <button data-m="45" aria-pressed="false">45°–45°–90°</button>
+  <button data-m="30" aria-pressed="false">30°–60°–90°</button>
+  <button data-m="mix" aria-pressed="true">Mieszane</button>
+  <button data-m="hard" aria-pressed="false">Trudniejsze ★</button>
+ </div>
+ <div class="score" id="score">Dobrze: <b>0</b> / 0 · seria 0</div>
+</div>
+<div class="card">
+ <p class="task" id="task"></p>
+ <div class="fig"><svg id="svg" role="img" aria-label="Rysunek trójkąta"></svg></div>
+ <div class="ans" id="ans"></div>
+ <div class="msg" id="msg" aria-live="polite"></div>
+ <div id="extra"></div>
+ <div class="row"><button class="btn" id="showSol" hidden>Pokaż rozwiązanie</button><button class="btn" id="next">Następne zadanie →</button></div>
+</div>
+<div class="pad" id="pad">
+ <button>7</button><button>8</button><button>9</button><button class="sq" data-k="√">√</button><button data-k="del" aria-label="Usuń">⌫</button>
+ <button>4</button><button>5</button><button>6</button><button data-k="/">/</button><button data-k="clr" aria-label="Wyczyść">C</button>
+ <button>1</button><button>2</button><button>3</button><button>0</button><button data-k=",">,</button>
+ <button data-k="tab" style="grid-column:span 2;font-size:16px">Następne pole ⇥</button><button data-k="+">+</button><button class="go" data-k="ok">Sprawdź ✓</button>
+</div>
+<details><summary>Ściąga – zasady</summary>
+ <div class="rules">
+  <div><b>45°–45°–90°</b> (połowa kwadratu)<br>przyprostokątne: <b>a</b> i <b>a</b><br>przeciwprostokątna: <b>a√2</b><br>z przeciwprostokątnej <i>c</i>: a = <span class="fr"><span>c√2</span><span>2</span></span></div>
+  <div><b>Trójkąt z wysokością</b> (trudniejsze)<br>wysokość dzieli go na dwa trójkąty prostokątne: 45° i 30°–60°.<br>Najpierw policz wysokość <b>h</b>, potem resztę. Podstawa = suma dwóch odcinków, np. 4 + 4√3.</div>
+  <div><b>30°–60°–90°</b> (połowa trójkąta równobocznego)<br>naprzeciw 30°: <b>a</b> (najkrótszy)<br>naprzeciw 60°: <b>a√3</b><br>przeciwprostokątna: <b>2a</b></div>
+ </div>
+ <p class="note">Jak wpisywać: 4√3 → 4 √ 3 · <span class="fr"><span>5√2</span><span>2</span></span> → 5 √ 2 / 2 · √12 też zostanie uznane, ale lepiej uprościć do 2√3. Z klawiatury komputera: cyfry, „/”, „p” = √, Enter = sprawdź.</p>
+</details>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+// wartość prosta {n,m,d} = n·√m/d ; suma {parts:[v,v]}
+function simp(n,m,d){for(let i=Math.floor(Math.sqrt(m));i>1;i--)if(m%(i*i)===0){n*=i;m/=i*i;break}const g=gcd(n,d);return{n:n/g,m,d:d/g}}
+const mul2=v=>simp(2*v.n,v.m,v.d),half=v=>simp(v.n,v.m,2*v.d),xs2=v=>simp(v.n,2*v.m,v.d),ds2=v=>simp(v.n,2*v.m,2*v.d),xs3=v=>simp(v.n,3*v.m,v.d),ds3=v=>simp(v.n,3*v.m,3*v.d);
+function add(a,b){if(a.m===b.m){const n=a.n*b.d+b.n*a.d,d=a.d*b.d;return simp(n,a.m,d)}return{parts:a.n*Math.sqrt(a.m)/a.d>=0?[a,b]:[b,a]}}
+const val=v=>v.parts?v.parts.reduce((s,p)=>s+val(p),0):v.n*Math.sqrt(v.m)/v.d;
+function core(v){return(v.n===1&&v.m>1?'':v.n)+(v.m>1?'√'+v.m:'')}
+function txt(v){if(v.parts)return v.parts.map(txt).join(' + ');return v.d>1?'<span class="fr"><span>'+core(v)+'</span><span>'+v.d+'</span></span>':core(v)}
+function plain(v){if(v.parts)return v.parts.map(plain).join(' + ');return v.d>1?core(v)+'/'+v.d:core(v)}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let mode='mix',P=null,active=0,tries=0,good=0,total=0,streak=0,last='';
+function simple(t,hard){
+ const c=hard?pick([1,3,5,7,9,10,11,14,15,16,18,20]):pick([1,2,3,4,5,6,7,8,9,10,12]);
+ const r=hard?pick([1,2,3,5,6]):pick([1,1,2,3]);const K=simp(c,r,1);let S,kk,st;
+ if(t==='45'){kk=hard?pick(['h','h','a1']):pick(['a1','h']);
+  if(kk==='a1'){S={a1:K,a2:K,h:xs2(K)};st=`Kąty ostre są równe (45°), więc przyprostokątne są równe: obie mają ${txt(K)}.<br>Przeciwprostokątna = a√2 = ${txt(K)} · √2 = <b>${txt(S.h)}</b>.`}
+  else{const a=ds2(K);S={a1:a,a2:a,h:K};st=`Przeciwprostokątna = a√2, więc a√2 = ${txt(K)}.<br>Dzielimy przez √2: a = ${txt(K)} : √2 = ${txt(K)}·√2 / 2 = <b>${txt(a)}</b> (obie przyprostokątne).`}}
+ else{kk=hard?pick(['a2','h','a2']):pick(['a1','a2','h']);
+  if(kk==='a1'){S={a1:K,a2:xs3(K),h:mul2(K)};st=`Naprzeciw 30° leży najkrótszy bok: a = ${txt(K)}.<br>Naprzeciw 60°: a√3 = <b>${txt(S.a2)}</b>.<br>Przeciwprostokątna: 2a = <b>${txt(S.h)}</b>.`}
+  else if(kk==='a2'){const a=ds3(K);S={a1:a,a2:K,h:mul2(a)};st=`Bok naprzeciw 60° to a√3, więc a√3 = ${txt(K)}.<br>Dzielimy przez √3: a = ${txt(K)} : √3 = ${txt(K)}·√3 / 3 = <b>${txt(a)}</b> (naprzeciw 30°).<br>Przeciwprostokątna: 2a = <b>${txt(S.h)}</b>.`}
+  else{const a=half(K);S={a1:a,a2:xs3(a),h:K};st=`Przeciwprostokątna = 2a, więc 2a = ${txt(K)}, czyli a = <b>${txt(a)}</b> (naprzeciw 30°).<br>Naprzeciw 60°: a√3 = <b>${txt(S.a2)}</b>.`}}
+ return{kind:'s',t,S,kk,st,unk:['a1','a2','h'].filter(k=>k!==kk)};
+}
+function split(){
+ const R=pick(['30','60']),kk=pick(['th','tl','tr']),c=pick([2,3,4,5,6,8,10,12]),r=pick([1,1,2,3]);const K=simp(c,r,1);let h,st1;
+ if(kk==='th'){h=K;st1=`Wysokość h = ${txt(K)}.`}
+ else if(kk==='tl'){h=ds2(K);st1=`Lewy trójkąt (45°): bok ${txt(K)} to przeciwprostokątna = h√2, więc h = ${txt(K)} : √2 = <b>${txt(h)}</b>.`}
+ else if(R==='30'){h=half(K);st1=`Prawy trójkąt (30°–60°): kąt 30° jest przy podstawie, więc wysokość leży naprzeciw 30° – to najkrótszy bok a. Przeciwprostokątna 2a = ${txt(K)}, więc h = <b>${txt(h)}</b>.`}
+ else{h=simp(K.n,3*K.m,2*K.d);st1=`Prawy trójkąt (30°–60°): kąt 60° jest przy podstawie, więc wysokość leży naprzeciw 60° – to a√3. Przeciwprostokątna 2a = ${txt(K)}, więc a = ${txt(half(K))}, a h = a√3 = <b>${txt(h)}</b>.`}
+ const LH=h,TL=xs2(h);let HR,TR,st3;
+ if(R==='30'){HR=xs3(h);TR=mul2(h);st3=`Prawy trójkąt (30° przy podstawie): h jest naprzeciw 30°, więc h = a. Odcinek podstawy (naprzeciw 60°) = a√3 = ${txt(HR)}, bok = 2a = ${txt(TR)}.`}
+ else{HR=ds3(h);TR=mul2(HR);st3=`Prawy trójkąt (60° przy podstawie): h jest naprzeciw 60°, więc h = a√3, a = h : √3 = ${txt(HR)} (odcinek podstawy), bok = 2a = ${txt(TR)}.`}
+ const base=add(LH,HR);
+ const S={th:h,tl:TL,tr:TR,base};
+ const st=st1+`<br>Lewy trójkąt (45°): odcinek podstawy = h = ${txt(LH)}, bok = h√2 = ${txt(TL)}.<br>`+st3+`<br>Podstawa = ${txt(LH)} + ${txt(HR)} = <b>${txt(base)}</b>.`;
+ return{kind:'p',R,S,kk,st,unk:['th','tl','tr','base'].filter(k=>k!==kk)};
+}
+function gen(){
+ let g;
+ for(let i=0;i<20;i++){
+  if(mode==='hard')g=Math.random()<.55?split():simple(pick(['45','30']),true);
+  else g=simple(mode==='mix'?pick(['45','30']):mode,false);
+  const sig=g.kind+g.t+g.R+g.kk+plain(g.S[g.kk]);if(sig!==last){last=sig;break}}
+ return g;
+}
+const NAMES='xyz';
+function newTask(){
+ P=gen();tries=0;active=0;P.done=false;P.inp={};P.name={};
+ P.unk.forEach((k,i)=>{P.inp[k]='';P.name[k]=NAMES[i]});
+ P.rot=P.kind==='s'?pick([0,90,180,270]):0;P.flip=Math.random()<.5;
+ const nm=P.unk.map(k=>'<b style="color:var(--acc)">'+P.name[k]+'</b>');
+ $('#task').innerHTML='Oblicz '+nm.slice(0,-1).join(', ')+' i '+nm.at(-1)+'.'+(P.kind==='p'?' <span style="color:var(--mut);font-weight:400">(przerywana linia to wysokość)</span>':'');
+ $('#msg').textContent='';$('#msg').className='msg';$('#extra').innerHTML='';
+ draw();fields();
+}
+function draw(){
+ const s=$('#svg'),W=s.clientWidth||600,H=s.clientHeight||260;
+ let pts,ang,side,extra='';
+ if(P.kind==='s'){const la=P.t==='45'?1:Math.sqrt(3);pts={C:[0,0],A:[la,0],B:[0,1]};
+  ang=[['A',P.t==='45'?'45°':'30°'],['B',P.t==='45'?'45°':'60°']];side={a1:['C','B'],a2:['C','A'],h:['A','B']}}
+ else{const hr=P.R==='30'?Math.sqrt(3):1/Math.sqrt(3);pts={L:[0,0],H:[1,0],R:[1+hr,0],T:[1,1]};
+  ang=[['L','45°'],['R',P.R==='30'?'30°':'60°']];side={tl:['L','T'],tr:['T','R'],base:['L','R'],th:['H','T']}}
+ const rad=P.rot*Math.PI/180;
+ for(const k in pts){let[x,y]=pts[k];if(P.flip)x=-x;pts[k]=[x*Math.cos(rad)-y*Math.sin(rad),x*Math.sin(rad)+y*Math.cos(rad)]}
+ const X=Object.values(pts).map(p=>p[0]),Y=Object.values(pts).map(p=>p[1]);
+ const pad=W<420?56:72,sc=Math.min((W-2*pad)/(Math.max(...X)-Math.min(...X)),(H-2*pad+16)/(Math.max(...Y)-Math.min(...Y)));
+ const ox=(W-(Math.max(...X)-Math.min(...X))*sc)/2-Math.min(...X)*sc,oy=(H+(Math.max(...Y)-Math.min(...Y))*sc)/2+Math.min(...Y)*sc;
+ const Q={};for(const k in pts)Q[k]=[ox+pts[k][0]*sc,oy-pts[k][1]*sc];
+ const poly=P.kind==='s'?[Q.A,Q.B,Q.C]:[Q.L,Q.T,Q.R];
+ const G=[poly.reduce((s,p)=>s+p[0],0)/3,poly.reduce((s,p)=>s+p[1],0)/3];
+ const u=(p,q)=>{const v=[q[0]-p[0],q[1]-p[1]],L=Math.hypot(...v);return[v[0]/L,v[1]/L]};
+ const away=(p,q,d)=>{const m=[(p[0]+q[0])/2,(p[1]+q[1])/2];let v=[m[0]-G[0],m[1]-G[1]];if(P.kind==='p'&&p===Q.H){v=[P.flip?1:-1,0]}const L=Math.hypot(...v)||1;return[m[0]+v[0]/L*d,m[1]+v[1]/L*d]};
+ const toward=(p,d)=>{const v=[G[0]-p[0],G[1]-p[1]],L=Math.hypot(...v);return[p[0]+v[0]/L*d,p[1]+v[1]/L*d]};
+ const rc=(C,A,B)=>{const a=u(C,A),b=u(C,B),q=14;return`<path d="M${C[0]+a[0]*q},${C[1]+a[1]*q} L${C[0]+a[0]*q+b[0]*q},${C[1]+a[1]*q+b[1]*q} L${C[0]+b[0]*q},${C[1]+b[1]*q}" fill="none" stroke="var(--ink)" stroke-width="2"/>`};
+ if(P.kind==='s')extra=rc(Q.C,Q.A,Q.B);
+ else extra=`<path d="M${Q.T} L${Q.H}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`+rc(Q.H,Q.R,Q.T);
+ let lab='';
+ for(const k in side){const p=Q[side[k][0]],r=Q[side[k][1]],L=away(p,r,k==='th'?14+String(P.kk===k?plain(P.S[k]):'x').length*5:22);const isK=k===P.kk;
+  lab+=`<text x="${L[0]}" y="${L[1]}" text-anchor="middle" dominant-baseline="middle" font-size="${isK?22:28}" fill="${isK?'var(--ink)':'var(--acc)'}">${isK?plain(P.S[k]):P.name[k]}</text>`}
+ const al=ang.map(([k,t])=>{const p=toward(Q[k],P.kind==='p'?34:(t==='60°'?32:42));return`<text x="${p[0]}" y="${p[1]}" text-anchor="middle" dominant-baseline="middle" font-size="17" fill="var(--mut)">${t}</text>`}).join('');
+ s.innerHTML=`<path d="M${poly[0]} L${poly[1]} L${poly[2]} Z" fill="color-mix(in srgb,var(--acc) 7%,transparent)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>${extra}${al}${lab}`;
+}
+const ro=new ResizeObserver(()=>P&&draw());ro.observe($('#svg'));
+function fields(){
+ $('#ans').innerHTML=P.unk.map((k,i)=>`<div class="fld${i===active?' on':''}" data-i="${i}" tabindex="0" role="textbox" aria-label="${P.name[k]}"><span class="l">${P.name[k]} =</span><span class="v">${P.inp[k].replace(/\//g,' / ').replace(/\+/g,' + ')}</span><span class="m"></span></div>`).join('');
+}
+$('#ans').addEventListener('click',e=>{const f=e.target.closest('.fld');if(f){active=+f.dataset.i;fields()}});
+function term(s){const m=s.match(/^(\d+(?:[.,]\d+)?)?(?:√(\d+(?:[.,]\d+)?))?$/);if(!m||(!m[1]&&!m[2]))return NaN;return(m[1]?parseFloat(m[1].replace(',','.')):1)*(m[2]?Math.sqrt(parseFloat(m[2].replace(',','.'))):1)}
+function frac(s){const p=s.split('/');if(p.length>2)return NaN;const a=term(p[0]);if(p.length===1)return a;const b=term(p[1]);return b?a/b:NaN}
+const parse=s=>s.split('+').reduce((t,x)=>t+frac(x),0);
+const near=(a,b)=>Math.abs(a-b)<1e-6*Math.max(1,Math.abs(b));
+function key(k){
+ const u=P.unk[active];
+ if(k==='del')P.inp[u]=P.inp[u].slice(0,-1);
+ else if(k==='clr')P.inp[u]='';
+ else if(k==='tab')active=(active+1)%P.unk.length;
+ else if(k==='ok')return check();
+ else if(P.inp[u].length<16)P.inp[u]+=k;
+ fields();
+}
+function diag(u,v){
+ const c=val(P.S[u]),n=P.name[u];
+ for(const w of P.unk)if(w!==u&&near(v,val(P.S[w])))return`${n}: wpisałaś długość innego boku (to jest ${P.name[w]}). Sprawdź, który bok leży naprzeciw którego kąta.`;
+ if(P.kk!==u&&near(v,val(P.S[P.kk])))return`${n}: to długość danego boku – ten bok jest inny.`;
+ const R=[[Math.SQRT2,'√2','pomnożyłaś przez √2, a trzeba było podzielić (albo odwrotnie)'],[Math.sqrt(3),'√3','pomyliłaś mnożenie i dzielenie przez √3'],[2,'2','pomyliłaś mnożenie i dzielenie przez 2'],[Math.sqrt(1.5),'',''],[2/Math.sqrt(3),'','pomyliłaś bok naprzeciw 60° (a√3) z przeciwprostokątną (2a)'],[Math.sqrt(2/3),'','pomyliłaś √2 z √3 – sprawdź, czy to trójkąt 45° czy 30°–60°']];
+ for(const[f,,m]of R){if(!m)continue;if(near(v,c*f*f)||near(v,c/(f*f))||near(v,c*f)||near(v,c/f))return`${n}: wynik ${v>c?'za duży':'za mały'} – ${m}.`}
+ if(isNaN(v))return`${n}: nie rozumiem zapisu. Wpisz np. 4√3 albo 5√2/2.`;
+ return`${n}: niepoprawnie (poprawnie: ${txt(P.S[u])}).`;
+}
+function check(){
+ if(P.done)return newTask();
+ if(P.unk.some(u=>!P.inp[u])){$('#msg').className='msg bad';$('#msg').textContent='Uzupełnij wszystkie pola.';return}
+ tries++;const bad=[];
+ document.querySelectorAll('.fld').forEach((f,i)=>{const u=P.unk[i],v=parse(P.inp[u]),ok=near(v,val(P.S[u]));if(!ok)bad.push(diag(u,v));f.classList.toggle('ok',ok);f.classList.toggle('bad',!ok);f.querySelector('.m').textContent=ok?'✓':'✗'});
+ if(!bad.length){P.done=true;total++;if(tries===1){good++;streak++}else streak=0;
+  $('#msg').className='msg ok';$('#msg').textContent=tries===1?'Świetnie! Wszystko dobrze. Enter / Sprawdź = następne zadanie.':'Dobrze! Teraz spróbuj następne bez pomyłki.';
+  $('#extra').innerHTML='';score();return}
+ $('#msg').className='msg bad';$('#msg').textContent='Jest błąd. Przeczytaj rozwiązanie i popraw czerwone pole.';
+ $('#extra').innerHTML='<div class="diag">'+bad.join('<br>')+'</div><div class="sol"><b>Rozwiązanie krok po kroku</b><br>'+P.st+'</div>';$('#msg').scrollIntoView({behavior:'smooth',block:'start'});
+ if(tries===1){total++;streak=0;score()}
+}
+function score(){$('#score').innerHTML=`Dobrze: <b>${good}</b> / ${total} · seria ${streak}`}
+$('#showSol').remove();
+$('#next').onclick=()=>{if(!P.done&&tries===0&&P.unk.some(u=>P.inp[u])){total++;streak=0;score()}newTask()};
+$('#pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)key(b.dataset.k||b.textContent)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('summary,.seg,.btn'))return;
+ const m={'Backspace':'del','Enter':'ok','Tab':'tab','/':'/','+':'+',',':',','.':',','p':'√','v':'√','s':'√','Delete':'clr'};
+ if(/^\d$/.test(e.key))key(e.key);else if(m[e.key]){e.preventDefault();key(m[e.key])}});
+$('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;document.querySelectorAll('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));try{localStorage.setItem('trMode',mode)}catch(_){}newTask()});
+try{const m=localStorage.getItem('trMode');if(m&&document.querySelector('#mode [data-m="'+m+'"]')){mode=m;document.querySelectorAll('#mode button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m))}}catch(_){}
+newTask();
+}
+</script></body></html>
